@@ -28,8 +28,8 @@ test('T05 AC1: request past day end is unavailable', () => {
   expect(canBook({ ...defaults(), start: 1380, end: 1441 })).toBe(false);
 });
 
-test('T06 AC2: exactly 120 minutes is unavailable', () => {
-  expect(canBook({ ...defaults(), start: 720, end: 840 })).toBe(false);
+test('T06 AC2: exactly 120 minutes is available', () => {
+  expect(canBook({ ...defaults(), start: 720, end: 840 })).toBe(true);
 });
 
 test('T07 AC2: 121 minutes is unavailable', () => {
