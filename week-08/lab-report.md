@@ -47,7 +47,78 @@ You copied the whole `canBook` function from `buggy/booking.ts` (or `.js`) over 
 nothing else. This is the real output:
 
 ```text
-(paste here)
+
+ RUN  v2.1.9 C:/se-practice/week-08/app
+
+ ❯ src/booking.test.ts (17 tests | 3 failed) 13ms
+   × T01 AC4: touching after is available 9ms
+     → expected false to be true // Object.is equality
+   × T08 AC4: touching before is available 1ms
+     → expected false to be true // Object.is equality
+   × AC5: available check does not change bookings 1ms
+     → expected false to be true // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/booking.test.ts > T01 AC4: touching after is available
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/booking.test.ts:12:60
+     10|
+     11| test('T01 AC4: touching after is available', () => {
+     12|   expect(canBook({ ...defaults(), start: 660, end: 720 })).toBe(true);
+       |                                                            ^
+     13| });
+     14|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/booking.test.ts > T08 AC4: touching before is available
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/booking.test.ts:40:60
+     38|
+     39| test('T08 AC4: touching before is available', () => {
+     40|   expect(canBook({ ...defaults(), start: 570, end: 600 })).toBe(true);
+       |                                                            ^
+     41| });
+     42|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/booking.test.ts > AC5: available check does not change bookings
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/booking.test.ts:70:81
+     68|   const bookings = freshBookings();
+     69|   const before = structuredClone(bookings);
+     70|   expect(canBook({ start: 660, end: 720, now: 540, blocked: false, bookings })).toBe(true);
+       |                                                                                 ^
+     71|   expect(bookings).toEqual(before);
+   72| });
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 14 passed (17)
+   Start at  19:01:27
+   Duration  554ms (transform 49ms, setup 0ms, collect 60ms, tests 13ms, environment 0ms, prepare 150ms)
 ```
 
 ### 2.3 One failing test per bug
