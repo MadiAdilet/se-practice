@@ -128,7 +128,126 @@ Run them **on the buggy code**. Both must fail here. That is the evidence that e
 its bug.
 
 ```text
-(paste here)
+ RUN  v2.1.9 C:/se-practice/week-08/app
+
+ ❯ src/booking.test.ts (19 tests | 5 failed) 16ms
+   × T01 AC4: touching after is available 8ms
+     → expected false to be true // Object.is equality
+   × T08 AC4: touching before is available 1ms
+     → expected false to be true // Object.is equality
+   × AC5: available check does not change bookings 2ms
+     → expected false to be true // Object.is equality
+   × BUG-A AC4: request touching both bookings is available 0ms
+     → expected false to be true // Object.is equality
+   × BUG-B AC5: available check does not change bookings 2ms
+     → expected [ { start: 720, end: 780 } ] to deeply equal []
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/booking.test.ts > T01 AC4: touching after is available
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/booking.test.ts:12:60
+     10|
+     11| test('T01 AC4: touching after is available', () => {
+     12|   expect(canBook({ ...defaults(), start: 660, end: 720 })).toBe(true);
+       |                                                            ^
+     13| });
+     14|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/booking.test.ts > T08 AC4: touching before is available
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/booking.test.ts:40:60
+     38|
+     39| test('T08 AC4: touching before is available', () => {
+     40|   expect(canBook({ ...defaults(), start: 570, end: 600 })).toBe(true);
+       |                                                            ^
+     41| });
+     42|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/booking.test.ts > AC5: available check does not change bookings
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/booking.test.ts:70:81
+     68|   const bookings = freshBookings();
+     69|   const before = structuredClone(bookings);
+     70|   expect(canBook({ start: 660, end: 720, now: 540, blocked: false, bookings })).toBe(true);
+       |                                                                                 ^
+     71|   expect(bookings).toEqual(before);
+     72| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/booking.test.ts > BUG-A AC4: request touching both bookings is available
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/booking.test.ts:87:81
+     85|     { start: 720, end: 780 },
+     86|   ];
+     87|   expect(canBook({ start: 660, end: 720, now: 540, blocked: false, bookings })).toBe(true);
+       |                                                                                 ^
+     88| });
+     89|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/booking.test.ts > BUG-B AC5: available check does not change bookings
+AssertionError: expected [ { start: 720, end: 780 } ] to deeply equal []
+
+- Expected
++ Received
+
+- Array []
++ Array [
++   Object {
++     "end": 780,
++     "start": 720,
++   },
++ ]
+
+ ❯ src/booking.test.ts:94:20
+     92|   const before = structuredClone(bookings);
+     93|   expect(canBook({ start: 720, end: 780, now: 540, blocked: false, bookings })).toBe(true);
+     94|   expect(bookings).toEqual(before);
+       |                    ^
+     95| });
+     96|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 14 passed (19)
+   Start at  19:04:10
+   Duration  547ms (transform 46ms, setup 0ms, collect 79ms, tests 16ms, environment 0ms, prepare 96ms)
 ```
 
 ---
@@ -138,10 +257,13 @@ its bug.
 One row per defect. At least **BUG-A and BUG-B**. "Suspected cause" is your hypothesis
 **before** you ask any assistant: the line and why.
 
+Disclosure: the assistant was asked to do the task before an independent student hypothesis was
+recorded. The entries below are post-failure code inspection, not student-authored pre-AI hypotheses.
+
 | Defect | Test ID | Input | Expected | Actual | Suspected cause (line and why) |
 | --- | --- | --- | --- | --- | --- |
-| BUG-A | | | | | |
-| BUG-B | | | | | |
+| BUG-A | BUG-A | Existing [600,660] and [720,780]; request [660,720] | true | false | Assistant post-failure inspection: line 23 uses `<=` and `>=`, so a shared endpoint is counted as overlap. |
+| BUG-B | BUG-B | Empty bookings; request [720,780] | true and `bookings` unchanged | true, but request is appended | Assistant post-failure inspection: line 26 pushes into the caller's original array after finding availability. |
 
 ---
 

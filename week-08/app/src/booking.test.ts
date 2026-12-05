@@ -78,3 +78,18 @@ test('X1 AC1: end exactly at day boundary is allowed', () => {
 test('X2 AC1: request starting one minute after now is allowed', () => {
   expect(canBook({ ...defaults(), start: 541, end: 571 })).toBe(true);
 });
+
+test('BUG-A AC4: request touching both bookings is available', () => {
+  const bookings = [
+    { start: 600, end: 660 },
+    { start: 720, end: 780 },
+  ];
+  expect(canBook({ start: 660, end: 720, now: 540, blocked: false, bookings })).toBe(true);
+});
+
+test('BUG-B AC5: available check does not change bookings', () => {
+  const bookings: { start: number; end: number }[] = [];
+  const before = structuredClone(bookings);
+  expect(canBook({ start: 720, end: 780, now: 540, blocked: false, bookings })).toBe(true);
+  expect(bookings).toEqual(before);
+});
