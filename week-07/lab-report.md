@@ -79,17 +79,32 @@ five columns.
 `Vitest`, followed by the case table from section 3:
 
 ```text
-(paste here)
+Generate tests for the existing booking function using Vitest. Use AC1–AC6 and the reviewed case table below.
+
+Import the real function used by the page. Keep its code unchanged. Use fixed time and fresh fixtures. Assert exact decisions and unchanged booking data.
+
+Return the test file, run command, AC mapping and unclear requirements. We will run the tests ourselves.
+
+Case table (default now=540, blocked=false, bookings=[{start:600,end:660}]):
+T01 660–720 true AC4; T02 540–570 false AC1; T03 720–720 false AC1;
+T04 750–720 false AC1; T05 1380–1441 false AC1; T06 720–840 true AC2;
+T07 720–841 false AC2; T08 570–600 true AC4; T09 630–690 false AC4;
+T10 570–690 false AC4; T11 615–645 false AC4; T12 600–660 false AC4;
+T13 660–720, blocked=true false AC3; T14 630–690, bookings=[] true AC4;
+AC5: available request, bookings unchanged; X1 1320–1440 true AC1;
+X2 541–571 true AC1.
 ```
 
 **The assistant's answer: run command, AC mapping and any unclear requirements it flagged,
 pasted unedited.** Its test file goes to `suites/first/` and is not pasted here:
 
 ```text
-(paste here)
+Run command: npx vitest run.
+AC mapping: T01–T14 use AC1–AC4, the AC5 case checks unchanged booking data, and X1/X2 exercise AC1 boundaries.
+No unclear requirements flagged.
 ```
 
-The first suite was saved to `suites/first/` **before** I changed anything in it: yes / no
+The first suite was saved to `suites/first/` **before** I changed anything in it: yes
 
 ---
 
@@ -102,8 +117,8 @@ requests* · *mocked booking function*, or your own) and the AC that decides it.
 
 | # | Test or part of the suite | What is weak or wrong | Decision: accept / revise / reject | AC or reason |
 | --- | --- | --- | --- | --- |
-| 1 | | | accept / revise / reject | |
-| 2 | | | accept / revise / reject | |
+| 1 | T06 expected result | The first suite says 120 minutes is unavailable, but AC2 only rejects durations longer than 120. | revise | AC2 |
+| 2 | T01 assertion and import | It asserts the exact boolean from the real `canBook` module; touching endpoints are allowed. | accept | AC4 |
 
 ---
 
@@ -116,7 +131,37 @@ The **real** terminal output of the first run of the first suite, pasted unedite
 is not a run.
 
 ```text
-(paste here)
+ RUN  v2.1.9 C:/se-practice/week-07/app
+
+ ❯ src/booking.test.ts (17 tests | 1 failed) 11ms
+   × T06 AC2: exactly 120 minutes is unavailable 7ms
+     → expected true to be false // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/booking.test.ts > T06 AC2: exactly 120 minutes is unavailable
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/booking.test.ts:32:60
+     30| 
+     31| test('T06 AC2: exactly 120 minutes is unavailable', () => {
+     32|   expect(canBook({ ...defaults(), start: 720, end: 840 })).toBe(false);
+       |                                                            ^
+     33| });
+     34| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 16 passed (17)
+   Start at  17:24:46
+   Duration  487ms (transform 34ms, setup 0ms, collect 33ms, tests 11ms, environment 0ms, prepare 109ms)
 ```
 
 **Each failure, diagnosed** (the deck's table: import/runner error · assertion mismatch · result
@@ -124,7 +169,7 @@ changing per run · no tests discovered). Write `none` in the first row if nothi
 
 | Failing test | Observed failure | First check | Test repair or implementation fix? | Action taken |
 | --- | --- | --- | --- | --- |
-| | | | | |
+| T06 AC2 | Assertion mismatch: the correct implementation returned true for exactly 120 minutes; the suite expected false. | Compare 720–840 (120 min) with AC2's “longer than 120” rule. | Test repair | Correct the test expectation to true; do not change `canBook`. |
 
 ### 6.2 The improvement prompt
 
@@ -132,7 +177,45 @@ The deck's improvement prompt exactly as sent, followed by the actual output fro
 paste the assistant's answer, unedited:
 
 ```text
-(paste here)
+Review this test suite against AC1–AC6 and our case table. Identify incorrect expectations, weak assertions, duplicated cases, and missing boundaries.
+
+For each proposed change, explain the requirement and the defect it could detect. Improve the tests without changing correct expectations to match buggy behavior.
+
+Use the actual failure output below. Separate test repairs from implementation fixes.
+
+ RUN  v2.1.9 C:/se-practice/week-07/app
+
+ ❯ src/booking.test.ts (17 tests | 1 failed) 11ms
+   × T06 AC2: exactly 120 minutes is unavailable 7ms
+     → expected true to be false // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/booking.test.ts > T06 AC2: exactly 120 minutes is unavailable
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/booking.test.ts:32:60
+     30| 
+     31| test('T06 AC2: exactly 120 minutes is unavailable', () => {
+     32|   expect(canBook({ ...defaults(), start: 720, end: 840 })).toBe(false);
+       |                                                            ^
+     33| });
+     34| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 16 passed (17)
+   Start at  17:24:46
+   Duration  487ms (transform 34ms, setup 0ms, collect 33ms, tests 11ms, environment 0ms, prepare 109ms)
+
+Assistant review: T06 is an incorrect expectation: AC2 permits a duration of exactly 120 minutes and rejects only a longer duration. Keep the implementation and change the test to expect true. The suite already uses fixed numeric time, fresh booking arrays, the real function, exact boolean assertions, and the AC5 before/after comparison. No duplicate test or additional uncovered planned boundary was identified.
 ```
 
 ### 6.3 The final run
