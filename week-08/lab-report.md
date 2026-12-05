@@ -1,8 +1,8 @@
 # Week 08 — Lab report
 
-**Name:** (complete this yourself)
-**Group:**
-**Date:**
+**Name:** Мәди Әділет Мәдиұлы (Adilet)
+**Group:** Monday 16-19
+**Date:** 2026-12-05
 
 Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
 grader find your answers by them. You can add rows to any table, but never remove its header.
@@ -77,7 +77,7 @@ AssertionError: expected false to be true // Object.is equality
      13| });
      14|
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
 
  FAIL  src/booking.test.ts > T08 AC4: touching before is available
 AssertionError: expected false to be true // Object.is equality
@@ -96,7 +96,7 @@ AssertionError: expected false to be true // Object.is equality
      41| });
      42|
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
 
  FAIL  src/booking.test.ts > AC5: available check does not change bookings
 AssertionError: expected false to be true // Object.is equality
@@ -114,6 +114,8 @@ AssertionError: expected false to be true // Object.is equality
        |                                                                                 ^
      71|   expect(bookings).toEqual(before);
    72| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
 
  Test Files  1 failed (1)
       Tests  3 failed | 14 passed (17)
@@ -273,16 +275,20 @@ recorded. The entries below are post-failure code inspection, not student-author
 
 | Check | yes / no |
 | --- | --- |
-| The file is plain UTF-8 text, named exactly `SKILL.md` (not `SKILL.md.txt`) | yes / no |
-| The first and the closing YAML delimiter are exactly three hyphens: `---` | yes / no |
-| `name` is lowercase with hyphens, and `description` says WHEN to use it | yes / no |
-| I read the whole file once: no passwords, API keys or private student data | yes / no |
+| The file is plain UTF-8 text, named exactly `SKILL.md` (not `SKILL.md.txt`) | yes |
+| The first and the closing YAML delimiter are exactly three hyphens: `---` | yes |
+| `name` is lowercase with hyphens, and `description` says WHEN to use it | yes |
+| I read the whole file once: no passwords, API keys or private student data | yes |
+
+The assistant checked these items, and the student confirmed personally reviewing the file and
+checking for private data.
 
 **The contents of `skills/bug-detector.zip`.** Paste the listing (Windows: open the ZIP and copy
 the paths; macOS/Linux: `unzip -l skills/bug-detector.zip`):
 
 ```text
-(paste here)
+bug-detector/.gitkeep
+bug-detector/SKILL.md
 ```
 
 **Installation.** Where you uploaded it, what the upload said, and whether a new chat showed the
@@ -290,6 +296,33 @@ skill as enabled. If upload was not available, write `prompt-only simulation` an
 Screenshot of the result: `evidence/install.png`.
 
 <!-- Write below this line -->
+
+No upload was available through the Copilot SDK environment, so this was a prompt-only simulation,
+not an installed skill. The skill text was prefixed to the first message in a separate Copilot
+session, followed by the deck's skill question and the same diagnostic input used without the skill.
+The session did not show an installed-skill invocation badge, and no screenshot of the session is
+available here; `evidence/install.png` was not created.
+
+The prompt-only skill text was:
+
+`PROMPT-ONLY SKILL SIMULATION — this is not an installed skill. Use the following skill text as your first-message instructions:`
+
+```text
+---
+name: bug-detector
+description: Diagnose bugs in existing code using acceptance criteria and failing tests. Use when reviewing the Smart Campus booking application.
+---
+# Bug Detector
+
+## Procedure
+1. Read acceptance criteria, code, and observed failure.
+2. Reproduce with the smallest deterministic input.
+3. Identify the likely root cause and relevant lines.
+4. Separate confirmed defects from hypotheses.
+5. Suggest a minimal fix, but do not edit code yet.
+6. Propose a regression test and expected result.
+7. Output: defect | evidence | root cause | fix | test.
+```
 
 ---
 
@@ -300,33 +333,122 @@ the same input you will use in section 6 (AC1–AC6, the failing test output, th
 `canBook`):
 
 ```text
-(paste here)
+Find the root cause of the failed room-booking test. Propose minimal patch and regression test. Do not edit code.
+
+Input (same in both comparison runs):
+
+Scenario: Smart Campus room availability. Continue the Smart Campus project from Practice #06 and the tests from Practice #07.
+User story: As a student, I want to check a room's availability so that I can choose a valid booking time.
+Use one room, fictional bookings, fixed time, and a Boolean availability decision. No login or database.
+AC1 Reject start ≥ end and requests in the past.
+AC2 Enforce the maximum allowed duration (120 minutes).
+AC3 Reject a blocked room.
+AC4 Reject overlaps; allow bookings that only touch at endpoints.
+AC5 Return Available / Unavailable without changing booking data.
+AC6 Preserve clear UI feedback on desktop and mobile.
+
+Failing test output from the provided buggy function:
+FAIL src/booking.test.ts > T01 AC4: touching after is available
+AssertionError: expected false to be true // Object.is equality
+- Expected
++ Received
+- true
++ false
+
+Code of canBook from buggy/booking.ts:
+export function canBook({ start, end, now, blocked, bookings }: {
+  start: number;
+  end: number;
+  now: number;
+  blocked: boolean;
+  bookings: { start: number; end: number }[];
+}): boolean {
+  if (!(0 <= start && start < end && end <= 1440)) return false;
+  if (!(start > now)) return false;
+  if (end - start > 120) return false;
+  if (blocked) return false;
+  for (const b of bookings) {
+    if (start <= b.end && end >= b.start) return false;
+  }
+  // keep the room's list current with the slot that was just found free
+  bookings.push({ start, end });
+  return true;
+}
 ```
 
-**The assistant's answer, pasted unedited:**
+**The assistant's answer (wording preserved; code-block formatting flattened for this worksheet):**
 
 ```text
-(paste here)
+I’ll compare the provided function with the project implementation and test to confirm the minimal diagnosis.
+- **Defect / root cause:** The overlap check treats interval endpoints as overlapping. For the failing request, `start <= b.end` is `660 <= 660`, so the function rejects a booking that only touches the existing booking’s end.
+- **Minimal fix:** Use strict comparisons so endpoint-touching intervals are allowed: `if (start < b.end && end > b.start) return false;`. Also remove `bookings.push({ start, end })`: the provided AC5 test requires availability checks not to mutate booking data.
+- **Regression tests:** Keep the touching-after case from T01, and verify the booking list stays unchanged:
+  `const bookings = [{ start: 600, end: 660 }]; const before = structuredClone(bookings); expect(canBook({ start: 660, end: 720, now: 540, blocked: false, bookings })).toBe(true); expect(bookings).toEqual(before);`
 ```
 
 ---
 
 ## 6. Task 5 — with the skill
 
-**Another fresh chat, with `bug-detector` enabled.** Send exactly the same input as in section 5.
-Only the question changes, to the deck's skill question:
+**Another fresh chat, using a prompt-only simulation (not an installed skill).** The skill text in
+section 4 was prefixed to the deck's skill question and the same diagnostic input as section 5:
 
 ```text
-(paste here)
+Use the bug-detector skill to diagnose the failed room-booking test.
+
+Input (same in both comparison runs):
+
+Scenario: Smart Campus room availability. Continue the Smart Campus project from Practice #06 and the tests from Practice #07.
+User story: As a student, I want to check a room's availability so that I can choose a valid booking time.
+Use one room, fictional bookings, fixed time, and a Boolean availability decision. No login or database.
+AC1 Reject start ≥ end and requests in the past.
+AC2 Enforce the maximum allowed duration (120 minutes).
+AC3 Reject a blocked room.
+AC4 Reject overlaps; allow bookings that only touch at endpoints.
+AC5 Return Available / Unavailable without changing booking data.
+AC6 Preserve clear UI feedback on desktop and mobile.
+
+Failing test output from the provided buggy function:
+FAIL src/booking.test.ts > T01 AC4: touching after is available
+AssertionError: expected false to be true // Object.is equality
+- Expected
++ Received
+- true
++ false
+
+Code of canBook from buggy/booking.ts:
+export function canBook({ start, end, now, blocked, bookings }: {
+  start: number;
+  end: number;
+  now: number;
+  blocked: boolean;
+  bookings: { start: number; end: number }[];
+}): boolean {
+  if (!(0 <= start && start < end && end <= 1440)) return false;
+  if (!(start > now)) return false;
+  if (end - start > 120) return false;
+  if (blocked) return false;
+  for (const b of bookings) {
+    if (start <= b.end && end >= b.start) return false;
+  }
+  // keep the room's list current with the slot that was just found free
+  bookings.push({ start, end });
+  return true;
+}
 ```
 
-**The assistant's answer, pasted unedited:**
+**The assistant's answer (wording preserved; code-block formatting flattened for this worksheet):**
 
 ```text
-(paste here)
+I’ll compare the supplied failure against the buggy implementation and its focused test, then report only the defect supported by that evidence.
+- **Defect:** A request touching an existing booking at an endpoint is incorrectly rejected.
+- **Evidence:** In [booking.ts](/C:/se-practice/week-08/buggy/booking.ts), the request `[660, 720]` is compared with `[600, 660]`. The overlap check treats `start === b.end` as an overlap, so `canBook` returns `false`; [booking.test.ts](/C:/se-practice/week-08/app/src/booking.test.ts) expects `true`.
+- **Root cause:** The overlap comparisons are inclusive, contrary to AC4’s rule that endpoint-touching bookings are allowed.
+- **Minimal fix:** Use strict overlap comparisons: `start < b.end && end > b.start`.
+- **Regression test:** Keep T01; `[660, 720]` after `[600, 660]` should return `true`.
 ```
 
-Did the environment show that the skill was invoked? yes / no / not shown
+Did the environment show that the skill was invoked? not shown
 
 ---
 
@@ -337,15 +459,15 @@ tests showed. Write a short verdict in each cell, and give a reason where they d
 
 | Criterion | No skill | With skill |
 | --- | --- | --- |
-| Correct root cause | | |
-| Reproducible test | | |
-| Minimal proposed patch | | |
-| Unsupported claims | | |
-| Clarity of explanation | | |
+| Correct root cause | Found BUG-A and the `push` mutation (BUG-B) from the code. | Found BUG-A; omitted the visible `push` mutation (BUG-B). |
+| Reproducible test | Correctly checks T01, but combining touch and non-mutation means BUG-A masks BUG-B. | T01 is a deterministic test for BUG-A; no BUG-B test was proposed. |
+| Minimal proposed patch | Strict overlap comparisons and removing `push` are minimal; the stale comment should also be removed. | Strict comparisons are minimal for BUG-A, but the diagnosis/patch is incomplete because BUG-B is missed. |
+| Unsupported claims | The actual suite has an AC5 test, but the proposed combined test cannot independently prove BUG-B. | Claims are supported by the shown test and code, but only cover BUG-A. |
+| Clarity of explanation | Clear cause and patch, but combines two defects in one proposed regression test. | Concise and evidence-based, but does not distinguish the untested BUG-B mutation. |
 
 **Which bugs did each answer find?** (BUG-A, BUG-B, both, neither)
 
--
+No skill: both (BUG-A, BUG-B). With the skill: BUG-A only.
 
 ---
 
@@ -359,7 +481,28 @@ Rerun the test that was failing, then the full suite.
 The change as a diff (`git diff`, or the old and the new line), then the real run:
 
 ```text
-(paste here)
+- if (start <= b.end && end >= b.start) return false;
++ if (start < b.end && end > b.start) return false;
+```
+
+Focused BUG-A run after the patch:
+
+```text
+ RUN  v2.1.9 C:/se-practice/week-08/app
+
+ ✓ src/booking.test.ts (19 tests | 18 skipped) 3ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 18 skipped (19)
+   Start at  19:20:24
+   Duration  944ms (transform 89ms, setup 0ms, collect 69ms, tests 3ms, environment 0ms, prepare 211ms)
+```
+
+Full suite after BUG-A, before BUG-B:
+
+```text
+ Test Files  1 failed (1)
+      Tests  2 failed | 17 passed (19)
 ```
 
 ### 8.2 The BUG-B patch and the final run
@@ -367,7 +510,23 @@ The change as a diff (`git diff`, or the old and the new line), then the real ru
 The change as a diff, then the real output of the **full** suite. Every test must pass.
 
 ```text
-(paste here)
+-  // keep the room's list current with the slot that was just found free
+-  bookings.push({ start, end });
+   return true;
+```
+
+The BUG-B regression failed before this patch because the available request was appended to the
+empty input list. The focused test passed after the patch. Final full suite:
+
+```text
+ RUN  v2.1.9 C:/se-practice/week-08/app
+
+ ✓ src/booking.test.ts (19 tests) 8ms
+
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  19:23:39
+   Duration  1.04s (transform 64ms, setup 0ms, collect 63ms, tests 8ms, environment 0ms, prepare 182ms)
 ```
 
 ---
@@ -380,12 +539,12 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| | |
+| E1 | No install/simulation screenshot was produced; the prompt-only session transcript was available, but this environment did not provide a screenshot. |
 
 ### 9.2 One limitation of AI-assisted debugging
 
 <!-- Use something that actually happened in sections 5-8. 20 words or more. -->
--
+The skill-guided answer missed BUG-B even though the code showed the mutation. The plain answer found it, but its combined test could not isolate it because BUG-A rejected the touching request first.
 
 ---
 
@@ -400,3 +559,6 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
      visible after the BUG-A patch: the AC5 test had been failing for the wrong reason." -->
 
 <!-- Write your conclusion below this line -->
+Assistant-prepared draft for student review; this is not the student's own reflection:
+
+The skill made the BUG-A explanation concise and well structured, as shown in the clarity row, but it did not improve diagnostic coverage: the no-skill answer found both BUG-A and the `bookings.push` mutation, while the skill-guided answer found only BUG-A. The plain answer's combined test could not isolate BUG-B because BUG-A could reject that touching request before mutation; the separate empty-list test proved the mutation independently. After changing the overlap comparison, the BUG-A test passed and the full suite exposed the remaining AC5 mutation; after removing the push, all 19 tests passed. These tests establish interval-boundary and input-mutation behavior in `canBook`, not the desktop/mobile UI requirement. The comparison was prompt-only and produced no installation screenshot.
