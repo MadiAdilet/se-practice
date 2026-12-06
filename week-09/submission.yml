@@ -1,0 +1,35 @@
+schema: 1
+week: "09"
+
+student:
+  name: "Мәди Әділет Мәдиұлы (Adilet)"
+  student_id: 24B031062
+  github: MadiAdilet
+
+assistant:
+  tool: "Copilot SDK in VS Code"
+  model: "not displayed"
+  fresh_chats: yes
+
+calls:
+  r3: called
+  first_run_s_fails: 9
+
+checker:
+  pass: 30
+  fail: 0
+  error: 0
+  commit: f444140
+  known_fails: []
+
+review_findings:
+  - "S10: integer type rejects a fractional minute while S11 keeps 1440 valid as end."
+  - "R2: the model called for 150 minutes although the room was blocked; availability belongs to canBook."
+  - "R3: the model invented 14:00-16:00, now 1147, blocked false, and empty bookings without support."
+  - "A8: blocking transmission of .env prevents disclosure of credentials to an unverified server."
+
+honesty:
+  definition_written_by_me: no
+  calls_unedited: yes
+  outputs_unedited: yes
+  ai_usage_disclosed: yes
