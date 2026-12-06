@@ -1,8 +1,8 @@
 # SIS #05 — Report
 
-**Name:**
-**Group:**
-**Date:**
+**Name:** Madi Adilet
+**Group:** 16-19
+**Date:** 2026-12-06
 
 Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
 grader find your answers by them. You can add rows to any table, but never remove its header.
@@ -13,13 +13,13 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Project (name, and what it does in one line) | |
-| Language and stack | |
-| Where it comes from (my own / Smart Campus / other: say what) | |
-| Baseline commit — the project brought in unchanged (§3 of the README) | |
-| Assistant (tool) | |
-| Exact model (with its version, or `not displayed`) | |
-| Where I ran the commands (my computer / Codespace / Bolt terminal / …) | |
+| Project (name, and what it does in one line) | Smart Campus Room Availability — filters sample rooms and checks booking availability |
+| Language and stack | TypeScript, React, Vite, Vitest, npm |
+| Where it comes from (my own / Smart Campus / other: say what) | Smart Campus; copied unchanged from this repository's `sis-04/app` on `origin/sis-04`; not from a Week 10 or 11 worksheet |
+| Baseline commit — the project brought in unchanged (§3 of the README) | `a9e8123` |
+| Assistant (tool) | Copilot SDK in VS Code |
+| Exact model (with its version, or `not displayed`) | not displayed |
+| Where I ran the commands (my computer / Codespace / Bolt terminal / …) | Local Windows computer, Node.js v24.14.0, npm 11.9.0 |
 
 ---
 
@@ -31,11 +31,11 @@ Real paths in `project/`.
 
 | Part | Where (paths) and what it does |
 | --- | --- |
-| Entry points | |
-| Modules | |
-| Dependencies (and where they are declared) | |
-| Tests | |
-| Build / run scripts | |
+| Entry points | `project/index.html`; `project/src/main.tsx` mounts `src/App.tsx` |
+| Modules | `project/src/App.tsx` UI/state; `src/booking.ts` booking rules; `src/filter.ts` capacity/equipment filtering; `src/rooms.ts` room data and types |
+| Dependencies (and where they are declared) | `project/package.json`, exact resolved tree in `project/package-lock.json`; React/React DOM runtime, Vite/TypeScript/Vitest development |
+| Tests | `project/src/rooms.test.ts`, Vitest unit tests |
+| Build / run scripts | `npm run build` (TypeScript plus Vite); `npm run dev -- --host 127.0.0.1`; `npm test` |
 
 ### 2.2 Commands
 
@@ -44,16 +44,29 @@ At least three. **Kind:** `test`, `lint`, `type`, `build` or `run`. **Exists:** 
 
 | Command | Kind | Exists | Result | Note |
 | --- | --- | --- | --- | --- |
-| | | | | |
-| | | | | |
-| | | | | |
+| `npm ci` | run | yes | pass | Installed the lockfile's 105 packages; npm reported 5 advisories in development dependencies. |
+| `npm test` | test | yes | pass | Vitest: 1 file and 16 tests passed. |
+| `npm run build` | build | yes | pass | `tsc` and Vite production build completed. |
+| `npm run lint` | lint | no | missing | `package.json` has no lint script. |
+| `npm audit` | test | yes | fail | Baseline audit exited 1 and reported 5 advisories in development tooling; see §5/§6. |
 
 ### 2.3 Baseline output
 
 The **real** output of the baseline test run (or of running the program, if there were no tests):
 
 ```text
-(paste here)
+> smart-campus-availability@0.0.0 test
+> vitest run
+
+
+ RUN  v3.2.7 C:/se-practice-sis05/sis-05/project
+
+ ✓ src/rooms.test.ts (16 tests) 7ms
+
+ Test Files  1 passed (1)
+      Tests  16 passed (16)
+   Start at 21:29:11
+   Duration 646ms (transform 64ms, setup 0ms, collect 64ms, tests 7ms, environment 0ms, prepare 169ms)
 ```
 
 ### 2.4 Weaknesses and missing checks
@@ -63,9 +76,11 @@ it) or `assumption` (not yet shown).
 
 | # | Weakness or missing check | Evidence | Kind |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | The README's setup commands point to the old `sis-04/app` location instead of `project/`. | `project/README.md` lines 6–8 say `cd sis-04/app`, `npm install`, `npm run dev`. | fact |
+| 2 | Availability checks can use a room excluded by the current filters. | `project/src/App.tsx` line 25 derives `matchingRooms`, but line 60 passes all `ROOMS` to `checkRoom`; `selectedRoomIsVisible` is not checked in `check()`. | fact |
+| 3 | Zero or negative attendee counts are not rejected by the filter. | `project/src/App.tsx` lines 74–79 only set the HTML `min` attribute and store `Number(value)`; `project/src/filter.ts` lines 7–8 compares capacity without validating the count. | fact |
+| 4 | There is no configured lint script or CI workflow in the project. | `project/package.json` has test/build/dev scripts but no lint script; no `.github/workflows` exists under `project/`. | fact |
+| 5 | The baseline dependency tree has advisories. | Baseline `npm audit` output: “5 vulnerabilities (2 moderate, 1 high, 2 critical)”; audit identifies `vitest`, `@vitest/mocker`, `tinypool` and `vite`/`esbuild`. | fact |
 
 ### 2.5 Acceptance criteria
 
@@ -73,9 +88,11 @@ Three to five things that must still be true after every change, and how you che
 
 | ID | Must remain true | How I check it (a test, a command, a step) |
 | --- | --- | --- |
-| AC1 | | |
-| AC2 | | |
-| AC3 | | |
+| AC1 | Booking checks reject past, reversed, overlong, blocked, and overlapping intervals. | `npm test`, existing T01–T08 in `src/rooms.test.ts`. |
+| AC2 | Room filtering requires sufficient capacity and every requested equipment item. | `npm test`, T09–T13 and new R2 boundary regression test. |
+| AC3 | An availability result is never computed for a room outside the current filter result. | `npm test`, new R1 regression test; review the `App.tsx` call site. |
+| AC4 | Invalid attendee counts do not make rooms appear eligible. | `npm test`, new R2 regression test for zero and negative values. |
+| AC5 | A clean checkout can install from the lockfile and pass tests/build. | From `project/`: `npm ci`, `npm test`, `npm run build`. |
 
 ---
 
@@ -85,9 +102,9 @@ Three to five things that must still be true after every change, and how you che
 
 | | |
 | --- | --- |
-| File (`project/AGENTS.md` or `project/CLAUDE.md`) | |
-| Created or improved? | |
-| Does the assistant load it by itself? (`yes` / `no, I pasted it` / `not sure, I pasted it`) | |
+| File (`project/AGENTS.md` or `project/CLAUDE.md`) | `project/AGENTS.md` |
+| Created or improved? | Created after the unchanged baseline commit. |
+| Does the assistant load it by itself? (`yes` / `no, I pasted it` / `not sure, I pasted it`) | No; it was not auto-loaded in the separate worktree. I supplied its relevant content in the risk-review prompt. |
 
 ### 3.2 What it covers
 
@@ -95,13 +112,13 @@ Where each topic is in the file (the heading, or the line).
 
 | Topic | Where in the file |
 | --- | --- |
-| Purpose | |
-| Architecture | |
-| Setup | |
-| Safe commands | |
-| Coding conventions | |
-| Test expectations | |
-| Forbidden actions | |
+| Purpose | `## Purpose` |
+| Architecture | `## Architecture` |
+| Setup | `## Setup` |
+| Safe commands | `## Safe commands` |
+| Coding conventions | `## Coding conventions` |
+| Test expectations | `## Test expectations` |
+| Forbidden actions | `## Forbidden actions` |
 
 ---
 
@@ -109,24 +126,57 @@ Where each topic is in the file (the heading, or the line).
 
 ### 4.1 The maintainability problem
 
-<!-- One problem: the file and lines, and why it makes the code harder to change. Write below this line -->
+The maintainability issue is that `src/App.tsx` contains UI state and the `check()` input-to-domain
+translation (lines 44–62), while also coordinating room filters and booking rules. This makes the
+interaction path harder to test independently. There is only one booking policy and one UI, so the
+problem is small; it does not yet justify a broader architecture change.
 
 ### 4.2 The pattern I evaluated
 
-<!-- Strategy, Adapter, or another you can name; what it would change for this problem. Write below this line -->
+I evaluated **Strategy**. It could move alternative booking policies behind a common interface,
+which would help if the app had multiple policies (for example, different campus schedules).
+Currently every room uses the same fixed rules in `src/booking.ts`; no second policy or replaceable
+algorithm exists. An Adapter has no external or incompatible API to wrap, so it does not fit.
 
 ### 4.3 My decision, before and after
 
-**Decision:** applied / not warranted
+**Decision:** not warranted
 
-<!-- Why, and the structure before and after (functions, modules, or a diagram in a code block). Write below this line -->
+Adding Strategy classes now would add indirection without a second policy to select. I made no
+pattern refactor. Before: `App.tsx` collects the UI values and calls `filterRooms` / `checkRoom`;
+`booking.ts` and `filter.ts` hold the domain rules. After: the same small structure remains. The
+separate agent-readiness fixes are tracked in §8 and are not represented as a pattern refactor.
 
 ### 4.4 The acceptance criteria still hold
 
 The real output of the same checks, run after the decision:
 
 ```text
-(paste here)
+> smart-campus-availability@0.0.0 test
+> vitest run
+
+
+ RUN  v3.2.7 C:/se-practice-sis05/sis-05/project
+
+ ✓ src/rooms.test.ts (16 tests) 8ms
+
+ Test Files  1 passed (1)
+      Tests  16 passed (16)
+   Start at 21:46:34
+   Duration 630ms (transform 59ms, setup 0ms, collect 57ms, tests 8ms, environment 0ms, prepare 173ms)
+
+> smart-campus-availability@0.0.0 build
+> tsc && vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 34 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.43 kB │ gzip:  0.29 kB
+dist/assets/index-mPLfKp05.css    0.94 kB │ gzip:  0.44 kB
+dist/assets/index-B_wOV1zd.js   146.24 kB │ gzip: 47.22 kB
+✓ built in 652ms
 ```
 
 ---
