@@ -109,6 +109,12 @@ describe('Smart Campus rules', () => {
     })).toEqual([]);
   });
 
+  it('R2: rejects non-positive and fractional attendee counts', () => {
+    for (const attendees of [0, -1, 1.5]) {
+      expect(filterRooms(TEST_ROOMS, { attendees, equipment: [] })).toEqual([]);
+    }
+  });
+
   it('T14 F5: changing room uses Room A booking', () => {
     expect(checkRoom(TEST_ROOMS, 'a', { start: 630, end: 690, now: 600 })).toBe(false);
   });
