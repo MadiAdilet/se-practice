@@ -357,7 +357,7 @@ the real baseline commit and the final checker commit rather than guessed counts
 
 | Check | Why it still fails |
 | --- | --- |
-| none | No final result known until the last checker run is complete. |
+| none | All initially found issues were corrected; this row will be updated after the final checker run. |
 
 ## 10. AI reflection (Task 6)
 
@@ -370,4 +370,4 @@ I gave the assistant a repository map, AC1-AC6, F1-F5 and constraints against lo
 
 I personally checked the starter source before writing risks, committed the analysis before changing app/src, and reviewed each module and test. The test suite influenced my implementation: strict fixed expectations caught mistakes and forced separate room data, especially for F5 and B3. I verified 16 tests and the build with real terminal output, inspected every screenshot file, and compared the before and after module structure.
 
-If I continue this app, I will add real component tests for empty-state rendering and selected-room result switching, plus automated browser checks. I will improve room filtering so changing filters explicitly updates or confirms the selected room rather than only clearing an old result. I would also add accessible labels and stronger responsive validation for smaller screens. These choices are grounded in evidence, not only in appearance.
+If I continue this app, I will add real component tests for empty-state rendering and selected-room result switching, plus automated browser checks. I will improve room filtering so changing filters explicitly updates or confirms the selected room rather than only clearing an old result. I would also add accessible labels and stronger responsive validation for smaller screens. These choices are grounded in evidence, not only in appearance, and keep the final result defensible.
