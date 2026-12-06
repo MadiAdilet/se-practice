@@ -43,6 +43,11 @@ export default function App() {
 
   function check() {
     setResult(null);
+    if (!selectedRoomIsVisible) {
+      setError('Select a room that matches the current filters.');
+      return;
+    }
+
     if (!start || !now || (!end && !endOfDay)) {
       setError('Fill in the current time, the start and the end.');
       return;
@@ -57,7 +62,7 @@ export default function App() {
       return;
     }
     setError('');
-    setResult(checkRoom(ROOMS, roomId, {
+    setResult(checkRoom(matchingRooms, roomId, {
       start: startMinutes,
       end: endMinutes,
       now: nowMinutes,
@@ -122,7 +127,7 @@ export default function App() {
         </p>
       )}
 
-      <button onClick={check} disabled={matchingRooms.length === 0}>Check availability</button>
+      <button onClick={check} disabled={matchingRooms.length === 0 || !selectedRoomIsVisible}>Check availability</button>
       {error && <p className="error">{error}</p>}
       {result !== null && (
         <p className={`result ${result ? 'available' : 'unavailable'}`}>
