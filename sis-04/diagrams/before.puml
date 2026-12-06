@@ -1,0 +1,25 @@
+' diagrams/before.puml — the modules and components of your STARTING POINT and what depends on what.
+' Replace this stub. A component diagram is enough, for example:
+'
+'   @startuml
+'   component "App.tsx" as App
+'   component "booking.ts" as Booking
+'   App --> Booking : canBook()
+'   note right of App : rooms, times and the result all live here
+'   @enduml
+'
+@startuml
+component "App.tsx" as App
+component "Local ROOMS" as Rooms
+component "check()" as Check
+component "index.css" as CSS
+
+App *-- Rooms : contains
+App *-- Check : contains
+App --> CSS : styles
+note right of Check
+  Time parsing, AC1-AC5,
+  room bookings and UI
+  decisions all in App
+end note
+@enduml
