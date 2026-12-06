@@ -56,15 +56,6 @@ export default function App() {
       setError('The end time must be after the start time.');
       return;
     }
-    if (startMinutes <= nowMinutes) {
-      setError('The start time must be in the future.');
-      return;
-    }
-    if (endMinutes - startMinutes > 120) {
-      setError('A booking cannot be longer than 120 minutes.');
-      return;
-    }
-
     setError('');
     setResult(checkRoom(ROOMS, roomId, {
       start: startMinutes,
