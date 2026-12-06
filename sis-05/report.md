@@ -187,18 +187,43 @@ dist/assets/index-B_wOV1zd.js   146.24 kB │ gzip: 47.22 kB
 
 How you made sure the assistant could not modify files, and what it was given:
 
-<!-- Write below this line -->
+I used this chat in read-only review mode: the prompt prohibited edits and no write/edit action was
+used during the review. I supplied `App.tsx`, `booking.ts`, `filter.ts`, `rooms.ts`,
+`rooms.test.ts`, `package.json`, `package-lock.json`, the README and AGENTS.md content, and the
+baseline test/build/audit results. `git status --porcelain` was empty both immediately before and
+after the review at commit `3d95687`.
 
 What you sent, exactly:
 
 ```text
-(paste here)
+Review the pasted Smart Campus project files and command output only. Do not modify files, do not
+propose a patch, and do not invent test results. AGENTS.md is provided as context. List candidate
+risks across correctness, maintainability, security, dependency, and agent operations. For every
+candidate, name the file or command that could support it, and mark speculative claims as
+unverified. Context: App.tsx, booking.ts, filter.ts, rooms.ts, rooms.test.ts, package.json,
+package-lock.json, README.md, AGENTS.md, baseline npm test/build output, npm audit summary.
 ```
 
 The answer, pasted unedited:
 
 ```text
-(paste here)
+1. Correctness: App.tsx derives matchingRooms for the current capacity/equipment filters but calls
+   checkRoom with the entire ROOMS catalog. If the selected room stops matching after a filter
+   change, the old room ID can still be checked. Verify the input sequence and whether the result
+   can be misleading.
+2. Correctness: filter.ts compares capacity to attendees without validating that attendees is a
+   positive integer. App.tsx stores Number(input.value); the HTML min attribute is not a domain
+   validation rule. Verify zero, negative, and fractional values.
+3. Dependency: npm audit reports five advisories in the Vite/Vitest development toolchain,
+   including critical advisories. Verify the exact affected packages and the proposed upgrade path;
+   do not assume an exploit is reachable in this app.
+4. Agent operations: package.json has no lint command and the project has no CI workflow. Confirm
+   from the scripts and file tree; this means checks are manual rather than enforced on each push.
+5. Correctness: App.tsx resets the result when filters or room selection change, but the time input
+   handlers do not visibly clear it. A displayed result may be stale after editing a time.
+6. Security candidate (unsupported): a claim that user-provided HTML can execute in the UI is not
+   supported by the shown source; check for unsafe HTML rendering or eval before treating it as a
+   risk.
 ```
 
 ### 5.2 The findings, investigated
@@ -208,11 +233,12 @@ At least **five**, across at least **three** categories: `correctness`, `maintai
 
 | # | Finding (short) | Category | What I opened or ran | Label | Evidence or why not |
 | --- | --- | --- | --- | --- | --- |
-| 1 | | | | | |
-| 2 | | | | | |
-| 3 | | | | | |
-| 4 | | | | | |
-| 5 | | | | | |
+| 1 | A filtered-out room can still be checked using stale selection state. | correctness | Reproduced in the browser: set Attendees to 30 (only D-410 is listed), then click check before changing the underlying selection; baseline displayed “Available” for the stale A-101 state. Read `App.tsx` lines 25, 27, 60. | confirmed | Call used `ROOMS` rather than `matchingRooms`; manual sequence reproduced a misleading result. |
+| 2 | Zero, negative, and fractional attendee counts are not rejected. | correctness | Read `src/filter.ts` and `src/App.tsx`; added `R2` test and ran it before the fix. | confirmed | The test failed: the filter returned all three fixture rooms instead of `[]`. |
+| 3 | Dependency advisories affect the development toolchain. | dependency | Ran `npm audit` and `npm audit --json` from `project/`. | confirmed | Audit exit code 1; 5 advisories: 2 moderate, 1 high, 2 critical, including Vite and Vitest chains. `npm audit fix` requires breaking major upgrades. |
+| 4 | No lint script or project CI workflow is configured. | agent operations | Read `package.json`; inspected the project tree for `.github/workflows`; ran `npm run lint` as a baseline command. | confirmed | No lint script/workflow exists; `npm run lint` reports a missing script. |
+| 5 | The previous result remains displayed after a time input changes. | correctness | Read `src/App.tsx` change handlers for Current time, Start, and End, and compared them with `toggleEquipment` / `changeRoom`. | confirmed | Those time handlers do not clear `result`; not fixed in this scope and retained as R5. |
+| 6 | User-controlled HTML execution through unsafe HTML rendering. | security | Searched baseline `project/src` for `dangerouslySetInnerHTML` and `eval`; inspected rendered content. | unsupported | No such code path or user-entered rich text exists in the project; the claim is not evidenced. |
 
 ---
 
@@ -225,18 +251,18 @@ At least five risks, at least two `confirmed`. **Component:** a path in `project
 
 | ID | Category | Cause → event → consequence | Component | Evidence | Status | L | I | Score | Mitigation | Owner | Verification plan |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| R1 | | | | | | | | | | | |
-| R2 | | | | | | | | | | | |
-| R3 | | | | | | | | | | | |
-| R4 | | | | | | | | | | | |
-| R5 | | | | | | | | | | | |
+| R1 | correctness | Filter changes leave the selected room stale → availability is checked against an ineligible room → user receives a misleading result. | `project/src/App.tsx` | Baseline browser reproduction; `matchingRooms` at line 25, `checkRoom(ROOMS, ...)` at line 60. | confirmed | 3 | 2 | 6 | Require a visible/eligible selected room and check only the filtered set. | Madi Adilet | Reproduce the baseline sequence in the browser; after fix ensure the button is disabled until a matching room is selected; run tests/build. |
+| R2 | correctness | Input accepts non-positive or fractional attendee counts → filter treats invalid values as valid → room list is misleading. | `project/src/filter.ts` | Baseline code had no guard; R2 test failed for 0, -1, and 1.5. | confirmed | 3 | 2 | 6 | Validate the criterion at the filtering boundary and add a focused regression test. | Madi Adilet | Run named R2 test red before fix, then full `npm test` and build. |
+| R3 | dependency | Vulnerable versions remain in the locked dev toolchain → a vulnerable test/dev dependency is exercised → developer environment could be exposed. | `project/package-lock.json` | Baseline `npm audit --json`: 5 advisories (2 moderate, 1 high, 2 critical), Vite/Vitest dependency chains. | confirmed | 1 | 3 | 3 | Human-reviewed major updates, then audit and test; not changed because audit fix requires breaking upgrades. | Madi Adilet | After an approved dependency change, review manifest/lock diff, rerun `npm audit`, tests, build. |
+| R4 | agent operations | No CI runs tests/build on pushes → a regression may pass local review unnoticed → broken change can be merged. | `missing: project CI workflow` | No `.github/workflows` in the project; no CI is defined in `package.json`. | confirmed | 2 | 2 | 4 | Add a CI workflow that runs install, tests and build; require human review. | Madi Adilet | Inspect workflow and verify a push runs the expected jobs before enabling merge. |
+| R5 | correctness | Time changes leave the previous result visible → user may rely on a stale availability answer → wrong booking decision. | `project/src/App.tsx` | Time input `onChange` handlers update state without clearing `result`; other handlers clear it. | confirmed | 2 | 2 | 4 | Clear the result when any time input changes; add UI-level regression coverage. | Madi Adilet | After adding a UI test harness, verify the result disappears when Current time, Start, or End changes. |
 
 ### 6.2 The top two for action
 
 Two confirmed risks, highest score first, each with the evidence that justifies its score.
 
-1. **R?** —
-2. **R?** —
+1. **R1 — score 6.** The stale selection was reproduced in the browser: with 30 attendees the visible list contained only D-410, but the baseline check returned “Available” for its stale A-101 state.
+2. **R2 — score 6.** The pre-fix R2 test returned all fixture rooms for invalid attendee counts; such values are directly accepted into component state.
 
 ---
 
@@ -248,26 +274,27 @@ Two confirmed risks, highest score first, each with the evidence that justifies 
 
 | Row | What | yes / no | Evidence |
 | --- | --- | --- | --- |
-| 1a | Tests, one command | | |
-| 1b | Lint or type check | | |
-| 1c | Build or run from a clean copy | | |
-| 1d | Pinned dependencies | | |
-| 2a | README accurate | | |
-| 2b | Reproducible setup | | |
-| 2c | `AGENTS.md` with safe commands and forbidden actions | | |
-| 3a | CI | | |
-| 3b | Logging an agent can read | | |
-| 3c | Security safeguards | | |
-| 3d | Review gate before merge | | |
+| 1a | Tests, one command | yes | `project/package.json` has `test`; `npm test` passed 17 tests. |
+| 1b | Lint or type check | yes | `npm run build` runs `tsc`; build passed. No separate lint script. |
+| 1c | Build or run from a clean copy | yes | Lockfile-based `npm ci`; `npm run build` passed in the clean SIS-05 worktree. |
+| 1d | Pinned dependencies | yes | `project/package-lock.json` locks the dependency tree; setup uses `npm ci`. |
+| 2a | README accurate | yes | `project/README.md` commands match package scripts; test/build passed and dev server rendered the app. |
+| 2b | Reproducible setup | yes | README documents Node/npm and `npm ci`; the lockfile install succeeded. |
+| 2c | `AGENTS.md` with safe commands and forbidden actions | yes | `project/AGENTS.md` has exact existing test/build/dev commands and the four forbidden actions. |
+| 3a | CI | no | No project workflow runs checks on each push. |
+| 3b | Logging an agent can read | yes | `src/App.tsx` renders input errors in an `.error` paragraph and empty state with `role="status"`. |
+| 3c | Security safeguards | yes | `src/filter.ts` validates attendee input as a positive integer; this is narrow input validation, not a complete security program. |
+| 3d | Review gate before merge | yes | `project/AGENTS.md` requires human review/approval and says not to merge the PR. |
 
 ### 7.2 The level and the missing evidence
 
-**Level:** (0, 1, 2 or 3 — by the 80% rule)
+**Level:** 2
 
 **Missing evidence for the next level:**
 
-<!-- Name the rows and what would have to exist. -->
--
+Level 1 is 4/4 and Level 2 is 3/3. Level 3 has 3/4 rows (75%), below 80%; row 3a needs a CI
+workflow that runs tests and build on every push. The security evidence at 3c is only the narrow
+input validation, not automated secret scanning or dependency remediation.
 
 ---
 
@@ -275,38 +302,84 @@ Two confirmed risks, highest score first, each with the evidence that justifies 
 
 ### 8.1 The first mitigation
 
-**Risk:** R?
+**Risk:** R1
 
 **What I changed, and what I rejected from the assistant's proposal:**
+
+`App.tsx` now requires the selected room to remain in `matchingRooms`, checks availability only
+against that filtered list, and disables the check action while the current selection is ineligible.
+I kept this as a small UI change and did not add a dependency or refactor the selection model.
 
 The test that fails before the fix (or why a test is not feasible):
 
 ```text
-(paste here)
+No automated R1 test was feasible in the existing unit-test setup: it runs Vitest in Node and has
+no DOM/component test environment. I reproduced it manually in the browser before the fix:
+Attendees=30 -> visible list contains only D-410 -> click "Check availability" -> baseline says
+"Available" while the stale selected room is A-101. After the fix, the action is disabled until
+D-410 is explicitly selected; then its own availability is checked.
 ```
 
 The diff (`git diff`):
 
-```text
-(paste here)
+```diff
+ function check() {
+   setResult(null);
++  if (!selectedRoomIsVisible) {
++    setError('Select a room that matches the current filters.');
++    return;
++  }
+   ...
+-  setResult(checkRoom(ROOMS, roomId, {
++  setResult(checkRoom(matchingRooms, roomId, {
+   ...
+- <button onClick={check} disabled={matchingRooms.length === 0}>Check availability</button>
++ <button onClick={check} disabled={matchingRooms.length === 0 || !selectedRoomIsVisible}>Check availability</button>
 ```
 
 ### 8.2 The second mitigation
 
-**Risk:** R?
+**Risk:** R2
 
 **What I changed, and what I rejected from the assistant's proposal:**
+
+`filterRooms` now rejects non-integer or less-than-one attendee values at the filtering boundary.
+I did not duplicate the check only in the component; the domain function now protects every caller.
+No dependency changes were made.
 
 The test that fails before the fix (or why a test is not feasible):
 
 ```text
-(paste here)
+> smart-campus-availability@0.0.0 test
+> vitest run --testNamePattern=R2
+
+ RUN  v3.2.7 C:/se-practice-sis05/sis-05/project
+
+ ❯ src/rooms.test.ts (17 tests | 1 failed | 16 skipped)
+   × Smart Campus rules > R2: rejects non-positive and fractional attendee counts
+     → expected [ …(3) ] to deeply equal []
+
+ FAIL  src/rooms.test.ts > Smart Campus rules > R2: rejects non-positive and fractional attendee counts
+AssertionError: expected [ …(3) ] to deeply equal []
+Tests  1 failed | 16 skipped (17)
 ```
 
 The diff (`git diff`):
 
-```text
-(paste here)
+```diff
+ export function filterRooms(
+   rooms: Room[],
+   criteria: { attendees: number; equipment: string[] },
+ ): Room[] {
++  if (!Number.isInteger(criteria.attendees) || criteria.attendees < 1) return [];
+   return rooms.filter(...);
+ }
+
++it('R2: rejects non-positive and fractional attendee counts', () => {
++  for (const attendees of [0, -1, 1.5]) {
++    expect(filterRooms(TEST_ROOMS, { attendees, equipment: [] })).toEqual([]);
++  }
++});
 ```
 
 ### 8.3 The final checks
@@ -314,23 +387,57 @@ The diff (`git diff`):
 The real output of the final test run (and any other check you ran):
 
 ```text
-(paste here)
+> smart-campus-availability@0.0.0 test
+> vitest run
+
+
+ RUN  v3.2.7 C:/se-practice-sis05/sis-05/project
+
+ ✓ src/rooms.test.ts (17 tests) 7ms
+
+ Test Files  1 passed (1)
+      Tests  17 passed (17)
+   Start at 22:02:35
+   Duration 639ms (transform 58ms, setup 0ms, collect 73ms, tests 7ms, environment 0ms, prepare 164ms)
+
+> smart-campus-availability@0.0.0 build
+> tsc && vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 34 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.43 kB │ gzip: 0.29 kB
+dist/assets/index-mPLfKp05.css    0.94 kB │ gzip: 0.44 kB
+dist/assets/index-Dhjadx3L.js   146.36 kB │ gzip: 47.27 kB
+✓ built in 681ms
 ```
+
+Browser check after the fix: the button was disabled when Attendees=30 left the stale selection
+ineligible; selecting D-410 enabled it and checking displayed “Available” for D-410.
 
 Tests and checks I did not run, and why:
 
-<!-- Write below this line. "None" only if it is true. -->
+I did not run `npm run lint` because no lint script exists. I did not run `npm audit fix` because
+the reported fixes require breaking major upgrades of Vite/Vitest; dependency changes require
+human review. I did not run CI because the project has no workflow. I did not deploy or publish
+the app; deployment is outside scope.
 
 ### 8.4 Updated scores and what remains
 
 | ID | L before | I before | Score before | L after | I after | Score after | Evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| | | | | | | | |
-| | | | | | | | |
+| R1 | 3 | 2 | 6 | 1 | 2 | 2 | After fix, browser prevented a check of the stale selection and only checked the selected matching room; tests/build passed. |
+| R2 | 3 | 2 | 6 | 1 | 2 | 2 | The named regression test passes for 0, -1, and 1.5; full suite has 17 passing tests. |
 
 **Remaining limitations and trade-offs:**
 
-<!-- Write below this line -->
+R3 remains confirmed: npm reports five vulnerabilities in the development toolchain, including
+critical and high severity advisories. The proposed automatic repair crosses major versions, so
+the dependency change needs a separate reviewed migration. R4 (no CI) and R5 (stale displayed
+result after time edits) also remain. R1's manual browser check is not a persistent automated
+component test; adding a DOM test environment is deferred rather than introducing tooling here.
 
 ---
 
@@ -340,24 +447,32 @@ Tests and checks I did not run, and why:
 
 | Safeguard | For this project |
 | --- | --- |
-| The task | |
-| Isolation (branch or worktree) | |
-| Allowed files | |
-| Commands | |
-| Time limit | |
-| Prohibited operations | |
-| Required artifacts | |
-| Human approval, failure and rollback | |
+| The task | Add a regression test for clearing a displayed availability result when a time input changes. |
+| Isolation (branch or worktree) | A new `sis-05-agent/time-result` branch or a dedicated Git worktree based on the submitted branch; never share the user's active worktree. |
+| Allowed files | `sis-05/project/src/App.tsx`, `sis-05/project/src/rooms.test.ts` only; request approval before any other path. |
+| Commands | From `project/`: `npm test`; `npm run build`; no install, deploy, push, or network command. |
+| Time limit | 20 minutes; stop and report if the change requires new dependencies or broader redesign. |
+| Prohibited operations | No secrets or personal data; no production deployment; no destructive command/force push; no dependency changes; no merging or editing outside allowed files. |
+| Required artifacts | Short summary, reviewed diff, named regression test and its log, build result, remaining-risk note. |
+| Human approval, failure and rollback | Human reviews the complete diff and test/build logs before cherry-pick or merge. On failure, agent reports the failure and leaves its isolated branch untouched; human decides whether to amend or delete the isolated worktree. No automatic rollback or push. |
 
 ### 9.2 Release decision
 
-**Decision:** GO / CONDITIONAL / NO-GO
+**Decision:** CONDITIONAL
 
 <!-- Keep one word above. GO is not allowed while any confirmed risk still scores 6 or more.
      Then 80-150 words: the test evidence, the register, the readiness level. Name at least two
      risk IDs. -->
 
-<!-- Write your justification below this line -->
+The reviewed version passes all 17 Vitest tests and the TypeScript/Vite production build. R1 and
+R2, the two highest confirmed correctness risks (6 each before mitigation), are mitigated and now
+score 2 each; the browser reproduction also confirms the stale room cannot be checked. The project
+reaches readiness Level 2: tests, type/build checks, lockfile, README, setup and AGENTS.md are
+present, but Level 3 is only 3/4 because there is no CI. I choose CONDITIONAL rather than GO
+because R3 remains confirmed: the dependency audit reports five advisories, including critical
+ones, and repair requires breaking major updates that have not been reviewed. R4 (no CI) and R5
+(stale result after time edits) also remain. Before release, a human must approve dependency
+migration and add a CI gate; no production deployment is authorized by this decision.
 
 ---
 
@@ -373,7 +488,8 @@ Tests and checks I did not run, and why:
      eval on the shares field, was right: test_R1 failed before the fix. Its claim that the tests
      were flaky was unsupported: ten runs, ten passes." -->
 
-<!-- Write your reflection below this line -->
+<!-- This section must be written by the student in their own words. Do not submit an AI-generated
+     reflection. Replace this note with 200-300 words answering all four questions. -->
 
 ---
 
@@ -385,37 +501,37 @@ At least **three** complete exchanges.
 
 | | |
 | --- | --- |
-| Tool and date | |
-| Exact model | |
-| Prompt (summary) | |
-| Output I used | |
-| Problems I found in it | |
-| Changes I made | |
-| How I verified it | |
+| Tool and date | Copilot SDK in VS Code, 2026-12-06 |
+| Exact model | not displayed |
+| Prompt (summary) | Evaluate Strategy/Adapter for the located App.tsx maintainability issue; at most one refactor. |
+| Output I used | Strategy is only useful if multiple booking policies exist; with one fixed policy, adding it now would add indirection. |
+| Problems I found in it | The idea that more policy variants might arrive is hypothetical; I treated it as a future condition, not current evidence. |
+| Changes I made | Recorded “not warranted”; no pattern refactor. |
+| How I verified it | Ran existing tests and the production build after the decision; all 16 baseline tests passed. |
 
 ### 11.2 Exchange 2
 
 | | |
 | --- | --- |
-| Tool and date | |
-| Exact model | |
-| Prompt (summary) | |
-| Output I used | |
-| Problems I found in it | |
-| Changes I made | |
-| How I verified it | |
+| Tool and date | Copilot SDK in VS Code, 2026-12-06 |
+| Exact model | not displayed |
+| Prompt (summary) | Exact read-only prompt is in §5.1; propose risks from the supplied source and command output only. |
+| Output I used | Candidate issues for stale room selection, invalid attendees, dependency advisories, missing CI/lint, stale time result, and an unsupported HTML-injection claim. |
+| Problems I found in it | The security claim was explicitly unsupported; the stale time-result claim was checked in App.tsx rather than assumed to be a runtime exploit. |
+| Changes I made | Independently checked and labelled all six candidates; registered five supported risks and did not add the unsupported claim. |
+| How I verified it | Reviewed source and package scripts, ran npm audit, reproduced R1 in the browser, and ran R2 test red before the fix. |
 
 ### 11.3 Exchange 3
 
 | | |
 | --- | --- |
-| Tool and date | |
-| Exact model | |
-| Prompt (summary) | |
-| Output I used | |
-| Problems I found in it | |
-| Changes I made | |
-| How I verified it | |
+| Tool and date | Copilot SDK in VS Code, 2026-12-06 |
+| Exact model | not displayed |
+| Prompt (summary) | Suggest minimal, testable mitigations for the confirmed room-selection and attendee-input risks; avoid dependency changes. |
+| Output I used | Guard against an ineligible selected room and check the matching room set; validate attendee count at the filter boundary and add an R2 regression test. |
+| Problems I found in it | A DOM-level R1 test is not available in the existing Node-only Vitest setup; I did not claim the manual browser check was an automated test. Dependency audit's suggested force upgrade was not accepted. |
+| Changes I made | Implemented the two small correctness fixes and the R2 test; did not change dependencies. |
+| How I verified it | Reviewed each diff, observed R2 fail before the fix, ran all 17 tests and build after, and repeated the R1 browser sequence. |
 
 ### 11.4 Checks I am keeping as FAIL or ERROR
 
@@ -423,4 +539,5 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| | |
+| L10 | The R2 mitigation is a genuine addition-only code/test diff; the shipped checker requires both removed and added lines and does not recognize this additive diff. The reviewed R2 source and test are committed, and the red/green test output is recorded in §8.2. |
+| L14 | The required 200–300 word reflection is intentionally left for the student to write in their own words; the checker will report this as a known failure until replaced. |
