@@ -13,7 +13,7 @@ assistant:
 
 project:
   starting_point: week-08
-  baseline_commit: 39a8c6b
+  baseline_commit: 20ff63e
   language: ts
   vitest: 2.1.9
 
@@ -36,7 +36,7 @@ checker:
   pass: 31
   fail: 0
   error: 0
-  commit: bb73baf
+  commit: 8653ec6
   known_fails: []
 
 review_findings:

@@ -12,7 +12,7 @@
 | Exact model (with its version, or `not displayed`) | not displayed |
 | Where the assistant read the project (Bolt.new / Claude Code / Cursor / Copilot / chat with pasted files) | Copilot SDK in VS Code, repository workspace |
 | Starting point (`week-08` or `week-07`) | week-08 |
-| Baseline commit — the checkpoint of Part 0 | `39a8c6b` |
+| Baseline commit — the checkpoint of Part 0 | `20ff63e` |
 | Where I ran the tests (Bolt terminal / my computer / Codespace) | Local Windows PowerShell, `C:\se-practice\week-10\app` |
 | Vitest version (the `RUN  v…` line of a run) | 2.1.9 |
 
@@ -47,8 +47,8 @@ The **real** output of `npx vitest run` in `week-10/app/`, before any change:
 
  Test Files  1 passed (1)
       Tests  19 passed (19)
-   Start at  16:45:21
-   Duration  490ms (transform 40ms, setup 0ms, collect 47ms, tests 5ms, environment 0ms, prepare 128ms)
+   Start at  17:18:21
+   Duration  464ms (transform 37ms, setup 0ms, collect 45ms, tests 5ms, environment 0ms, prepare 123ms)
 ```
 
 ### 2.3 The agent reads the playbook
@@ -79,7 +79,7 @@ does not exist in `package.json`; `npx vitest run` is the available test command
 ### 3.1 The review prompt and the answer
 
 The review was produced in this Copilot SDK session while inspecting the baseline snapshot
-`39a8c6b`. The session had workspace-editing tools available; I did not enforce a separate
+`20ff63e`. The session had workspace-editing tools available; I did not enforce a separate
 read-only/Plan mode, so I cannot claim the assistant was unable to edit. No files were edited while
 writing this review, but this does not meet the assignment's enforced read-only requirement. The
 prompt below is included as the review request; it was not sent as a separate user turn.
@@ -251,7 +251,7 @@ index b786d88..1699778 100644
 
 ### 7.1 The regression test fails before the mitigation
 
-The risk it covers: **R2**. The real run, at commit `668f2da` before the room-catalogue refactor:
+The risk it covers: **R2**. The real run, at commit `ba95e08` before the room-catalogue refactor:
 
 ```text
  RUN  v2.1.9 C:/se-practice/.week10-evidence/week-10/app
@@ -260,7 +260,7 @@ The risk it covers: **R2**. The real run, at commit `668f2da` before the room-ca
    × R2: only one fictional room is available 8ms
      → expected [ { id: 'a101', …(3) }, …(1) ] to have a length of 1 but got 2
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
 
  FAIL  src/booking.test.ts > R2: only one fictional room is available
 AssertionError: expected [ { id: 'a101', …(3) }, …(1) ] to have a length of 1 but got 2
@@ -279,12 +279,12 @@ AssertionError: expected [ { id: 'a101', …(3) }, …(1) ] to have a length of 
     100| });
     101| 
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
 
  Test Files  1 failed (1)
       Tests  1 failed | 19 passed (20)
-   Start at  16:45:19
-   Duration  742ms (transform 59ms, setup 0ms, collect 86ms, tests 13ms, environment 0ms, prepare 132ms)
+   Start at  17:18:19
+   Duration  524ms (transform 57ms, setup 0ms, collect 72ms, tests 12ms, environment 0ms, prepare 126ms)
 ```
 
 ### 7.2 The manual UI check
@@ -465,8 +465,8 @@ The real output of the **full** suite after both mitigations. Every test must pa
 
  Test Files  1 passed (1)
       Tests  20 passed (20)
-   Start at  16:46:50
-   Duration  583ms (transform 41ms, setup 0ms, collect 48ms, tests 6ms, environment 0ms, prepare 126ms)
+   Start at  17:18:52
+   Duration  483ms (transform 45ms, setup 0ms, collect 52ms, tests 6ms, environment 0ms, prepare 125ms)
 ```
 
 ---
