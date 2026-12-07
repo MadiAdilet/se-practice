@@ -36,7 +36,7 @@ checker:
   pass: 31
   fail: 0
   error: 0
-  commit: 584f695
+  commit: bb73baf
   known_fails: []
 
 review_findings:
