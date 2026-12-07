@@ -37,4 +37,5 @@ Use one fictional room and invented bookings only; do not use real campus, timet
 
 - Make sure the page still loads.
 - Run `npx vitest run` and `npm run build`; both must pass before proposing acceptance.
+- Tests must pass before proposing a change as done.
 - Do not deploy or publish to an external production service.
