@@ -1,6 +1,5 @@
 import { expect, test } from 'vitest';
-import { canBook } from './booking';
-import { ROOMS } from './App';
+import { canBook, ROOMS } from './booking';
 
 const freshBookings = () => [{ start: 600, end: 660 }];
 const defaults = () => ({

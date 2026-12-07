@@ -1,12 +1,9 @@
 export type Interval = { start: number; end: number };
+type Room = { id: string; name: string; blocked: boolean; bookings: Interval[] };
 
-type BookingRequest = {
-  start: number;
-  end: number;
-  now: number;
-  blocked: boolean;
-  bookings: Interval[];
-};
+export const ROOMS: Room[] = [
+  { id: 'fictional-study', name: 'Fictional Study Room', blocked: false, bookings: [{ start: 600, end: 660 }] },
+];
 
 export function canBook({ start, end, now, blocked, bookings }: {
   start: number;
