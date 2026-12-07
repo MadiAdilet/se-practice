@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest';
 import { canBook } from './booking';
+import { ROOMS } from './App';
 
 const freshBookings = () => [{ start: 600, end: 660 }];
 const defaults = () => ({
@@ -92,4 +93,8 @@ test('BUG-B AC5: available check does not change bookings', () => {
   const before = structuredClone(bookings);
   expect(canBook({ start: 720, end: 780, now: 540, blocked: false, bookings })).toBe(true);
   expect(bookings).toEqual(before);
+});
+
+test('R2: only one fictional room is available', () => {
+  expect(ROOMS).toHaveLength(1);
 });
