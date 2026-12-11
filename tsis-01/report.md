@@ -77,7 +77,7 @@
 | --- | --- | --- | --- | --- |
 | Landing and navigation | US-01, US-02, US-05, US-06 | must | 1 | planned |
 | Localize and test | US-03, US-04 | must | 2 | planned |
-| Publish over HTTPS | NFR-05 | must | 2 | pending account |
+| Publish over HTTPS | NFR-05 | must | 2 | owner verified in Firefox |
 
 ### 2.5 Checkpoints
 
