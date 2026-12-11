@@ -8,8 +8,8 @@ PASS   W5   site/: English and two more languages declared                      
 PASS   W6   site/: UTF-8, a page title, an alt text on every image                                UTF-8, a title, every image with alt
 PASS   D1   design/: a use-case or sequence and a component or class diagram, as source           3 diagram source(s): design/components.puml, design/language-navigation.puml, design/use-cases.puml
 PASS   D2   design/: desktop and mobile wireframes                                                desktop and mobile wireframes
-FAIL   E1   evidence/: launch screenshots, desktop and mobile                                     no real screenshot evidence/launch-desktop or launch-mobile.png
-FAIL   E2   evidence/: one screenshot per language                                                evidence/lang-<code>.png for three languages (found none)
+PASS   E1   evidence/: launch screenshots, desktop and mobile                                     desktop and mobile launch screenshots
+PASS   E2   evidence/: one screenshot per language                                                screenshots for en, kk, ru
 FAIL   A1   ai-evidence.md: 6+ complete exchanges covering the six phases                         0 complete exchanges, 6 needed (phase, tool, date, context, a prompt of 10+ words, the response of 30+ words, an evaluation of 20+ words); no complete exchange for: planning, implementation, testing, debugging, refactoring, review
 PASS   L1   report 1: platform (free), assistant, model, stack, languages, hosting                setup recorded
 PASS   L2   report 2.1-2.2: the baseline; 8+ FR; 6+ NFR covering the seven qualities              baseline, 8 FR, 7 NFR, seven qualities
@@ -27,6 +27,6 @@ FAIL   L13  report 8: context, the review prompt, 3 accepted / 1 corrected / 1 r
 FAIL   L14  report 9.1-9.2: URL over HTTPS, commit, tag, date; checks on the deployed site        section 9.1: the final commit hash; 9.2: PASS or FAIL for every language, every navigation, every asset, every form, mobile
 FAIL   L15  report 10: the reflection, 400-600 words                                              section 10: 53 words, the task asks for 400-600
 ------------------------------------------------------------------------------
-SUMMARY pass=16 fail=10 error=0   (26 checks)
+SUMMARY pass=18 fail=8 error=0   (26 checks)
 Every FAIL or ERROR you keep goes in report.md section 9.3 and in submission.yml known_fails.
 One you report and explain costs you nothing extra. One you hide costs the whole criterion.
