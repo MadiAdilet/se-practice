@@ -320,16 +320,14 @@ Codex reviewed the rendered prototype and exercised the requirements through Pla
 
 ### 9.2 Checks on the deployed site
 
-HTTPS requests to the root, index.html, kk.html and styles.css on 2026-12-11 returned HTTP 503 from the cloud proxy. The proxy reported that its upstream connection terminated before headers arrived. The owner separately reported that the site worked in their browser and supplied three mobile Safari screenshots in the project chat. The screenshots show English, Russian and Kazakh coursework content in a single-column layout. The Russian and Kazakh captures show the public hostname in the address bar. The screenshots are visible in chat, with file attachments still needed for the repository evidence. They do not show the bottom of each page or establish that the latest About section was deployed.
+The owner reported that the public portfolio worked in their browser and supplied [desktop](evidence/launch-desktop.png) and [mobile](evidence/launch-mobile.png) screenshots, plus [English](evidence/lang-en.png), [Russian](evidence/lang-ru.png) and [Kazakh](evidence/lang-kk.png) views. The desktop capture shows the public hostname. The language captures show localized coursework headings and interface text. The mobile capture shows the single-column layout. These are user captures of the deployment.
 
-The owner also supplied desktop views in all three languages. The Kazakh view shows all three coursework cards arranged side by side. These views show the layout, while the browser address bar is outside the captures. Independent checks of the certificate, all navigation paths and the deployed source revision remain pending. The screenshots linked in section 7.3 were captured locally.
+Independent HTTPS requests to the root and several release files returned HTTP 503 from the cloud proxy. Its upstream connection terminated before the origin response. Certificate validity, all navigation paths and the exact deployed source revision remain unverified. Section 7.3 links to separate local browser checks.
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
-The [official checker](evidence/official-checker.txt) reported 16 PASS, 10 FAIL and 0 ERROR.
+The [official checker](evidence/official-checker.txt) reported 18 PASS, 8 FAIL and 0 ERROR.
 
-- **E1** no real screenshot evidence/launch-desktop or launch-mobile.png.
-- **E2** evidence/lang-<code>.png for three languages (found none).
 - **A1** 0 complete exchanges, 6 needed (phase, tool, date, context, a prompt of 10+ words, the response of 30+ words, an evaluation of 20+ words); no complete exchange for: planning, implementation, testing, debugging, refactoring, review.
 - **L4** section 2.5: the date, the commit hash and what changed for CP5.
 - **L7** section 5.1: the exact initial prompt (30+ words).
