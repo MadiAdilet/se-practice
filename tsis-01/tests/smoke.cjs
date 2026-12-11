@@ -4,16 +4,23 @@ const path = require("node:path");
 const { chromium } = require("playwright");
 
 const base = process.env.TSIS_BASE_URL || "http://127.0.0.1:3000/";
+const deployed = process.env.TSIS_RELEASE_CHECK === "1";
+const environment = deployed ? "Public HTTPS, Chromium" : "Local Chromium";
 const axePath = process.env.TSIS_AXE_PATH;
 const screenshots = process.env.TSIS_SCREENSHOT_DIR;
 const editions = { en: "index.html", kk: "kk.html", ru: "ru.html" };
 
 async function run() {
+  if (deployed) assert.equal(new URL(base).protocol, "https:");
   const browser = await chromium.launch({
     executablePath: process.env.TSIS_CHROMIUM || "/usr/bin/chromium",
     args: ["--no-sandbox"],
   });
-  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, javaScriptEnabled: false });
+  const page = await browser.newPage({
+    viewport: { width: 1440, height: 1000 },
+    // The public host may use a browser verification step before serving the static files.
+    javaScriptEnabled: deployed,
+  });
   const checks = [
     ["Navigation", "Load English landing page", "Author is visible", async () => {
       assert.equal((await page.goto(base)).status(), 200);
@@ -24,7 +31,7 @@ async function run() {
       assert.equal(new URL(page.url()).hash, "#work");
       assert.equal(await page.locator("article").count(), 3);
     }],
-    ["Language switching", "Follow locale links with scripts disabled", "All editions have the correct lang and current link", async () => {
+    ["Language switching", deployed ? "Follow locale links on the public host" : "Follow locale links with scripts disabled", "All editions have the correct lang and current link", async () => {
       for (const [lang, file] of Object.entries(editions)) {
         await page.locator(`nav a[href="${file}"]`).click();
         assert.equal(await page.locator("html").getAttribute("lang"), lang);
@@ -100,6 +107,20 @@ async function run() {
       }
     }],
   ];
+  if (deployed) checks.push(["Deployed-site", "Load HTML and CSS on the public origin", "HTTPS pages and stylesheet match the release", async () => {
+    for (const file of Object.values(editions)) {
+      const url = new URL(file, base);
+      const response = await page.goto(url.href);
+      assert.equal(response.status(), 200);
+      assert.equal(new URL(page.url()).origin, url.origin);
+      assert.equal(await page.locator("main article").count(), 3);
+    }
+    const css = await page.request.get(new URL("styles.css", base).href);
+    assert.equal(css.status(), 200);
+    assert.match(css.headers()["content-type"], /^text\/css\b/);
+    const expected = fs.readFileSync(path.join(__dirname, "../site/styles.css"));
+    assert.deepEqual(await css.body(), expected);
+  }]);
   if (axePath) checks.push(["Accessibility", "Run axe-core on every locale", "Zero rules violations", async () => {
     const auditPage = await browser.newPage();
     try {
@@ -118,22 +139,27 @@ async function run() {
       const id = `T-${String(index + 1).padStart(2, "0")}`;
       try {
         await check();
-        console.log(`| ${id} | ${category} | ${steps} | ${expected} | ${expected} | PASS | Local Chromium |`);
+        console.log(`| ${id} | ${category} | ${steps} | ${expected} | ${expected} | PASS | ${environment} |`);
       } catch (error) {
-        console.log(`| ${id} | ${category} | ${steps} | ${expected} | Assertion failed | FAIL | Local Chromium |`);
+        console.log(`| ${id} | ${category} | ${steps} | ${expected} | Assertion failed | FAIL | ${environment} |`);
         console.error(error.message);
         process.exitCode = 1;
       }
     }
-    if (screenshots) {
+    if (screenshots && !process.exitCode) {
       fs.mkdirSync(screenshots, { recursive: true });
       for (const [lang, file] of Object.entries(editions)) {
         await page.goto(new URL(file, base).href);
-        await page.screenshot({ path: path.join(screenshots, `local-lang-${lang}.png`), fullPage: true });
+        const name = deployed ? `lang-${lang}.png` : `local-lang-${lang}.png`;
+        await page.screenshot({ path: path.join(screenshots, name), fullPage: true });
       }
       await page.goto(base);
+      if (deployed) {
+        await page.screenshot({ path: path.join(screenshots, "launch-desktop.png"), fullPage: true });
+      }
       await page.setViewportSize({ width: 390, height: 844 });
-      await page.screenshot({ path: path.join(screenshots, "local-mobile.png"), fullPage: true });
+      const mobile = deployed ? "launch-mobile.png" : "local-mobile.png";
+      await page.screenshot({ path: path.join(screenshots, mobile), fullPage: true });
     }
   } finally {
     await browser.close();
