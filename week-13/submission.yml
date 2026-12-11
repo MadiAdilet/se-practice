@@ -1,0 +1,48 @@
+schema: 1
+week: "13"
+
+student:
+  name: Adilet Madi
+  student_id: null
+  github: MadiAdilet
+
+assistant:
+  tool: ChatGPT (Codex)
+  model: not displayed
+
+project:
+  starting_point: new
+  baseline_commit: "41f6b44"
+  language: py
+
+workflow:
+  issues: [17, 18]
+  pull_request: 19
+  reviewer: Serdarishe
+  reviewed_pr: null
+  decision: merged
+
+counts:
+  cases_pass: 7
+  findings: 3
+  findings_confirmed: 2
+
+checker:
+  pass: 20
+  fail: 1
+  error: 0
+  commit: "570d158"
+  known_fails: [L8]
+
+review_findings:
+  - "C2: a 120-minute request still returned available after the change."
+  - "C3: too_long stayed stable while the message gained the entered duration and a correction."
+  - "Gate 5: Serdarishe approved the exact commit merged through PR #19."
+
+honesty:
+  not_self_approved: yes
+  reviewer_never_pushed: yes
+  booking_decisions_unchanged: yes
+  merged_only_through_gate: yes
+  outputs_unedited: yes
+  ai_usage_disclosed: yes

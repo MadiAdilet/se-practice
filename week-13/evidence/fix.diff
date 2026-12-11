@@ -1,0 +1,32 @@
+diff --git a/week-13/app/checker.py b/week-13/app/checker.py
+index 65079f0..eac2118 100644
+--- a/week-13/app/checker.py
++++ b/week-13/app/checker.py
+@@ -32,7 +32,7 @@ def check(start_time, duration, *, now="09:00", blocked=False, bookings=BOOKINGS
+     if start <= current:
+         return Result("past_time", "Choose a start time after the current time.")
+     if duration > 120:
+-        return Result("too_long", "The requested duration is too long.")
++        return Result("too_long", f"You entered {duration} minutes. Choose a duration of 120 minutes or less.")
+     if blocked:
+         return Result("room_blocked", "Room A-101 is blocked.")
+     if any(start < booked_end and end > booked_start for booked_start, booked_end in bookings):
+diff --git a/week-13/app/test_checker.py b/week-13/app/test_checker.py
+index 9c98d89..26c4fc5 100644
+--- a/week-13/app/test_checker.py
++++ b/week-13/app/test_checker.py
+@@ -10,6 +10,14 @@ class AvailabilityTest(unittest.TestCase):
+     def test_C2_maximum_duration_is_available(self):
+         self.assertEqual(check("11:30", 120).code, "available")
+ 
++    def test_C3_121_minutes_explains_limit_and_correction(self):
++        result = check("11:30", 121)
++        self.assertEqual(result.code, "too_long")
++        self.assertEqual(
++            result.message,
++            "You entered 121 minutes. Choose a duration of 120 minutes or less.",
++        )
++
+     def test_C4_overlap(self):
+         self.assertEqual(check("10:30", 60).code, "overlap")
+ 
