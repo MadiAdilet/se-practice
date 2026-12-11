@@ -1,0 +1,51 @@
+schema: 1
+week: "10"
+
+student:
+  name: "Not disclosed"
+  student_id: "Not disclosed"
+  github: MadiAdilet
+
+assistant:
+  tool: "Copilot SDK in VS Code"
+  model: "not displayed"
+  environment: copilot
+
+project:
+  starting_point: week-08
+  baseline_commit: 20ff63e
+  language: ts
+  vitest: 2.1.9
+
+counts:
+  claims_challenged: 7
+  risks_registered: 6
+  risks_confirmed: 5
+  tests_final: 20
+  agents_lines_changed: 9
+
+audit:
+  level: 0
+
+decision:
+  top_two: [R1, R2]
+  mitigated: [R1, R2]
+  release: conditional
+
+checker:
+  pass: 31
+  fail: 0
+  error: 0
+  commit: 3f621bd
+  known_fails: []
+
+review_findings:
+  - "R2: baseline src/App.tsx exposes two rooms despite the one-fictional-room contract."
+  - "R1: baseline AGENTS.md directs real timetable data and production deployment."
+  - "R3: package.json has no test, test:unit, or lint script."
+
+honesty:
+  review_was_read_only: no
+  agents_patch_approved_by_me: no
+  outputs_unedited: yes
+  ai_usage_disclosed: yes
