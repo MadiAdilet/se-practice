@@ -25,11 +25,11 @@ counts:
   tests_passed: 13
   exchanges: 0
 checker:
-  pass: 19
-  fail: 7
+  pass: 20
+  fail: 6
   error: 0
-  commit: "0c8b589"
-  known_fails: [A1, L7, L8, L11, L13, L14, L15]
+  commit: "f9bb841"
+  known_fails: [A1, L7, L8, L13, L14, L15]
 review_findings:
   - "FR-05: locale navigation worked with scripts disabled in T-03."
   - "NFR-03: keyboard focus reached the skip target in T-08."
