@@ -8,8 +8,8 @@
 | ChatGPT (Codex) | not displayed | Prepared issues, branches, PRs, report and declaration | `lab-report.md`, `submission.yml`, `AI_USAGE.md` |
 
 - Student line-by-line review before commit: pending. Codex wrote, inspected and committed the changes.
-- Approved by a classmate: no. The feature PR is open and the merge is blocked.
-- Reviewer pushed, merged, or committed a suggestion: no reviewer activity has occurred.
+- Approved by a classmate: yes. Serdarishe approved PR #19 before it was merged.
+- Reviewer pushed, merged, or committed a suggestion: the reviewer commented and approved. Codex posted the author's two replies on request.
 - Reciprocal human review: pending. No comments were posted on a classmate's behalf.
 - Student classification of AI findings: pending. Codex checked and classified the findings first.
 - Another assistant: none used.

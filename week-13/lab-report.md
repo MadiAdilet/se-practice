@@ -4,7 +4,7 @@
 **Group:** Pending student confirmation  
 **Date:** 2026-12-11
 
-Prepared with Codex. Items requiring a classmate or the student are recorded as pending.
+Prepared with Codex. The received review and merge are recorded below. Student-only work is marked where pending.
 ---
 
 ## 1. Setup
@@ -16,14 +16,14 @@ Prepared with Codex. Items requiring a classmate or the student are recorded as 
 | Stack (language, framework, test runner) | Python 3, standard library, unittest |
 | Test command | `cd week-13/app && python3 -m unittest -v` |
 | My GitHub username | `MadiAdilet` |
-| My reviewer's GitHub username (reviews my PR) | Pending classmate |
-| The classmate whose PR I review (GitHub username) | Pending classmate |
+| My reviewer's GitHub username (reviews my PR) | Serdarishe |
+| The classmate whose PR I review (GitHub username) | Serdarishe |
 | AI chat for Parts 7–8 (tool) | ChatGPT (Codex) |
 | Its exact model (with its version, or `not displayed`) | not displayed |
 
 ---
 
-No Week 11 or Week 12 app was found in the checkout or repository history. The README's fresh-start option was used.
+The Week 11 and Week 12 branches were unavailable when the baseline was created. The README fresh-start option was used. Both branches became visible later, after the feature PR was opened.
 
 ## 2. Task 1 — the repository baseline
 
@@ -79,7 +79,7 @@ OK
 | Acceptance criteria | AC2 duration is > 0 and <= 120 minutes. AC6 invalid inputs show understandable feedback. | C3 asserts `too_long` and exact feedback with the limit. C2 stays `available`. |
 | Owner (assignee) | MadiAdilet | MadiAdilet |
 | Labels | enhancement | enhancement |
-| Status (board column or open / closed) | open | open |
+| Status (board column or open / closed) | closed | closed |
 | Linked to | #18 refers to #17 | Related to #17 |
 
 ### 3.2 The board
@@ -234,18 +234,20 @@ The wording is visible to CLI users. The validation conditions and booking fixtu
 
 | | |
 | --- | --- |
-| Reviewer (GitHub username) | Pending classmate |
+| Reviewer (GitHub username) | Serdarishe |
 
 Copy each comment as written. **Changed:** what you changed in reply, or `no` and why.
 
 | # | The reviewer's comment | My answer | Changed |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
+| 1 | Will student understand that 120 minutes is the maximum, if the message has no "limit" or "maximum" word? | Yes. “Choose a duration of 120 minutes or less” states that 120 minutes is the maximum and gives the student a concrete next step. The message also echoes the 121 minutes they entered. This addresses the question without a wording change. | no, the sentence already specifies the maximum |
+| 2 | You add the test first in commit #18, and then fix the code in #17. Is it on purpose, to see first that the test fails, and after the fix check that it works? | Yes, that order was intentional. In `3c66939` (#18), the C3 test failed on the old message while the `too_long` assertion passed. After the wording change in `29fc69c` (#17), all eight tests passed. That confirms the new test catches the old feedback. | no, confirmed the intentional test-first workflow |
 
-**Decision:** pending human review
+**Decision:** approve
 
-<!-- The reviewer's justification, as written on the PR. Write below this line -->
+I approve because the message explains the 120-minute limit clearly, and the new test checks the case when it is over the limit.
+
+[Review screenshot](evidence/pr-review.png). The author replies were prepared and posted by Codex with authorization.
 
 ### 7.2 The review I gave
 
@@ -262,7 +264,7 @@ Copy each comment as written. **Changed:** what you changed in reply, or `no` an
 
 <!-- My justification, as I wrote it on the PR. Write below this line -->
 
-Both directions of the review and the review screenshot are pending.
+The classmate's feature PR is https://github.com/Serdarishe/se-practice/pull/22. It was merged after another student's review. No reciprocal review by MadiAdilet was found there.
 
 ---
 
@@ -340,32 +342,34 @@ Start an isolated branch from the reviewable implementation revision. Inspect ch
 | --- | --- | --- |
 | Issue is clear and linked to the PR | yes | #17 and #18 are linked from PR #19. |
 | Diff is focused; no secrets or unrelated changes | yes | The diff covers the C3 message and test in two app files. The app scan and feature diff check found no secrets. |
-| Required tests pass and evidence is visible | yes | C1–C7 and eight unittests pass on the feature branch. See section 5. |
-| Reviewer questions are answered | no | Human review and replies have yet to occur. |
-| Human reviewer approves before merge | no | No classmate approval has been received. |
+| Required tests pass and evidence is visible | yes | C1–C7 and eight unittests pass on the feature branch. See section 5. The eight tests and C1–C7 were rerun at the approved head before merge. |
+| Reviewer questions are answered | yes | Serdarishe asked two questions. Both received author replies in PR #19. |
+| Human reviewer approves before merge | yes | Serdarishe approved the same feature head that was merged. |
 
-**Decision:** NO MERGE
+**Decision:** MERGED
 
 | | |
 | --- | --- |
-| Merge commit (if merged) | None |
-| Blocker and next step (if NO MERGE) | The author needs to identify a classmate, arrange reciprocal PR reviews, answer their questions and verify approval. |
+| Merge commit (if merged) | `8eae569` |
+| Blocker and next step (if NO MERGE) | All five gates passed. The reciprocal review is tracked in section 7.2. |
 
 `git log --oneline --graph -n 12` on `week-13`, after the decision:
 
 ```text
-* f64683d Record C3 before-and-after evidence and feature diff
+*   8eae569 Merge pull request #19 from MadiAdilet/fix/duration-feedback
+|\  
+| * 29fc69c Explain the 120-minute limit for long requests (#17)
+| * 3c66939 Pin the 121-minute feedback in a regression test (#18)
+* | ac7c211 Declare Week 13 results and unresolved review gates
+* | e7e47a2 Document workflow checks, AI use and the pending human review
+* | f64683d Record C3 before-and-after evidence and feature diff
+|/  
 * 41f6b44 week-13: baseline with README and .gitignore
 * b9be4c5 Delete week-03.zip
 * 2365948 week-03: sync checker commit hash with final commit
 * 76dff5a week-03: generate and review user stories and acceptance criteria
 * 8b72c25 week-02: test results, scoring and conclusion
 * c2bee12 week-02: prompts C and D, outputs captured
-* 09c0a86 week-02: prompts A and B, outputs captured
-* 3035336 week-02: experiment setup — tool, model and language fixed
-* 9758f95 week-01: comparison and reflection
-* 4e14943 week-01: comparison and reflection
-* ed299b4 week-01: manual solution for marks statistics
 ```
 
 ### 9.4 The evidence trace
@@ -376,9 +380,9 @@ Start an isolated branch from the reviewable implementation revision. Inspect ch
 | Branch | `fix/duration-feedback` |
 | Commit IDs | `3c66939`, `29fc69c` |
 | Pull request | https://github.com/MadiAdilet/se-practice/pull/19 |
-| Reviewer | Pending classmate |
+| Reviewer | Serdarishe |
 | Test result | C1–C7 PASS and 8 unittest tests passed at `29fc69c`. |
-| Final merge status | NO MERGE. PR #19 remains open. |
+| Final merge status | MERGED into week-13 at `8eae569`. |
 
 ### 9.5 Checks I am keeping as FAIL or ERROR
 
@@ -386,10 +390,6 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| A1 | The regression test is in the open feature PR. It enters the submission branch only after the merge gate passes. |
-| E3 | A conversation screenshot is waiting for human review. |
-| L1 | The reviewer and reciprocal PR author's usernames are pending. |
-| L7 | No classmate review or author replies yet. |
 | L8 | The student has not yet completed the reciprocal review. |
 | L13 | The student must write the reflection after review. |
 
