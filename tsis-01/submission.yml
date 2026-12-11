@@ -11,9 +11,9 @@ assistant:
   model: "not displayed"
 site:
   url: "https://adilet.infinityfreeapp.com/"
-  final_commit:
-  release_tag:
-  launch_date:
+  final_commit: "4dd5e4fbf7157b11a80600bb571925af37a0cdd0"
+  release_tag: "tsis-01-release"
+  launch_date: "2026-12-11"
   languages: [kk, ru, en]
   authentication: none
 counts:
@@ -25,11 +25,11 @@ counts:
   tests_passed: 13
   exchanges: 0
 checker:
-  pass: 18
-  fail: 8
+  pass: 19
+  fail: 7
   error: 0
-  commit: "128aace"
-  known_fails: [A1, L4, L7, L8, L11, L13, L14, L15]
+  commit: "0c8b589"
+  known_fails: [A1, L7, L8, L11, L13, L14, L15]
 review_findings:
   - "FR-05: locale navigation worked with scripts disabled in T-03."
   - "NFR-03: keyboard focus reached the skip target in T-08."
