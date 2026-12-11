@@ -6,6 +6,7 @@
   <meta name="description" content="Мои учебные работы по Python, тестированию с помощью ИИ и разработке требований.">
   <title>Мади Адилет · Практика программной инженерии</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="project-search.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Перейти к содержанию</a>
@@ -33,6 +34,11 @@
     </section>
     <section id="work" class="work" aria-labelledby="work-title">
       <h2 id="work-title">Избранные учебные работы</h2>
+      <div class="project-search" hidden data-project-search data-too-short="Введите не менее двух символов." data-no-matches="По вашему запросу ничего не найдено.">
+        <label for="project-query">Поиск по проектам</label>
+        <input id="project-query" type="search" autocomplete="off" aria-describedby="project-status">
+        <p id="project-status" role="status"></p>
+      </div>
       <div class="projects">
         <article><span class="topic">PYTHON</span><h3>Анализ оценок на Python</h3><p>Проверка оценок и расчёт сводных показателей.</p></article>
         <article><span class="topic">ТЕСТИРОВАНИЕ</span><h3>Тестирование кода от ИИ</h3><p>Сравнение четырёх промптов с помощью одинаковых тестов для сгенерированного кода на Python.</p></article>

@@ -77,3 +77,18 @@ article p { margin-bottom: 0; }
   border-bottom: 2px solid currentColor;
   transform: rotate(45deg) translateY(-.1rem);
 }
+.project-search { margin-bottom: 1rem; }
+.project-search label { display: block; font-weight: 700; }
+.project-search input {
+  width: min(100%, 24rem);
+  min-height: 2.75rem;
+  margin-top: .35rem;
+  padding: .4rem .65rem;
+  border: 1px solid #777;
+  border-radius: .2rem;
+  background: #fffdf8;
+  color: inherit;
+  font: inherit;
+}
+.project-search input:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.project-search p { margin: .35rem 0 0; }

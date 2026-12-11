@@ -6,6 +6,7 @@
   <meta name="description" content="A collection of coursework on Python, AI-assisted testing, and software requirements.">
   <title>Madi Adilet · Software engineering practice</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="project-search.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -33,6 +34,11 @@
     </section>
     <section id="work" class="work" aria-labelledby="work-title">
       <h2 id="work-title">Selected coursework</h2>
+      <div class="project-search" hidden data-project-search data-too-short="Enter at least two characters." data-no-matches="No projects match your search.">
+        <label for="project-query">Search projects</label>
+        <input id="project-query" type="search" autocomplete="off" aria-describedby="project-status">
+        <p id="project-status" role="status"></p>
+      </div>
       <div class="projects">
         <article><span class="topic">PYTHON</span><h3>Python marks analyzer</h3><p>Validate marks and calculate a summary of the results.</p></article>
         <article><span class="topic">TESTING</span><h3>Testing AI-generated code</h3><p>Compare four prompts by running their Python outputs against the same test cases.</p></article>

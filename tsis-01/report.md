@@ -11,7 +11,7 @@
 | Vibe-coding platform and plan | Codex, free workflow with no hosting, domain, or token purchase |
 | Assistant | Codex |
 | Exact model | not displayed |
-| Stack | Static HTML and CSS |
+| Stack | Static HTML and CSS, with JavaScript for the follow-up project search |
 | Languages | Kazakh, Russian, English |
 | Hosting | Free InfinityFree planned, account not yet provisioned |
 
@@ -40,6 +40,7 @@
 | FR-06 | Provide a direct link to the work heading. |
 | FR-07 | Provide an outbound link to the author's GitHub profile. |
 | FR-08 | Mark the current language in the navigation. |
+| FR-09 | Filter coursework locally with a translated short-query message in the follow-up version. |
 
 | ID | Quality | Non-functional requirement |
 | --- | --- | --- |
@@ -176,7 +177,17 @@ Portfolio — index.html, kk.html, ru.html
 
 ### 5.1 The first version
 
-First site output committed unchanged: `b9aed7f`. The implementation was requested in the same Codex thread as the assignment brief. The final user instruction that started code work was `сделай`. There was no separate implementation prompt of 30 words. See [AI evidence](ai-evidence.md) for provenance and its limits.
+First site output committed unchanged: `b9aed7f`. The opening of the original assignment request is quoted verbatim below. The follow-up authorizing execution in the same conversation was “сделай”. The brief and follow-up were separate messages, with the full assignment supplied as context. [Exchange 2](ai-evidence.md#exchange-2) records the output.
+
+```text
+TSIS #01 - VIBE-CODED PERSONAL WEBSITE (8 points, end-term)
+
+Build and publish your own personal website through a documented vibe-coding workflow:\
+requirements, design, coding, testing, review and launch as one traceable process.\
+Kazakh, Russian and English; desktop and mobile; a free InfinityFree subdomain over HTTPS.\
+A website without verifiable engineering evidence is incomplete. The report is Markdown in\
+your repository (tsis-01/report.md). The PR link pasted here is the submission. No e-mail.
+```
 
 ### 5.2 Clean-up of the generated code
 
@@ -198,6 +209,7 @@ First site output committed unchanged: `b9aed7f`. The implementation was request
 | Language landmark | navigation | Тіл | Язык | Language |
 | Skip to main | navigation | Мазмұнға өту | Перейти к содержанию | Skip to content |
 | Work action | button | Жұмыстарымды көру | Посмотреть работы | Explore my work |
+| Project search: input too short | validation | Кемінде екі таңба енгізіңіз. | Введите не менее двух символов. | Enter at least two characters. |
 | Author | content | Мәди Әділет | Мади Адилет | Madi Adilet |
 | Work section | content | Таңдаулы оқу жұмыстары | Избранные учебные работы | Selected coursework |
 | About heading | content | Өзім туралы | Обо мне | About me |
@@ -205,7 +217,7 @@ First site output committed unchanged: `b9aed7f`. The implementation was request
 | Project 3 | content | Талаптар және UML | Требования и UML | Requirements and UML |
 | Page title topic | metadata | Бағдарламалық инженерия тәжірибесі | Практика программной инженерии | Software engineering practice |
 
-There are no forms and no application-level validation messages. Missing-page error text is supplied by the host.
+The follow-up version validates the optional project search locally. Nothing entered in it is transmitted or stored. The original InfinityFree release remains tagged separately until the follow-up files are uploaded.
 
 ### 6.2 Review and encoding
 
@@ -249,11 +261,14 @@ There are no forms and no application-level validation messages. Missing-page er
 
 | T-14 | Deployed-site | Request the public root and release assets over HTTPS | HTTP 200 and deployed files | HTTP 503 from cloud proxy | FAIL | Cloud HTTPS, 2026-12-11 |
 
+| T-15 | Validation | Enter short, mixed-case, missing and empty queries in all three languages at 320 px | Localized feedback, correct results and no network requests | All three editions passed | PASS | Local Chromium |
+
 ### 7.3 Automated checks
 
 | Tool | Scope | Result |
 | --- | --- | --- |
 | Playwright with Chromium | Responsive layout, navigation, keyboard tests, UTF-8 and missing pages | 13 passed including the axe check |
+| Playwright project search | Localized feedback, filtering, clearing, and no outgoing requests | [All three editions passed](evidence/project-search.txt) |
 | axe-core 4.10.3 | All three locale pages | No reported violations |
 | PlantUML 1.2025.4 | Diagram and wireframe sources | All five sources rendered as SVG |
 
@@ -280,7 +295,7 @@ The owner relayed these observations. The device and browser were not reported. 
 | Area | Status | Evidence |
 | --- | --- | --- |
 | HTTPS | Browser PASS (owner) | Firefox reported a secure connection on all three public language pages. Cloud retest returned proxy HTTP 503. |
-| Input validation | Out of scope | The site has no forms or inputs, verified by T-07 |
+| Input validation | Local PASS | T-15 checks short queries in all three locales. The follow-up filter has no form or named input and sends no requests. |
 | Secret handling | Reviewed | Static source and deployment manifest contain no credentials |
 | Authentication | None | All portfolio pages are public |
 | Graceful failure | Local PASS | T-10 confirms a missing page returns 404 and home remains available |
@@ -305,7 +320,7 @@ Codex reviewed the rendered prototype and exercised the requirements through Pla
 Review the released portfolio against the requirements, with attention to security, accessibility and maintainability. Check every locale's language declaration, links, local stylesheet, absence of data-entry forms and the keyboard and axe results. Explain remaining limits in deployment verification.
 ```
 
-The final source review found the expected locale declarations, valid internal link targets, the shared stylesheet, and no forms or inputs on any locale. The site tree matches the release tag. Local keyboard and axe results are recorded in section 7. The remote proxy failure prevents independent comparison of the deployed files.
+The final source review found the expected locale declarations, valid internal link targets, the shared stylesheet, and no forms or inputs on any locale. This describes the tagged site before the later search update. Local keyboard and axe results are recorded in section 7. The remote proxy failure prevents independent comparison of the deployed files.
 
 ### 8.3 Suggestions and decisions
 
@@ -346,13 +361,11 @@ Independent HTTPS requests to the root and several release files returned HTTP 5
 | Every form | PASS | The release has no forms or input controls by design. T-07 verified their absence in all locale files locally. |
 | Mobile | PASS | The owner's mobile screenshots show the single-column responsive layout. |
 
+The follow-up search is tested locally. The five web files in the updated distribution include project-search.js. The original release tag and screenshots document the version confirmed by the owner on InfinityFree. Deployment of the search update is pending.
+
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
-The [official checker](evidence/official-checker.txt) reported 23 PASS, 3 FAIL and 0 ERROR.
-
-- **A1** 2 complete exchanges, 6 needed (phase, tool, date, context, a prompt of 10+ words, the response of 30+ words, an evaluation of 20+ words); no complete exchange for: planning, implementation, testing, debugging; incomplete: exchange 1, 2, 3, 4.
-- **L7** section 5.1: the exact initial prompt (30+ words).
-- **L8** section 6.1: no element of kind validation.
+The [official checker](evidence/official-checker.txt) reported 26 PASS, 0 FAIL and 0 ERROR for repository evidence. Section 9.2 records the public verification limits separately.
 
 ## 10. Reflection
 

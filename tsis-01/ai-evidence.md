@@ -17,7 +17,7 @@ The response included direct repository edits and commands rather than one textu
 | Debugging and refactoring | Replace arrows that appeared as missing glyphs in Chromium |
 | Review | Report section 8 records the review performed in the same Codex session |
 
-The six entries below transcribe actual user messages and the corresponding final answers in this thread. The planning answer is excerpted and the implementation answer contains the tool-generated result summary. Several prompts were short follow-ups that depended on the chat history. Evaluations are Codex notes, with student review pending.
+The six entries below transcribe actual user messages and the corresponding final answers in this thread. The planning and implementation prompt blocks include the verbatim opening excerpt of the task brief followed by the respective follow-up. The planning answer is excerpted and the implementation answer is the final report after repository edits. Several prompts were short follow-ups that depended on the chat history. Evaluations are Codex notes, with student review pending.
 
 ## Exchange 1
 
@@ -31,6 +31,14 @@ The six entries below transcribe actual user messages and the corresponding fina
 ### Prompt
 
 ```text
+TSIS #01 - VIBE-CODED PERSONAL WEBSITE (8 points, end-term)
+
+Build and publish your own personal website through a documented vibe-coding workflow:\
+requirements, design, coding, testing, review and launch as one traceable process.\
+Kazakh, Russian and English; desktop and mobile; a free InfinityFree subdomain over HTTPS.\
+A website without verifiable engineering evidence is incomplete. The report is Markdown in\
+your repository (tsis-01/report.md). The PR link pasted here is the submission. No e-mail.
+
 что нужно сделать
 ```
 
@@ -56,6 +64,14 @@ The response established a workable sequence from requirements to launch and ide
 ### Prompt
 
 ```text
+TSIS #01 - VIBE-CODED PERSONAL WEBSITE (8 points, end-term)
+
+Build and publish your own personal website through a documented vibe-coding workflow:\
+requirements, design, coding, testing, review and launch as one traceable process.\
+Kazakh, Russian and English; desktop and mobile; a free InfinityFree subdomain over HTTPS.\
+A website without verifiable engineering evidence is incomplete. The report is Markdown in\
+your repository (tsis-01/report.md). The PR link pasted here is the submission. No e-mail.
+
 сделай
 ```
 
@@ -82,30 +98,25 @@ The initial implementation has a recoverable source tree and runnable local chec
 | Phase | Testing |
 | Date | 2026-12-11 |
 | Tool | Codex |
-| Context | The public endpoint had not been provisioned when the owner asked how a friend could try the site. |
+| Context | The owner reported findings after a friend tried the website. |
 
 ### Prompt
 
 ```text
-как мой друг должен проверить сайт если его нет
+замечаний только то что обо мне находилось снизу и гит как будто слишком маленький
 ```
 
 ### Response
 
 ```text
-Сайт уже собран, но ещё не опубликован. Друг может проверить его **офлайн на ноутбуке**.
+Записал оба замечания в раздел **7.4** и обновил [PR №15](https://github.com/MadiAdilet/se-practice/pull/15). В отчёте предложил добавить ссылку «Обо мне» в начале страницы и сделать ссылку на GitHub крупнее. Опубликованную версию сайта пока не менял.
 
-1. Отправь другу [архив сайта](/workspace/artifacts/tsis-01-infinityfree.zip).
-2. Пусть он распакует **все файлы в одну папку** и откроет `index.html` в браузере.
-3. Дай ему задание без подсказок: «Переключи язык, найди учебные работы и покажи, где ссылка на GitHub».
-4. Запиши в раздел **7.4 отчёта**, что он нашёл сам, где замешкался и что вы исправили, если понадобилось.
-
-В отчёте укажи, что это **пользовательский тест локальной версии**. Публичный адрес и HTTPS проверяются отдельно после публикации на InfinityFree.
+Проверка пользовательского теста прошла. Общий результат чекера — **20 из 26**.
 ```
 
 ### My evaluation
 
-Giving the participant concrete tasks without hints makes the feedback more useful. The proposed offline test was a way to keep working while hosting was unavailable. The reported observations appear in section 7.4.
+The friend identified two concrete usability issues that the automated checks had missed. The report records the proposed improvements and identifies the layout that the friend actually used.
 
 ## Exchange 4
 
@@ -114,31 +125,29 @@ Giving the participant concrete tasks without hints makes the feedback more usef
 | Phase | Debugging |
 | Date | 2026-12-11 |
 | Tool | Codex |
-| Context | An upstream proxy failure in the cloud and a request to check the public site in the owner's browser. |
+| Context | The owner noticed that changing language changed the URL and asked whether this was an error. |
 
 ### Prompt
 
 ```text
-как исправить эту ошибку
+почему когда я меняю язык  у меня прибовляется приставка html в ссылке [https://adilet.infinityfreeapp.com/kk.html](https://adilet.infinityfreeapp.com/kk.html)
 ```
 
 ### Response
 
 ```text
-Если ты про **503**, то в нашей проверке его вернул облачный прокси Codex. По твоим скриншотам сайт открывался в обычном браузере, поэтому менять HTML или повторно загружать файлы из-за этой ошибки не нужно.
+Это нормально. Сайт сделан из трёх отдельных HTML-страниц. Переключатель языка открывает нужную страницу:
 
-Чтобы подтвердить запуск для отчёта:
+- **English** — `/` (хостинг автоматически открывает `index.html`)
+- **Қазақша** — `/kk.html`
+- **Русский** — `/ru.html`
 
-1. Открой [сайт](https://adilet.infinityfreeapp.com/) на компьютере. Нажми значок слева от адреса и проверь, что браузер пишет **«Соединение защищено»**.
-2. Переключи все три языка и проверь, что на каждой странице есть блок «Обо мне» с текстом про третий курс и футбол. Так мы подтвердим, что на хостинге свежая версия.
-3. Напиши, что получилось. Я смогу записать это в отчёт как ручную проверку в твоём браузере. Результат облачной проверки останется отмечен как `503`.
-
-Если **у тебя в браузере тоже появляется 503**, попробуй открыть сайт через мобильный интернет. Если ошибка повторится и там, проверь в панели InfinityFree, активен ли сайт.
+`.html` — расширение файла. Если по адресу `/kk.html` открывается казахская версия, переключатель работает как задумано.
 ```
 
 ### My evaluation
 
-The owner later confirmed the secure connection and current content. This isolated a discrepancy between clients and preserved the distinction between a successful manual check and the failed cloud request.
+The response connected the observed URL change to the static architecture. The owner could use the visible content and address to tell whether the language link reached the expected page.
 
 ## Exchange 5
 

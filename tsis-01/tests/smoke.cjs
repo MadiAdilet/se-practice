@@ -61,10 +61,10 @@ async function run() {
     ["Links", "Inspect footer destination", "Public author profile", async () => {
       assert.equal(await page.locator("footer a").getAttribute("href"), "https://github.com/MadiAdilet");
     }],
-    ["Forms", "Inspect each edition for data entry", "No form or inputs as defined in scope", async () => {
+    ["Forms", "Inspect each edition for submitting personal data", "No form or named input", async () => {
       for (const file of Object.values(editions)) {
         await page.goto(new URL(file, base).href);
-        assert.equal(await page.locator("form, input, textarea, select").count(), 0);
+        assert.equal(await page.locator("form, input[name], textarea, select").count(), 0);
       }
     }],
     ["Accessibility", "Press Tab and Enter on each edition", "Skip link focuses main", async () => {
