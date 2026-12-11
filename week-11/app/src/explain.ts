@@ -41,7 +41,9 @@ export async function explainAvailability(input: Input, adapter: Adapter = mockA
     const deadline = new Promise<never>((_, reject) => {
       timer = setTimeout(() => reject(new Error('Timeout')), timeoutMs);
     });
-    const { explanation } = await Promise.race([adapter({ ...input, roomLabel: label }), deadline]);
+    const { start, end, reasonCode, isAvailable } = input;
+    const payload = { roomLabel: label, start, end, reasonCode, isAvailable };
+    const { explanation } = await Promise.race([adapter(payload), deadline]);
     // Restrict mock output to audited wording for this reason, including sentence and length limits.
     if (explanation !== expected) return fallback;
     return { source: 'generated', explanation };

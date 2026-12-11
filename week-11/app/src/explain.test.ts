@@ -61,3 +61,10 @@ test('V1 reject reversed interval reported as free before adapter call', async (
   expect(result.source).toBe('invalid');
   expect(adapter).not.toHaveBeenCalled();
 });
+
+test('V2 send only the five contract fields', async () => {
+  const extended = { ...free, privateNote: 'fixture' };
+  const adapter = vi.fn(async () => ({ explanation: '' }));
+  await explainAvailability(extended, adapter);
+  expect(adapter).toHaveBeenCalledWith(free);
+});
