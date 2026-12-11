@@ -86,7 +86,7 @@
 | CP2 Design | 2026-12-11 | 3e38485 | — | Sitemap, wireframes and interaction sources |
 | CP3 Prototype | 2026-12-11 | b9aed7f | — | First static version |
 | CP4 Quality | 2026-12-11 | ee30488 | — | Browser tests, axe and visual correction |
-| CP5 Launch | Pending | — | InfinityFree account unavailable | Production acceptance outstanding |
+| CP5 Launch | 2026-12-11 | ce96015 | — | Recorded public screenshots and the owner’s Firefox HTTPS check |
 
 ## 3. Task 2 — content, privacy and ethics
 
@@ -311,10 +311,10 @@ Codex reviewed the rendered prototype and exercised the requirements through Pla
 
 | Field | Value |
 | --- | --- |
-| Public URL | https://adilet.infinityfreeapp.com/ (provided by the owner, verification pending) |
-| Final commit | Pending deployment |
-| Release tag | Reserved name `tsis-01-release`, pending actual launch |
-| Launch date | Pending |
+| Public URL | https://adilet.infinityfreeapp.com/ (verified manually by the owner) |
+| Final commit | `4dd5e4fbf7157b11a80600bb571925af37a0cdd0` |
+| Release tag | `tsis-01-release` |
+| Launch date | 2026-12-11 (owner verification) |
 | Hosting limitations | The environment allowlisted the hostname on 2026-12-11. The proxy established the HTTPS tunnel, then returned HTTP 503 after the upstream connection terminated. |
 | Known limitations | Static content, no form, no user accounts, owner language review pending |
 
@@ -324,19 +324,18 @@ The owner reported that the public portfolio worked in their browser and supplie
 
 The owner opened all three public language pages in Firefox and reported a secure connection on each. A screenshot in the project chat shows the Firefox secure connection indicator for the InfinityFree hostname.
 
-Independent HTTPS requests to the root and several release files returned HTTP 503 from the cloud proxy. Its upstream connection terminated before the origin response. Independent certificate inspection, all navigation paths and the exact deployed source revision remain unverified. Section 7.3 links to separate local browser checks.
+Independent HTTPS requests to the root and several release files returned HTTP 503 from the cloud proxy. Its upstream connection terminated before the origin response. The owner also confirmed that the latest About section about the third year of study and football appears in all three languages. The release tag identifies the repository revision containing those site files. Independent byte-for-byte comparison, certificate inspection and exhaustive navigation testing remain unverified. Section 7.3 links to separate local browser checks.
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
-The [official checker](evidence/official-checker.txt) reported 18 PASS, 8 FAIL and 0 ERROR.
+The [official checker](evidence/official-checker.txt) reported 19 PASS, 7 FAIL and 0 ERROR.
 
 - **A1** 0 complete exchanges, 6 needed (phase, tool, date, context, a prompt of 10+ words, the response of 30+ words, an evaluation of 20+ words); no complete exchange for: planning, implementation, testing, debugging, refactoring, review.
-- **L4** section 2.5: the date, the commit hash and what changed for CP5.
 - **L7** section 5.1: the exact initial prompt (30+ words).
 - **L8** section 6.1: no element of kind validation.
 - **L11** section 7.4: a test with another person: what they tried, found, and what you corrected.
 - **L13** section 8.2: the review prompt (15+ words).
-- **L14** section 9.1: the final commit hash; 9.2: PASS or FAIL for every language, every navigation, every asset, every form, mobile.
+- **L14** section 9.2: PASS or FAIL for every language, every navigation, every asset, every form, mobile.
 - **L15** section 10: 53 words, the task asks for 400-600.
 
 ## 10. Reflection
