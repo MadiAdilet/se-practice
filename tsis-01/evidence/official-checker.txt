@@ -20,13 +20,13 @@ PASS   L6   report 4: sitemap, wireframes, diagrams, architecture, 2+ decisions,
 FAIL   L7   report 5: the first output's commit, the initial prompt, the clean-up                 section 5.1: the exact initial prompt (30+ words)
 FAIL   L8   report 6: 8+ elements in every language; review and encoding                          section 6.1: no element of kind validation
 PASS   L9   report 7.1: every acceptance criterion traced to a test and a result                  6 criteria traced
-FAIL   L10  report 7.2: 12+ executed tests in the nine categories                                 section 7.2: no test in: deployed-site
+PASS   L10  report 7.2: 12+ executed tests in the nine categories                                 14 tests, nine categories, 13 PASS
 FAIL   L11  report 7.3-7.4: automated checks with output; a test with another person              section 7.4: a test with another person: what they tried, found, and what you corrected
 PASS   L12  report 7.5: HTTPS, validation, secrets, authentication, failure, backup               six areas reviewed
 FAIL   L13  report 8: context, the review prompt, 3 accepted / 1 corrected / 1 rejected           section 8.2: the review prompt (15+ words)
 FAIL   L14  report 9.1-9.2: URL over HTTPS, commit, tag, date; checks on the deployed site        section 9.1: the final commit hash; 9.2: PASS or FAIL for every language, every navigation, every asset, every form, mobile
 FAIL   L15  report 10: the reflection, 400-600 words                                              section 10: 53 words, the task asks for 400-600
 ------------------------------------------------------------------------------
-SUMMARY pass=15 fail=11 error=0   (26 checks)
+SUMMARY pass=16 fail=10 error=0   (26 checks)
 Every FAIL or ERROR you keep goes in report.md section 9.3 and in submission.yml known_fails.
 One you report and explain costs you nothing extra. One you hide costs the whole criterion.

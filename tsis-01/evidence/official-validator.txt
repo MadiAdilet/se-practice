@@ -8,9 +8,9 @@ PASS   D5   assistant.tool                                                      
 PASS   D6   assistant.model is an exact model name or not displayed                     assistant.model: not displayed
 FAIL   D7   site: HTTPS URL, final commit, tag, launch date, languages, authentication  site.final_commit must be a commit hash; site.release_tag is empty; site.launch_date must be YYYY-MM-DD, in November or December 2026
 PASS   D8   checker numbers add up                                                      pass + fail + error = 26
-PASS   D9   checker numbers match a run made now                                        declared 15/11/0, a run now gives 15/11/0
-PASS   D10  checker.commit                                                              checker.commit: ee30488
-PASS   D11  known_fails lists exactly what still fails                                  known_fails matches the checker: ['A1', 'E1', 'E2', 'L4', 'L7', 'L8', 'L10', 'L11', 'L13', 'L14', 'L15']
+PASS   D9   checker numbers match a run made now                                        declared 16/10/0, a run now gives 16/10/0
+PASS   D10  checker.commit                                                              checker.commit: b499834
+PASS   D11  known_fails lists exactly what still fails                                  known_fails matches the checker: ['A1', 'E1', 'E2', 'L4', 'L7', 'L8', 'L11', 'L13', 'L14', 'L15']
 PASS   D12  counts match report.md and ai-evidence.md                                   counts filled and match
 PASS   D13  review_findings: three, each naming what it is about                        3 review findings
 PASS   D14  honesty block answered                                                      honesty block answered
