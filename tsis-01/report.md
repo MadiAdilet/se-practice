@@ -267,7 +267,12 @@ The local screenshots are [English](evidence/local-lang-en.png), [Kazakh](eviden
 
 ### 7.4 Manual user test
 
-Pending a real participant. Ask another person to switch to their preferred language on a phone and find the coursework and GitHub link without guidance. Record observations and any correction with their permission.
+| Tester (role) | What they tried | What they found | Follow-up |
+| --- | --- | --- | --- |
+| Friend | Look for the About section | About is below the project cards and easy to miss | Add a direct link near the top of the page in a later revision |
+| Friend | Locate the GitHub link | The link looks too small | Make the link text larger and increase the tap area in a later revision |
+
+The owner relayed these observations. The device and browser were not reported. The published release still uses the tested layout.
 
 ### 7.5 Security and dependability
 
@@ -328,12 +333,11 @@ Independent HTTPS requests to the root and several release files returned HTTP 5
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
-The [official checker](evidence/official-checker.txt) reported 19 PASS, 7 FAIL and 0 ERROR.
+The [official checker](evidence/official-checker.txt) reported 20 PASS, 6 FAIL and 0 ERROR.
 
 - **A1** 0 complete exchanges, 6 needed (phase, tool, date, context, a prompt of 10+ words, the response of 30+ words, an evaluation of 20+ words); no complete exchange for: planning, implementation, testing, debugging, refactoring, review.
 - **L7** section 5.1: the exact initial prompt (30+ words).
 - **L8** section 6.1: no element of kind validation.
-- **L11** section 7.4: a test with another person: what they tried, found, and what you corrected.
 - **L13** section 8.2: the review prompt (15+ words).
 - **L14** section 9.2: PASS or FAIL for every language, every navigation, every asset, every form, mobile.
 - **L15** section 10: 53 words, the task asks for 400-600.
