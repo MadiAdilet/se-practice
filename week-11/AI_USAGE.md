@@ -1,37 +1,21 @@
-# AI Usage Disclosure — Week 11
+# AI usage disclosure · Week 11
 
-Required by the course academic policy (Generative AI use level **D — AI-integrated**).
-You are responsible for the accuracy, testing and integrity of everything you submit,
-including anything an AI tool produced.
+| Tool | Model | Use | Files |
+|---|---|---|---|
+| OpenAI Codex | GPT-6 | Implementation | app/src/booking.ts, App.tsx, explain.ts |
+| Three fresh Codex sessions | GPT-6 | A/B/C comparison | No edits |
+| Separate Codex reviewer | GPT-6 | Read-only inspection of committed snapshots | No edits |
+| OpenAI Codex | GPT-6 | Verification, fixes and evidence | app/src/explain.ts, explain.test.ts, evidence/*.png |
+| OpenAI Codex | GPT-6 | Report, disclosure, declaration and PR | lab-report.md, AI_USAGE.md, submission.yml |
 
-| Tool | Exact model / plan | Used for | Which files it touched |
-| --- | --- | --- | --- |
-| | | the feature: mock adapter, explain.ts, the button (Task 3) | |
-| | | the three prompts compared (Task 4) | none — a fresh chat per prompt |
-| | | read-only agentic review (Task 6) | none — "Do not edit files" |
-| | | the two fixes (Task 7) | |
+Codex imported the previous app and course kit. The builder applied the README prompt in the working session. Section 4.1 records its implementation summary. The reviewer received the deck prompt plus read-only scope and response length instructions. Git status was clean before and after. The reviewer had tool access and was instructed to read only. There was no enforced write lock.
 
-**Every file the assistant changed in Task 3 was reviewed by me before I accepted it (§4.2):** yes / no
-<!-- Name anything you accepted without reading. -->
+- Student personally reviewed every changed file and verified every finding: no confirmation. Codex performed these checks.
+- No browser key, token or provider call: yes.
+- Review made changes: no.
+- Additional AI assistance: yes, listed above.
+- Terminal output from real runs, unedited: yes.
+- Student's ability to explain timeout and contradiction handling independently: unverified.
+- Student acceptance and understanding of generated files: pending personal review.
 
-**No API key, token or provider call is anywhere in `app/src/`:** yes / no
-
-**The review in Task 6 ran in a mode where the assistant could not edit, and `git status` showed no
-change afterwards:** yes / no
-<!-- If it edited anything, say what and how you undid it. -->
-
-**I labelled every finding in §7.3 after verifying it myself:** yes / no
-
-**I used another assistant as well (to explain an error, to draft text in lab-report.md, …):** yes / no
-<!-- If "yes": which one, the exact model, and for which section. -->
-
-**Every terminal output in lab-report.md was pasted from a real run, unedited:** yes / no
-
-**I can explain how explainAvailability handles a timeout and a contradicting answer, without the
-assistant:** yes / no
-
-**Anything I accepted from the AI without fully understanding it:**
-<!-- Name the file and the part. An honest entry here costs far less than a blank one that turns out to be untrue. -->
-
-Signed: <your name>
-Date:
+Prepared 2026-12-11. Student signature pending.
