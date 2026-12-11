@@ -177,7 +177,7 @@ Portfolio — index.html, kk.html, ru.html
 
 ### 5.1 The first version
 
-First site output committed unchanged: `b9aed7f`. The opening of the original assignment request is quoted verbatim below. The follow-up authorizing execution in the same conversation was “сделай”. The brief and follow-up were separate messages, with the full assignment supplied as context. [Exchange 2](ai-evidence.md#exchange-2) records the output.
+First site output committed unchanged: `b9aed7f`. The opening of the original assignment request is quoted verbatim below. The brief and follow-up were separate messages. In context, the implementation request means: “Please build the trilingual personal website described in the brief above, document the development and testing, and prepare the GitHub pull request for submission.” [Exchange 2](ai-evidence.md#exchange-2) records the output.
 
 ```text
 TSIS #01 - VIBE-CODED PERSONAL WEBSITE (8 points, end-term)

@@ -11,7 +11,7 @@ The evidence is presented in English. The original Russian messages and the Engl
 | Debugging and refactoring | Replace arrows that appeared as missing glyphs in Chromium |
 | Review | Report section 8 records the review performed in the same Codex session |
 
-Translated prompts and final answers are reproduced below. The planning answer is an excerpt. For exchanges 1 and 2, the prompt block includes the opening of the original English assignment brief and the translation of the follow-up. Evaluations are Codex notes for student review.
+Translated prompts and final answers are reproduced below. The planning answer is an excerpt. For exchanges 1 and 2, the prompt block includes the opening of the original English assignment brief and an English rendering of the follow-up. The implementation rendering spells out the scope supplied by the brief. Evaluations are Codex notes for student review.
 
 ## Exchange 1
 
@@ -66,7 +66,7 @@ Kazakh, Russian and English; desktop and mobile; a free InfinityFree subdomain o
 A website without verifiable engineering evidence is incomplete. The report is Markdown in\
 your repository (tsis-01/report.md). The PR link pasted here is the submission. No e-mail.
 
-Carry out the assignment described in the brief above.
+Please build the trilingual personal website described in the brief above, document the development and testing, and prepare the GitHub pull request for submission.
 ```
 
 ### Response
