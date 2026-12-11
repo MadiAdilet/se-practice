@@ -242,6 +242,8 @@ There are no forms and no application-level validation messages. Missing-page er
 | T-12 | Maintainability | Inspect page stylesheet references | Each edition uses the same CSS | Each edition uses the same CSS | PASS | Local Chromium |
 | T-13 | Accessibility | Run axe-core on every locale | Zero rules violations | Zero rules violations | PASS | Local Chromium |
 
+| T-14 | Deployed-site | Request the public root and release assets over HTTPS | HTTP 200 and deployed files | HTTP 503 from cloud proxy | FAIL | Cloud HTTPS, 2026-12-11 |
+
 ### 7.3 Automated checks
 
 | Tool | Scope | Result |
@@ -309,16 +311,16 @@ Codex reviewed the rendered prototype and exercised the requirements through Pla
 | Final commit | Pending deployment |
 | Release tag | Reserved name `tsis-01-release`, pending actual launch |
 | Launch date | Pending |
-| Hosting limitations | The cloud proxy returned HTTP 403 before connecting to the public host. The deployed files and TLS certificate could not yet be checked from this environment. |
+| Hosting limitations | The environment allowlisted the hostname on 2026-12-11. The proxy established the HTTPS tunnel, then returned HTTP 503 after the upstream connection terminated. |
 | Known limitations | Static content, no form, no user accounts, owner language review pending |
 
 ### 9.2 Checks on the deployed site
 
-Unrun because the cloud proxy blocked HTTPS access to the supplied origin. Verify each language, navigation, assets, the absence of forms, mobile layout and certificate validity before tagging. The screenshots above are local evidence only.
+HTTPS requests to the root, index.html, kk.html and styles.css on 2026-12-11 returned HTTP 503 from the cloud proxy. The proxy reported that its upstream connection terminated before headers arrived. The deployment contents, certificate, locale navigation and mobile behavior remain unverified. The screenshots above are local evidence only.
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
-The [official checker](evidence/official-checker.txt) reported 15 PASS, 11 FAIL and 0 ERROR.
+The [official checker](evidence/official-checker.txt) reported 16 PASS, 10 FAIL and 0 ERROR.
 
 - **E1** no real screenshot evidence/launch-desktop or launch-mobile.png.
 - **E2** evidence/lang-<code>.png for three languages (found none).
@@ -326,7 +328,6 @@ The [official checker](evidence/official-checker.txt) reported 15 PASS, 11 FAIL 
 - **L4** section 2.5: the date, the commit hash and what changed for CP5.
 - **L7** section 5.1: the exact initial prompt (30+ words).
 - **L8** section 6.1: no element of kind validation.
-- **L10** section 7.2: no test in: deployed-site.
 - **L11** section 7.4: a test with another person: what they tried, found, and what you corrected.
 - **L13** section 8.2: the review prompt (15+ words).
 - **L14** section 9.1: the final commit hash; 9.2: PASS or FAIL for every language, every navigation, every asset, every form, mobile.
