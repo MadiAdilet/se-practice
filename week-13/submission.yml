@@ -18,9 +18,9 @@ project:
 workflow:
   issues: [17, 18]
   pull_request: 19
-  reviewer: null
+  reviewer: Serdarishe
   reviewed_pr: null
-  decision: no-merge
+  decision: merged
 
 counts:
   cases_pass: 7
@@ -28,19 +28,19 @@ counts:
   findings_confirmed: 2
 
 checker:
-  pass: 15
-  fail: 6
+  pass: 19
+  fail: 2
   error: 0
-  commit: "e7e47a2"
-  known_fails: [A1, E3, L1, L7, L8, L13]
+  commit: "5c37752"
+  known_fails: [L8, L13]
 
 review_findings:
   - "C2: a 120-minute request still returned available after the change."
   - "C3: too_long stayed stable while the message gained the entered duration and a correction."
-  - "Gate 5: approval is pending and PR #19 remains open."
+  - "Gate 5: Serdarishe approved the exact commit merged through PR #19."
 
 honesty:
-  not_self_approved: no
+  not_self_approved: yes
   reviewer_never_pushed: yes
   booking_decisions_unchanged: yes
   merged_only_through_gate: yes
