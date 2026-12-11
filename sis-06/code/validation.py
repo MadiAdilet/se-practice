@@ -9,7 +9,7 @@ def parse_quote(query):
 
     room = fields["room"][0]
     hours = fields["hours"][0]
-    if room not in {"studio", "hall"} or not hours.isdecimal():
+    if room not in {"studio", "hall"} or not (hours.isascii() and hours.isdecimal()):
         raise ValueError("Invalid room or hours")
     duration = int(hours)
     if not 1 <= duration <= 10 or hours != str(duration):
