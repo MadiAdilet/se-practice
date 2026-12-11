@@ -1,30 +1,169 @@
-# TSIS 01 — Personal Website
+# TSIS #01 — Report: Vibe-Coded Personal Website
 
-## 1. Project
+**Name:** Madi Adilet  
+**Date:** 2026-12-11
 
-A small trilingual portfolio for Madi Adilet, based on coursework represented in this repository. Implementation and documentation are AI-assisted, with the publication and defence decisions reserved for the student.
+## 1. Setup
 
-## 2. Requirements
+| Field | Value |
+| --- | --- |
+| Vibe-coding platform and plan | Codex, no paid hosting, domain, or token purchase |
+| Assistant | Codex |
+| Exact model | not displayed |
+| Stack | Static HTML and CSS |
+| Languages | Kazakh, Russian, English |
+| Hosting | Free InfinityFree planned, account not yet provisioned |
 
-Visitors should be able to identify the author, understand the coursework, and find the author's GitHub profile. The audience is classmates, instructors, and readers interested in the projects.
+## 2. Task 1 — requirements baseline and Agile plan
 
-| ID | Priority | Acceptance criterion |
+### 2.1 Baseline
+
+| Item | Description |
+| --- | --- |
+| Target audience | Classmates, instructors and visitors interested in coursework |
+| User goals | Identify the author, read project summaries and reach GitHub |
+| Scope | A portfolio with three locale editions |
+| Constraints | Free InfinityFree subdomain, HTTPS, mobile and desktop |
+| Risks | Unverified claims, translation drift, hosting delay |
+| Exclusions | Accounts, analytics, uploads, and private contact information |
+
+### 2.2 Requirements
+
+| ID | Functional requirement |
+| --- | --- |
+| FR-01 | Display the author and a localized introduction. |
+| FR-02 | Present the Python marks exercise. |
+| FR-03 | Present the prompt-comparison exercise. |
+| FR-04 | Present the requirements and UML exercise. |
+| FR-05 | Offer links to Kazakh, Russian and English on every page. |
+| FR-06 | Provide a direct link to the work heading. |
+| FR-07 | Provide an outbound link to the author's GitHub profile. |
+| FR-08 | Mark the current language in the navigation. |
+
+| ID | Quality | Non-functional requirement |
 | --- | --- | --- |
-| R1 | Must | English, Kazakh, and Russian pages have equivalent content and the correct document language. |
-| R2 | Must | Visitors can switch language and reach the work section using a keyboard, without JavaScript. |
-| R3 | Must | Desktop and mobile layouts display the same projects without horizontal overflow at 320 px. |
-| R4 | Must | The site presents confirmed coursework and includes no private contact details, documents, or student identifiers. |
-| R5 | Must | The production site is available on a free InfinityFree subdomain with a valid HTTPS certificate. |
-| R6 | Should | A visitor can reach the author's GitHub profile without submitting personal data. |
+| NFR-01 | Responsiveness | No horizontal scrolling at viewport widths 320 and 1440 CSS pixels. |
+| NFR-02 | Usability | Reach the coursework from the introduction with one action. |
+| NFR-03 | Accessibility | Keyboard-usable links, visible focus, correct document language and skip navigation. |
+| NFR-04 | Privacy | Publish no student ID, addresses, phones, documents, or grades. |
+| NFR-05 | Security | Serve the launch site over valid HTTPS and store no credentials in source. |
+| NFR-06 | Performance | Each HTML page plus shared CSS stays below 32 KiB uncompressed. |
+| NFR-07 | Maintainability | All three locale pages reference the same local stylesheet. |
 
-## 3. Agile plan, content, privacy, and ethics
+### 2.3 User stories and acceptance criteria
 
-CP1 defines requirements and scope. CP2 maps navigation and layouts. CP3 delivers a functional static prototype. CP4 validates parity, responsive layout, navigation and privacy. CP5 accepts a production deployment only after its HTTPS checks pass.
+| ID | Story |
+| --- | --- |
+| US-01 | As a visitor, I want an introduction so I know whose site I opened. |
+| US-02 | As a classmate, I want project summaries so I can see what the author practiced. |
+| US-03 | As a multilingual reader, I want to switch language so I can read comfortably. |
+| US-04 | As a mobile visitor, I want the portfolio to fit without sideways scrolling. |
+| US-05 | As a keyboard visitor, I want to skip directly to content so I can navigate efficiently. |
+| US-06 | As an interested reader, I want a GitHub link so I can find the author's public profile. |
 
-Content draws on the three weekly exercises in this repository. The site describes what was practiced and avoids claims about grades, employment, or qualifications. The project uses the public GitHub handle as its contact route. No forms, tracking, third-party images, or embedded documents are planned. Publish only the site directory. Keep the report, design, and test evidence in Git.
+| ID | Story | Given | When | Then |
+| --- | --- | --- | --- | --- |
+| AC-01 | US-01 | The landing page is available | I load it | I see the name Madi Adilet |
+| AC-02 | US-02 | I see the introduction | I follow the work link | The work section has three projects |
+| AC-03 | US-03 | I am on a locale page | I follow another locale link | The corresponding equivalent page loads with the right lang |
+| AC-04 | US-04 | The viewport is 320 px wide | I load any edition | The document fits horizontally |
+| AC-05 | US-05 | I load the portfolio with keyboard input | I press Tab | The visible skip link is focused |
+| AC-06 | US-06 | I reach the footer | I inspect the GitHub link | It links to the public MadiAdilet profile |
 
-## 4. Design and UML
+### 2.4 Backlog
 
-The [sitemap and wireframes](design/sitemap.md) define the shared content structure and mobile reading order. The [use-case diagram](design/use-cases.puml) defines visitor goals. The [sequence diagram](design/language-navigation.puml) follows a locale request through the browser and static host.
+| Item | Stories / requirements | Priority | Iteration | Status |
+| --- | --- | --- | --- | --- |
+| Landing and navigation | US-01, US-02, US-05, US-06 | must | 1 | planned |
+| Localize and test | US-03, US-04 | must | 2 | planned |
+| Publish over HTTPS | NFR-05 | must | 2 | pending account |
 
-The visual design uses an oversized name, a warm paper background, blue accents, and a geometric illustration inspired by the three study exercises. Explicit locale links keep the page address shareable and navigation functional with scripts disabled.
+### 2.5 Checkpoints
+
+| Checkpoint | Date | Commit | Questions asked | What changed |
+| --- | --- | --- | --- | --- |
+| CP1 Requirements | 2026-12-11 | 9d2e12a | — | Initial scope, privacy plan and PR opened |
+| CP2 Design | 2026-12-11 | 3e38485 | — | Sitemap, wireframes and interaction sources |
+| CP3 Prototype | Pending | — | — | First static version |
+| CP4 Quality | Pending | — | — | Translations and testing |
+| CP5 Launch | Pending | — | InfinityFree account unavailable | Production acceptance outstanding |
+
+## 3. Task 2 — content, privacy and ethics
+
+### 3.1 Content inventory
+
+| Item | kk | ru | en | Source and owner | Licence or permission |
+| --- | --- | --- | --- | --- | --- |
+| Introduction | yes | yes | yes | Name in course repository, Madi Adilet | Personal portfolio requested by user |
+| Marks project | yes | yes | yes | Week 01 source, Madi Adilet | Original summary, no source copied |
+| Prompt project | yes | yes | yes | Week 02 source, Madi Adilet | Original summary, no source copied |
+| Requirements project | yes | yes | yes | Week 03 artifacts, Madi Adilet | Original summary, no course graphics copied |
+| Illustration | n/a | n/a | n/a | CSS authored for this portfolio | Original project artwork |
+
+### 3.2 Personal details
+
+| Detail | Decision | Why |
+| --- | --- | --- |
+| Name | public | Identifies the portfolio owner |
+| GitHub profile | public | Provides a contact route |
+| Student ID | omitted | Course boundary bars publication |
+| Home address and phone | omitted | Unneeded for the portfolio |
+| Grades and documents | omitted | Course boundary bars publication |
+
+### 3.3 Privacy and ethical risks
+
+| Risk | What could go wrong | Mitigation |
+| --- | --- | --- |
+| Oversharing | Private data copied from coursework | Use short, original project summaries |
+| Copyright | Artwork copied without permission | Draw the illustration with CSS |
+| False claims | Generated claims about employment or achievements | Check statements against repository artifacts |
+| Bias in generated text | Localized copy drifts in meaning | Compare three editions against the same scope |
+| Account security | Credentials enter source or evidence | Keep access in the hosting account, outside Git |
+
+### 3.4 Contact method
+
+A link to the author's public GitHub profile lets readers find public work without a form or private contact data.
+
+## 4. Task 3 — software design and UML
+
+### 4.1 Sitemap and wireframes
+
+```text
+Portfolio — index.html, kk.html, ru.html
+  Introduction → work anchor → three project summaries
+  Footer → GitHub profile
+```
+
+| Wireframe | Source |
+| --- | --- |
+| Desktop | [wireframe-desktop.puml](design/wireframe-desktop.puml) |
+| Mobile | [wireframe-mobile.puml](design/wireframe-mobile.puml) |
+
+### 4.2 Diagrams
+
+| Diagram | Kind | File |
+| --- | --- | --- |
+| Behaviour | sequence | [language-navigation.puml](design/language-navigation.puml) |
+| Structure | component | [components.puml](design/components.puml) |
+
+### 4.3 Architecture
+
+| Field | Design |
+| --- | --- |
+| Page or component structure | Three semantic documents share one stylesheet. |
+| Navigation | Normal links reach work and GitHub. |
+| Language switching | Relative links load equivalent locale documents. |
+| Storage | The selected locale lives in the URL. |
+
+### 4.4 Design decisions
+
+| # | Decision | Alternative | Trade-off |
+| --- | --- | --- | --- |
+| 1 | One HTML document per locale | JS dictionaries | Repeated markup, with independent shareable URLs |
+| 2 | CSS illustration | Raster photo | Smaller asset footprint, with an abstract visual |
+
+### 4.5 Reused components
+
+| Component | Source | Licence |
+| --- | --- | --- |
+| None | Original page and CSS | Original project material |

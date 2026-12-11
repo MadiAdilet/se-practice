@@ -1,0 +1,9 @@
+@startuml
+component "Static site" {
+  component "English / Kazakh / Russian HTML" as Pages
+  component "Shared stylesheet" as Style
+}
+cloud "GitHub profile" as Profile
+Pages --> Style : relative CSS URL
+Pages --> Profile : external link
+@enduml
