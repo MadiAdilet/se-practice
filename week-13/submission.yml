@@ -28,11 +28,11 @@ counts:
   findings_confirmed: 2
 
 checker:
-  pass: 19
-  fail: 2
+  pass: 20
+  fail: 1
   error: 0
-  commit: "5c37752"
-  known_fails: [L8, L13]
+  commit: "570d158"
+  known_fails: [L8]
 
 review_findings:
   - "C2: a 120-minute request still returned available after the change."
