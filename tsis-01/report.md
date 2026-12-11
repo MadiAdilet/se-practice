@@ -7,7 +7,7 @@
 
 | Field | Value |
 | --- | --- |
-| Vibe-coding platform and plan | Codex, no paid hosting, domain, or token purchase |
+| Vibe-coding platform and plan | Codex, free workflow with no hosting, domain, or token purchase |
 | Assistant | Codex |
 | Exact model | not displayed |
 | Stack | Static HTML and CSS |
@@ -84,7 +84,7 @@
 | --- | --- | --- | --- | --- |
 | CP1 Requirements | 2026-12-11 | 9d2e12a | — | Initial scope, privacy plan and PR opened |
 | CP2 Design | 2026-12-11 | 3e38485 | — | Sitemap, wireframes and interaction sources |
-| CP3 Prototype | Pending | — | — | First static version |
+| CP3 Prototype | 2026-12-11 | b9aed7f | — | First static version |
 | CP4 Quality | Pending | — | — | Translations and testing |
 | CP5 Launch | Pending | — | InfinityFree account unavailable | Production acceptance outstanding |
 
@@ -167,3 +167,159 @@ Portfolio — index.html, kk.html, ru.html
 | Component | Source | Licence |
 | --- | --- | --- |
 | None | Original page and CSS | Original project material |
+
+## 5. Task 4 — vibe-coded implementation
+
+### 5.1 The first version
+
+First site output committed unchanged: `b9aed7f`. The implementation was requested in the same Codex thread as the assignment brief. The final user instruction that started code work was `сделай`. There was no separate implementation prompt of 30 words. See [AI evidence](ai-evidence.md) for provenance and its limits.
+
+### 5.2 Clean-up of the generated code
+
+| Review area | Finding |
+| --- | --- |
+| Unused code | No runtime JavaScript or build output is needed. |
+| Placeholder | The public name and project summaries are populated. |
+| Fabricated | Coursework statements are limited to the three exercises in this repository. |
+| Exposed secrets | Deployment photos, documentation and credentials are outside the web source. |
+| Unnecessary packages | Browser tools are used for verification only. |
+| Rendering | Replaced unsupported arrow glyphs after the first Chromium screenshot. |
+
+## 6. Task 5 — the three-language experience
+
+### 6.1 Essential elements in every language
+
+| Element | Kind | kk | ru | en |
+| --- | --- | --- | --- | --- |
+| Language landmark | navigation | Тіл | Язык | Language |
+| Skip to main | navigation | Мазмұнға өту | Перейти к содержанию | Skip to content |
+| Work action | button | Жұмыстарымды көру | Посмотреть работы | Explore my work |
+| Author | content | Мәди Әділет | Мади Адилет | Madi Adilet |
+| Work section | content | Таңдаулы оқу жұмыстары | Избранные учебные работы | Selected coursework |
+| Project 1 | content | Python-да бағаларды талдау | Анализ оценок на Python | Python marks analyzer |
+| Project 3 | content | Талаптар және UML | Требования и UML | Requirements and UML |
+| Page title topic | metadata | Бағдарламалық инженерия тәжірибесі | Практика программной инженерии | Software engineering practice |
+
+There are no forms and no application-level validation messages. Missing-page error text is supplied by the host.
+
+### 6.2 Review and encoding
+
+| Item | Evidence |
+| --- | --- |
+| How I reviewed | Codex compared the scope and three project summaries. Owner language review is pending. |
+| How the switch | Each navigation points to the equivalent portfolio document. |
+| lang | Every HTML root has its native language code. |
+| UTF-8 | All three pages declare UTF-8 and Chromium detected it. |
+
+## 7. Task 6 — testing, security and quality
+
+### 7.1 Traceability
+
+| Criterion | Implementation | Tests | Result |
+| --- | --- | --- | --- |
+| AC-01 | Hero and heading | T-01 | PASS |
+| AC-02 | Work anchor and cards | T-02 | PASS |
+| AC-03 | Locale navigation | T-03 | PASS |
+| AC-04 | Shared responsive CSS | T-04, T-05 | PASS |
+| AC-05 | Skip link and focusable main | T-08, T-13 | PASS |
+| AC-06 | Footer profile link | T-06 | PASS |
+
+### 7.2 Executed tests
+
+| ID | Category | Steps | Expected | Observed | Result | Environment |
+| --- | --- | --- | --- | --- | --- | --- |
+| T-01 | Navigation | Load English landing page | Author is visible | Author is visible | PASS | Local Chromium |
+| T-02 | Navigation | Click the work link | Work anchor and three cards | Work anchor and three cards | PASS | Local Chromium |
+| T-03 | Language switching | Follow locale links with scripts disabled | All editions have the correct lang and current link | All editions have the correct lang and current link | PASS | Local Chromium |
+| T-04 | Responsive layout | Measure every locale at 320px | No horizontal overflow | No horizontal overflow | PASS | Local Chromium |
+| T-05 | Responsive layout | Measure desktop cards | Three cards share one row | Three cards share one row | PASS | Local Chromium |
+| T-06 | Links | Inspect footer destination | Public author profile | Public author profile | PASS | Local Chromium |
+| T-07 | Forms | Inspect each edition for data entry | No form or inputs as defined in scope | No form or inputs as defined in scope | PASS | Local Chromium |
+| T-08 | Accessibility | Press Tab and Enter on each edition | Skip link focuses main | Skip link focuses main | PASS | Local Chromium |
+| T-09 | Browser compatibility | Load all editions in a fresh Chromium context | Localized titles and UTF-8 | Localized titles and UTF-8 | PASS | Local Chromium |
+| T-10 | Error handling | Request a missing resource | HTTP 404, followed by successful home load | HTTP 404, followed by successful home load | PASS | Local Chromium |
+| T-11 | Performance | Measure page plus stylesheet | Each edition below 32 KiB | Each edition below 32 KiB | PASS | Local Chromium |
+| T-12 | Maintainability | Inspect page stylesheet references | Each edition uses the same CSS | Each edition uses the same CSS | PASS | Local Chromium |
+| T-13 | Accessibility | Run axe-core on every locale | Zero rules violations | Zero rules violations | PASS | Local Chromium |
+
+### 7.3 Automated checks
+
+| Tool | Scope | Result |
+| --- | --- | --- |
+| Playwright with Chromium | Responsive layout, navigation, keyboard tests, UTF-8 and missing pages | 13 passed including the axe check |
+| axe-core 4.10.3 | All three locale pages | No reported violations |
+| PlantUML 1.2025.4 | Diagram and wireframe sources | All five sources rendered as SVG |
+
+Exact browser output is in [local-tests.md](evidence/local-tests.md). These are two lines from that run.
+
+```text
+| T-12 | Maintainability | Inspect page stylesheet references | Each edition uses the same CSS | Each edition uses the same CSS | PASS | Local Chromium |
+| T-13 | Accessibility | Run axe-core on every locale | Zero rules violations | Zero rules violations | PASS | Local Chromium |
+```
+
+The local screenshots are [English](evidence/local-lang-en.png), [Kazakh](evidence/local-lang-kk.png), [Russian](evidence/local-lang-ru.png), and [mobile](evidence/local-mobile.png).
+
+### 7.4 Manual user test
+
+Pending a real participant. Ask another person to switch to their preferred language on a phone and find the coursework and GitHub link without guidance. Record observations and any correction with their permission.
+
+### 7.5 Security and dependability
+
+| Area | Status | Evidence |
+| --- | --- | --- |
+| HTTPS | Pending | No InfinityFree endpoint yet |
+| Input validation | Out of scope | The site has no forms or inputs, verified by T-07 |
+| Secret handling | Reviewed | Static source and deployment manifest contain no credentials |
+| Authentication | None | All portfolio pages are public |
+| Graceful failure | Local PASS | T-10 confirms a missing page returns 404 and home remains available |
+| Backup | Source in Git | The open PR stores the source independently of hosting |
+
+## 8. Task 7 — AI workflow and agentic review
+
+### 8.1 Context engineering
+
+| Context | What the agent used |
+| --- | --- |
+| Requirements | The assignment brief and the archive's structural checker |
+| Repository map | Weeks 01–03 as content sources and `tsis-01/` for the deliverable |
+| Constraints | No published student ID, no invented credentials or evidence, no paid hosting |
+| Relevant files | Prototype HTML/CSS, UML, smoke tests, and generated screenshots |
+
+### 8.2 The agentic review
+
+Codex reviewed the rendered prototype and exercised the requirements through Playwright, axe-core and PlantUML. This was a review within the same session. There is no separately recorded review prompt or independent agent transcript.
+
+### 8.3 Suggestions and decisions
+
+| # | Finding or proposed change | Decision | Reason | Evidence |
+| --- | --- | --- | --- | --- |
+| 1 | FR-05 Preserve direct locale links | accepted | Shareable locale URLs work without JavaScript | T-03 |
+| 2 | NFR-03 Keep the focusable skip target | accepted | Keyboard readers can skip the repeated navigation | T-08 |
+| 3 | Verify all three editions with axe-core | accepted | Language-independent scan of the final rendered pages | T-13 |
+| 4 | Replace missing decorative arrow glyphs | corrected | The first desktop rendering showed placeholder squares | CSS arrow and updated screenshots |
+| 5 | Add a contact form | rejected | It would expand scope and require storing visitor data | FR-07, T-07 |
+
+## 9. Task 8 — deployment and launch
+
+### 9.1 Launch record
+
+| Field | Value |
+| --- | --- |
+| Public URL | Pending provision of InfinityFree |
+| Final commit | Pending deployment |
+| Release tag | Reserved name `tsis-01-release`, pending actual launch |
+| Launch date | Pending |
+| Hosting limitations | InfinityFree dashboard returned proxy HTTP 403 from this cloud machine. No hosting account was available. |
+| Known limitations | Static content, no form, no user accounts, owner language review pending |
+
+### 9.2 Checks on the deployed site
+
+Unrun pending deployment and a valid HTTPS endpoint. After uploading the four web files, verify every language, navigation link, asset, the absence of forms, mobile layout and certificate validity on the public origin before tagging. The screenshots above are local evidence only.
+
+### 9.3 Checks I am keeping as FAIL or ERROR
+
+See [official-checker.txt](evidence/official-checker.txt) for the latest structural checker run. Launch and deployed tests are pending. The record also distinguishes the absent six-exchange transcript, user test, owner review and reflection.
+
+## 10. Reflection
+
+The student needs to write the 400–600-word personal reflection after reviewing the work. Useful points to discuss are the choice of static locale pages, the arrow rendering issue seen only in a screenshot, what axe can and cannot measure, the privacy boundaries, and the difference between local evidence and a verified launch.

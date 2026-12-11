@@ -68,3 +68,11 @@ article p { margin-bottom: 0; }
   .hero, .projects { grid-template-columns: 1fr; }
   .art { aspect-ratio: 1.65; }
 }
+.arrow {
+  display: inline-block;
+  width: .56rem;
+  height: .56rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-.1rem);
+}
