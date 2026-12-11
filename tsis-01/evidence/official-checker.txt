@@ -24,7 +24,7 @@ FAIL   L10  report 7.2: 12+ executed tests in the nine categories               
 FAIL   L11  report 7.3-7.4: automated checks with output; a test with another person              section 7.4: a test with another person: what they tried, found, and what you corrected
 PASS   L12  report 7.5: HTTPS, validation, secrets, authentication, failure, backup               six areas reviewed
 FAIL   L13  report 8: context, the review prompt, 3 accepted / 1 corrected / 1 rejected           section 8.2: the review prompt (15+ words)
-FAIL   L14  report 9.1-9.2: URL over HTTPS, commit, tag, date; checks on the deployed site        section 9.1: the public URL; 9.1: the final commit hash; 9.2: PASS or FAIL for every language, every navigation, every asset, every form, mobile
+FAIL   L14  report 9.1-9.2: URL over HTTPS, commit, tag, date; checks on the deployed site        section 9.1: the final commit hash; 9.2: PASS or FAIL for every language, every navigation, every asset, every form, mobile
 FAIL   L15  report 10: the reflection, 400-600 words                                              section 10: 53 words, the task asks for 400-600
 ------------------------------------------------------------------------------
 SUMMARY pass=15 fail=11 error=0   (26 checks)

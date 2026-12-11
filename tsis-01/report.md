@@ -305,16 +305,16 @@ Codex reviewed the rendered prototype and exercised the requirements through Pla
 
 | Field | Value |
 | --- | --- |
-| Public URL | Pending provision of InfinityFree |
+| Public URL | https://adilet.infinityfreeapp.com/index.html (provided by the owner, verification pending) |
 | Final commit | Pending deployment |
 | Release tag | Reserved name `tsis-01-release`, pending actual launch |
 | Launch date | Pending |
-| Hosting limitations | InfinityFree dashboard returned proxy HTTP 403 from this cloud machine. No hosting account was available. |
+| Hosting limitations | The cloud proxy returned HTTP 403 before connecting to the public host. The deployed files and TLS certificate could not yet be checked from this environment. |
 | Known limitations | Static content, no form, no user accounts, owner language review pending |
 
 ### 9.2 Checks on the deployed site
 
-Unrun pending deployment and a valid HTTPS endpoint. After uploading the four web files, verify every language, navigation link, asset, the absence of forms, mobile layout and certificate validity on the public origin before tagging. The screenshots above are local evidence only.
+Unrun because the cloud proxy blocked HTTPS access to the supplied origin. Verify each language, navigation, assets, the absence of forms, mobile layout and certificate validity before tagging. The screenshots above are local evidence only.
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
@@ -329,7 +329,7 @@ The [official checker](evidence/official-checker.txt) reported 15 PASS, 11 FAIL 
 - **L10** section 7.2: no test in: deployed-site.
 - **L11** section 7.4: a test with another person: what they tried, found, and what you corrected.
 - **L13** section 8.2: the review prompt (15+ words).
-- **L14** section 9.1: the public URL; 9.1: the final commit hash; 9.2: PASS or FAIL for every language, every navigation, every asset, every form, mobile.
+- **L14** section 9.1: the final commit hash; 9.2: PASS or FAIL for every language, every navigation, every asset, every form, mobile.
 - **L15** section 10: 53 words, the task asks for 400-600.
 
 ## 10. Reflection

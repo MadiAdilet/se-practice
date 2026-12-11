@@ -6,7 +6,7 @@ FAIL   D3   student.student_id                                                  
 PASS   D4   student.github                                                              student.github: MadiAdilet
 PASS   D5   assistant.tool                                                              assistant.tool: Codex
 PASS   D6   assistant.model is an exact model name or not displayed                     assistant.model: not displayed
-FAIL   D7   site: HTTPS URL, final commit, tag, launch date, languages, authentication  site.url must be the https:// address; site.final_commit must be a commit hash; site.release_tag is empty; site.launch_date must be YYYY-MM-DD, in November or December 2026
+FAIL   D7   site: HTTPS URL, final commit, tag, launch date, languages, authentication  site.final_commit must be a commit hash; site.release_tag is empty; site.launch_date must be YYYY-MM-DD, in November or December 2026
 PASS   D8   checker numbers add up                                                      pass + fail + error = 26
 PASS   D9   checker numbers match a run made now                                        declared 15/11/0, a run now gives 15/11/0
 PASS   D10  checker.commit                                                              checker.commit: ee30488
