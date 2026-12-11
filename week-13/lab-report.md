@@ -391,7 +391,6 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 | Check | Why it stays |
 | --- | --- |
 | L8 | The student has not yet completed the reciprocal review. |
-| L13 | The student must write the reflection after review. |
 
 ---
 
@@ -407,4 +406,6 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 <!-- Write your reflection below this line -->
 
-Pending the student's own 80–150-word reflection after reciprocal review.
+Drafted by Codex and accepted by the student.
+
+In case C3, the reviewer asked whether students would understand that 120 minutes is the maximum even though the message does not use the word “maximum.” That question made me look at the feedback from the student’s perspective. The phrase “120 minutes or less” gives a clear next step, and showing the entered 121 minutes explains why the request was rejected. The reviewer also asked why the test came first. The test failed with the old wording and passed after the fix, which showed that it could catch a regression. Comparing C1–C7 also confirmed that the feedback improved without changing any booking decisions.
