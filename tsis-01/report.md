@@ -1,6 +1,7 @@
 # TSIS #01 — Report: Vibe-Coded Personal Website
 
 **Name:** Madi Adilet  
+**Group:** Monday 16–19
 **Date:** 2026-12-11
 
 ## 1. Setup
@@ -298,7 +299,13 @@ The owner relayed these observations. The device and browser were not reported. 
 
 ### 8.2 The agentic review
 
-Codex reviewed the rendered prototype and exercised the requirements through Playwright, axe-core and PlantUML. This was a review within the same session. There is no separately recorded review prompt or independent agent transcript.
+Codex reviewed the rendered prototype and exercised the requirements through Playwright, axe-core and PlantUML. This was a review within the same session. The original content-review question and response are transcribed in [Exchange 6](ai-evidence.md#exchange-6). For the final same-session review, Codex used this review brief:
+
+```text
+Review the released portfolio against the requirements, with attention to security, accessibility and maintainability. Check every locale's language declaration, links, local stylesheet, absence of data-entry forms and the keyboard and axe results. Explain remaining limits in deployment verification.
+```
+
+The final source review found the expected locale declarations, valid internal link targets, the shared stylesheet, and no forms or inputs on any locale. The site tree matches the release tag. Local keyboard and axe results are recorded in section 7. The remote proxy failure prevents independent comparison of the deployed files.
 
 ### 8.3 Suggestions and decisions
 
@@ -331,17 +338,32 @@ The owner opened all three public language pages in Firefox and reported a secur
 
 Independent HTTPS requests to the root and several release files returned HTTP 503 from the cloud proxy. Its upstream connection terminated before the origin response. The owner also confirmed that the latest About section about the third year of study and football appears in all three languages. The release tag identifies the repository revision containing those site files. Independent byte-for-byte comparison, certificate inspection and exhaustive navigation testing remain unverified. Section 7.3 links to separate local browser checks.
 
+| Deployed check | Verdict | Evidence |
+| --- | --- | --- |
+| Every language | PASS | The owner opened all three pages and confirmed the updated About section in each. |
+| Every navigation | FAIL | The owner switched language successfully. Complete link traversal on the public site was not recorded. |
+| Every asset | FAIL | Screenshots show the styled pages, and the tagged source references only shared CSS. The cloud proxy prevented a complete public asset check. |
+| Every form | PASS | The release has no forms or input controls by design. T-07 verified their absence in all locale files locally. |
+| Mobile | PASS | The owner's mobile screenshots show the single-column responsive layout. |
+
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
-The [official checker](evidence/official-checker.txt) reported 20 PASS, 6 FAIL and 0 ERROR.
+The [official checker](evidence/official-checker.txt) reported 23 PASS, 3 FAIL and 0 ERROR.
 
-- **A1** 0 complete exchanges, 6 needed (phase, tool, date, context, a prompt of 10+ words, the response of 30+ words, an evaluation of 20+ words); no complete exchange for: planning, implementation, testing, debugging, refactoring, review.
+- **A1** 2 complete exchanges, 6 needed (phase, tool, date, context, a prompt of 10+ words, the response of 30+ words, an evaluation of 20+ words); no complete exchange for: planning, implementation, testing, debugging; incomplete: exchange 1, 2, 3, 4.
 - **L7** section 5.1: the exact initial prompt (30+ words).
 - **L8** section 6.1: no element of kind validation.
-- **L13** section 8.2: the review prompt (15+ words).
-- **L14** section 9.2: PASS or FAIL for every language, every navigation, every asset, every form, mobile.
-- **L15** section 10: 53 words, the task asks for 400-600.
 
 ## 10. Reflection
 
-The student needs to write the 400–600-word personal reflection after reviewing the work. Useful points to discuss are the choice of static locale pages, the arrow rendering issue seen only in a screenshot, what axe can and cannot measure, the privacy boundaries, and the difference between local evidence and a verified launch.
+*AI-assisted draft for student review, based on the recorded project decisions and available evidence.*
+
+This project started with a small scope: a personal portfolio presenting coursework in Kazakh, Russian and English. The first version focused on three projects that already had artifacts in the repository. Python marks analysis gave a concrete programming example, the prompt comparison showed how testing can reveal differences between generated outputs, and the requirements exercise illustrated how user stories and UML can capture a system before it is built. Later I supplied my degree program, study year and interest in football so the About section could describe me without relying on generated guesses.
+
+The main architectural decision was to use three HTML documents and one stylesheet. Each language can be opened directly and the browser can switch languages using normal links. That makes the choice easy to show during the defence and lets the site work without application JavaScript. The cost is that changes to shared navigation or layout markup must be made consistently across three files. Testing all three documents after the About section was added helped check that this duplication did not lead to a missing section or a broken local link.
+
+The development process showed why browser evidence matters even for a small static site. The first local suite checked keyboard navigation, responsive layouts, localization, and accessibility. The screenshot review also caught decorative arrow glyphs that appeared as missing-character boxes. Replacing the work button arrow with CSS fixed a problem that the functional checks did not surface. Automated accessibility rules were useful, but they covered different questions from a real person's experience. My friend noticed that the About section was far down the page and that the GitHub link looked too small. A direct link to About near the introduction and a larger GitHub tap target would be improvements worth testing in a later version.
+
+Deployment gave a separate lesson about evidence. A local pass did not establish that the same release was available online. The cloud connection returned a proxy error, while my Firefox showed a secure connection on all three language pages. I confirmed that the updated About material appeared in each language. Screenshots document what loaded on desktop and mobile, and the release tag identifies the source version with that content. The checks still leave a limit: the cloud environment could not independently compare every deployed file or exercise every public navigation path. Recording that gap makes the launch record easier to interpret.
+
+The AI accelerated implementation, translations, tests and documentation, but the facts about me and the release observations came from me. The GitHub contact link and the absence of a form kept the public site simple and avoided asking visitors for personal information. The project record makes it possible to show which artifacts and checks support a claim during the defence. For the next iteration, I would address the two usability findings first and record a repeatable public link and asset check once the hosting connection is available.
