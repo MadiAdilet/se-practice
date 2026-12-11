@@ -1,8 +1,8 @@
 # Week 12 — Lab report
 
-**Name:**
-**Group:**
-**Date:**
+**Name:** Madi Adilet
+**Group:** unspecified
+**Date:** 2026-12-11
 
 Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
 grader find your answers by them. You can add rows to any table, but never remove its header.
@@ -13,13 +13,13 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Starting point (`week-11`, `week-10`, `week-08` or `new`) | |
-| Baseline commit — Part 1, step 5 | |
-| Code-based stack (language, framework, test runner) | |
-| Low-code builder | |
-| Assistant (tool) | |
-| Its exact model (with its version, or `not displayed`) | |
-| Where the code build ran (Bolt.new / my computer / Codespace) | |
+| Starting point (`week-11`, `week-10`, `week-08` or `new`) | week-11 |
+| Baseline commit — Part 1, step 5 | 7e4a6ac |
+| Code-based stack (language, framework, test runner) | TypeScript React Vite Vitest |
+| Low-code builder | Node-RED |
+| Assistant (tool) | OpenAI Codex |
+| Its exact model (with its version, or `not displayed`) | GPT-6 |
+| Where the code build ran (Bolt.new / my computer / Codespace) | Codex Cloud Linux |
 
 ---
 
@@ -29,18 +29,25 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Current version (commit hash) | |
-| The availability function (file and name) | |
-| The booking data the page holds now | |
-| The behaviour I expect, in one sentence | |
+| Current version (commit hash) | 7e4a6ac |
+| The availability function (file and name) | app/src/booking.ts canBook |
+| The booking data the page holds now | Fictional Study Room, one 10:00-11:00 booking |
+| The behaviour I expect, in one sentence | At 09:00 the default 11:00-12:00 request touches the booking and should be available. |
 
 ### 2.2 The existing checks
-
-The command you ran and its **real** output, before any change. A project with no checks yet: write
-`none:` and why, in the block.
-
+In app run npm ci and npx vitest run.
 ```text
-(paste here)
+
+ RUN  v2.1.9 /workspace/se-practice/week-12/app
+
+ ✓ src/booking.test.ts (20 tests) 6ms
+ ✓ src/explain.test.ts (12 tests) 9ms
+
+ Test Files  2 passed (2)
+      Tests  32 passed (32)
+   Start at  20:32:34
+   Duration  346ms (transform 141ms, setup 0ms, collect 137ms, tests 16ms, environment 0ms, prepare 178ms)
+
 ```
 
 ### 2.3 The baseline screenshot
@@ -52,8 +59,7 @@ The command you ran and its **real** output, before any change. A project with n
 ## 3. Task 2 — the common contract, before any build
 
 ### 3.1 The user story
-
-<!-- One story both builds share: As a ..., I want ..., so that ... -->
+As a student, I want to check Room A-101 for a future start and duration, so that I can plan study time without changing bookings.
 
 ### 3.2 SC1–SC6, for both builds
 
@@ -61,25 +67,25 @@ How each build will **show** the criterion: the field, the message, the rule.
 
 | ID | Criterion (the deck's) | Code-based build | Low-code build |
 | --- | --- | --- | --- |
-| SC1 | Start time must be in the future. | | |
-| SC2 | Duration must be greater than zero and at most 120 minutes. | | |
-| SC3 | Overlapping bookings are unavailable. | | |
-| SC4 | Blocked room is unavailable. | | |
-| SC5 | Display a clear decision without changing existing bookings. | | |
-| SC6 | Invalid input receives understandable feedback. | | |
+| SC1 | Start time must be in the future. | Compare start with now | Compare minute values |
+| SC2 | Duration must be greater than zero and at most 120 minutes. | Check integer 1–120 and day end | Validate digits, end and limit |
+| SC3 | Overlapping bookings are unavailable. | Strict intersection with B1 and B2 | Compare both interval bounds |
+| SC4 | Blocked room is unavailable. | Checkbox triggers room_blocked | Status checkbox selects blocked branch |
+| SC5 | Display a clear decision without changing existing bookings. | Read-only list and decision panel | Template renders decision and unchanged list |
+| SC6 | Invalid input receives understandable feedback. | Show specific guidance for each reason | Map reason to plain text feedback |
 
 ### 3.3 Inputs and outputs
 
 | Field | Type and allowed values | Code-based control or value | Low-code control or value |
 | --- | --- | --- | --- |
-| `start` | | | |
-| `durationMinutes` | | | |
-| `roomBlocked` | | | |
-| `now` | | | |
-| `bookings` | | | |
-| `isAvailable` | | | |
-| `reasonCode` | | | |
-| `message` | | | |
+| `start` | HH:MM | time input | time control |
+| `durationMinutes` | integer minutes | duration field | text control |
+| `roomBlocked` | yes or no | checkbox | checkbox |
+| `now` | HH:MM | time input | time control |
+| `bookings` | B1 10:00–11:00, B2 14:00–15:00 | room intervals | flow constants |
+| `isAvailable` | boolean | boolean label | template boolean |
+| `reasonCode` | six codes in README §3.3 | code label | template code |
+| `message` | plain text | paragraph | template paragraph |
 
 ---
 
@@ -176,14 +182,14 @@ One row per requirement it could not meet, and what you did instead. If it met t
 
 | ID | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
 | --- | --- | --- | --- | --- | --- | --- |
-| T1 | | | | | | |
-| T2 | | | | | | |
-| T3 | | | | | | |
-| T4 | | | | | | |
-| T5 | | | | | | |
-| T6 | | | | | | |
-| T7 | | | | | | |
-| T8 | | | | | | |
+| T1 | 11:30, 60 min | Available · `available` |  |  |  |  |
+| T2 | 10:30, 60 min | Unavailable · `overlap` |  |  |  |  |
+| T3 | 11:30, 60 min, blocked = yes | Unavailable · `room_blocked` |  |  |  |  |
+| T4 | 11:30, 0 min | validation error · `invalid_time` |  |  |  |  |
+| T5 | 11:30, 121 min | validation error · `too_long` |  |  |  |  |
+| T6 | 08:00, 30 min | validation error · `past_time` |  |  |  |  |
+| T7 | 13:00, 60 min (ends when B2 starts) | Available · `available` |  |  |  |  |
+| T8 | run T1–T7, then look at the bookings | still exactly B1 and B2 · `unchanged` |  |  |  |  |
 
 ---
 
