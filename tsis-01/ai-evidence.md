@@ -17,7 +17,7 @@ The response included direct repository edits and commands rather than one textu
 | Debugging and refactoring | Replace arrows that appeared as missing glyphs in Chromium |
 | Review | Report section 8 records the review performed in the same Codex session |
 
-The six entries below transcribe actual user messages and the corresponding final answers in this thread. The planning and implementation prompt blocks include the verbatim opening excerpt of the task brief followed by the respective follow-up. The planning answer is excerpted and the implementation answer is the final report after repository edits. Several prompts were short follow-ups that depended on the chat history. Evaluations are Codex notes, with student review pending.
+Each entry leads with an English translation of the prompt. The original quotations below the translations are the historical record. The six entries transcribe actual user messages and the corresponding final answers in this thread. The planning and implementation prompt blocks include the verbatim opening excerpt of the task brief followed by the respective follow-up. The planning answer is excerpted and the implementation answer is the final report after repository edits. Several prompts were short follow-ups that depended on the chat history. Evaluations are Codex notes, with student review pending.
 
 ## Exchange 1
 
@@ -29,6 +29,12 @@ The six entries below transcribe actual user messages and the corresponding fina
 | Context | The user pasted the assignment brief and asked how to approach it. |
 
 ### Prompt
+
+**English translation**
+
+> Using the assignment brief below, what do I need to do?
+
+**Original prompt**
 
 ```text
 TSIS #01 - VIBE-CODED PERSONAL WEBSITE (8 points, end-term)
@@ -62,6 +68,12 @@ The response established a workable sequence from requirements to launch and ide
 | Context | Continuation after the assignment brief and plan. The first output is the site tree in b9aed7f. |
 
 ### Prompt
+
+**English translation**
+
+> Carry out the assignment described in the brief below.
+
+**Original prompt**
 
 ```text
 TSIS #01 - VIBE-CODED PERSONAL WEBSITE (8 points, end-term)
@@ -102,6 +114,12 @@ The initial implementation has a recoverable source tree and runnable local chec
 
 ### Prompt
 
+**English translation**
+
+> The only comments were that the About Me section was at the bottom and that the GitHub link seemed too small.
+
+**Original prompt**
+
 ```text
 замечаний только то что обо мне находилось снизу и гит как будто слишком маленький
 ```
@@ -128,6 +146,12 @@ The friend identified two concrete usability issues that the automated checks ha
 | Context | The owner noticed that changing language changed the URL and asked whether this was an error. |
 
 ### Prompt
+
+**English translation**
+
+> Why does “.html” get added to the URL when I switch languages, for example at https://adilet.infinityfreeapp.com/kk.html?
+
+**Original prompt**
 
 ```text
 почему когда я меняю язык  у меня прибовляется приставка html в ссылке [https://adilet.infinityfreeapp.com/kk.html](https://adilet.infinityfreeapp.com/kk.html)
@@ -160,6 +184,12 @@ The response connected the observed URL change to the static architecture. The o
 
 ### Prompt
 
+**English translation**
+
+> 1. Third year in Computer Engineering and Software. 2. Football. I think I would rather leave the remaining questions unanswered.
+
+**Original prompt**
+
 ```text
 1 втипо 3 2футбол  и думаю на остальные вопросы не хочу отвечать
 ```
@@ -186,6 +216,12 @@ The change kept the same localized structure and confined personal content to wh
 | Context | The owner asked whether the published website covered the assignment content. |
 
 ### Prompt
+
+**English translation**
+
+> Everything works correctly, but I feel like the website might need something more. Is what it already has enough to meet the assignment requirements?
+
+**Original prompt**
 
 ```text
 все работает правильно но кажется как будто сайт нужно дополнить или это хватает по условию задачи
