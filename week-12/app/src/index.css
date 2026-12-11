@@ -12,3 +12,9 @@ button { margin-top: 1rem; padding: 0.6rem 1.2rem; border: 0; border-radius: 8px
   .page { margin: 0; border-radius: 0; }
   .row { flex-direction: column; }
 }
+#bookings { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:2rem }
+#bookings span { background:#e5f3f0; padding:8px; border-radius:6px }
+input, button { font:inherit; padding:10px; border:1px solid #8596ad; border-radius:6px }
+button { cursor:pointer }
+section { margin-top:18px; border-top:1px solid #ddd }
+.available, small { color:#11675b }

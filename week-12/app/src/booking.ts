@@ -2,7 +2,7 @@ export type Interval = { start: number; end: number };
 type Room = { id: string; name: string; blocked: boolean; bookings: Interval[] };
 
 export const ROOMS: Room[] = [
-  { id: 'fictional-study', name: 'Fictional Study Room', blocked: false, bookings: [{ start: 600, end: 660 }] },
+  { id: 'fictional-study', name: 'Room A-101', blocked: false, bookings: [{ start: 600, end: 660 }, { start: 840, end: 900 }] },
 ];
 
 type Request = {

@@ -1,0 +1,12 @@
+
+ RUN  v2.1.9 /workspace/se-practice/week-12/app
+
+ ✓ src/request.test.ts (2 tests) 6ms
+ ✓ src/booking.test.ts (20 tests) 8ms
+ ✓ src/explain.test.ts (12 tests) 12ms
+
+ Test Files  3 passed (3)
+      Tests  34 passed (34)
+   Start at  20:33:41
+   Duration  463ms (transform 194ms, setup 0ms, collect 257ms, tests 26ms, environment 1ms, prepare 293ms)
+
