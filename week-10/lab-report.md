@@ -494,9 +494,9 @@ Not run; no separate background-agent checklist session was used.
 | --- | --- |
 | none | The final checker run has no FAIL/ERROR; separate review-mode and student-approval limitations are disclosed in §§3.1, 6.1, and `AI_USAGE.md`. |
 
-The separate submission validator reports D3 and D4 because the real KBTU student ID and GitHub
-login are withheld rather than fabricated. These are validator IDs, not `check_audit.py` IDs, so
-they are intentionally not placed in `checker.known_fails`.
+The separate submission validator reports D3 because the student's real KBTU ID was not supplied;
+the public GitHub login is MadiAdilet. D3 is a validator ID, not a `check_audit.py` ID, so it is
+intentionally not placed in `checker.known_fails`.
 
 ---
 

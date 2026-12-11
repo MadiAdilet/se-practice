@@ -38,6 +38,5 @@ until the student checks them.
 Signed: Not disclosed  
 Date: 2026-12-07
 
-The submission validator's D3 and D4 checks remain failed because the student's real ID and GitHub
-login were not supplied and personal identifiers are not committed under the assignment's privacy
-rule. No identifiers were invented.
+The submission validator's D3 check remains failed because the student's real KBTU ID was not
+supplied. The public GitHub login is recorded as MadiAdilet. No student ID was invented.

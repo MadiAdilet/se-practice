@@ -4,7 +4,7 @@ week: "10"
 student:
   name: "Not disclosed"
   student_id: "Not disclosed"
-  github: "Not disclosed"
+  github: MadiAdilet
 
 assistant:
   tool: "Copilot SDK in VS Code"
@@ -36,7 +36,7 @@ checker:
   pass: 31
   fail: 0
   error: 0
-  commit: 8653ec6
+  commit: 15dbf26
   known_fails: []
 
 review_findings:
