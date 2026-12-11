@@ -1,0 +1,392 @@
+[
+  {
+    "id": "campus",
+    "type": "tab",
+    "label": "Room A-101"
+  },
+  {
+    "id": "form",
+    "type": "http in",
+    "name": "GET /room",
+    "z": "campus",
+    "x": 100,
+    "y": 100,
+    "wires": [
+      [
+        "data"
+      ]
+    ],
+    "url": "/room",
+    "method": "get",
+    "upload": false
+  },
+  {
+    "id": "data",
+    "type": "change",
+    "name": "Fixed schedule",
+    "z": "campus",
+    "x": 280,
+    "y": 100,
+    "wires": [
+      [
+        "parse"
+      ]
+    ],
+    "rules": [
+      {
+        "t": "set",
+        "p": "bookings",
+        "pt": "msg",
+        "to": "[{\"start\":600,\"end\":660},{\"start\":840,\"end\":900}]",
+        "tot": "json"
+      },
+      {
+        "t": "set",
+        "p": "q",
+        "pt": "msg",
+        "to": "payload",
+        "tot": "msg"
+      },
+      {
+        "t": "set",
+        "p": "submitted",
+        "pt": "msg",
+        "to": "$exists(q.start)",
+        "tot": "jsonata"
+      }
+    ]
+  },
+  {
+    "id": "parse",
+    "type": "change",
+    "name": "Parse times and minutes",
+    "z": "campus",
+    "x": 510,
+    "y": 100,
+    "wires": [
+      [
+        "rules"
+      ]
+    ],
+    "rules": [
+      {
+        "t": "set",
+        "p": "v",
+        "pt": "msg",
+        "to": "(\n $time := function($v) {\n   $type($v)=\"string\" and $contains($v,/^([01][0-9]|2[0-3]):[0-5][0-9]$/)\n   ? $number($substring($v,0,2))*60+$number($substring($v,3,2)) : -1\n };\n $d := $type(q.durationMinutes)=\"string\" and $contains(q.durationMinutes,/^[0-9]+$/)\n   ? $number($substring((\"0\" & q.durationMinutes) ~> $replace(/^0+(?=[0-9])/,\"\"),0,8)) : 0;\n {\"s\":$time(q.start),\"n\":$time(q.now),\"d\":$d,\"blocked\":q.roomBlocked=\"on\"}\n)",
+        "tot": "jsonata"
+      }
+    ]
+  },
+  {
+    "id": "rules",
+    "type": "switch",
+    "name": "First matching rule",
+    "z": "campus",
+    "x": 740,
+    "y": 100,
+    "wires": [
+      [
+        "invalid_time"
+      ],
+      [
+        "past_time"
+      ],
+      [
+        "too_long"
+      ],
+      [
+        "room_blocked"
+      ],
+      [
+        "overlap"
+      ],
+      [
+        "available"
+      ]
+    ],
+    "property": "payload",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "jsonata_exp",
+        "v": "v.s < 0 or v.n < 0 or v.d <= 0 or v.s + v.d > 1440",
+        "vt": "jsonata"
+      },
+      {
+        "t": "jsonata_exp",
+        "v": "v.s <= v.n",
+        "vt": "jsonata"
+      },
+      {
+        "t": "jsonata_exp",
+        "v": "v.d > 120",
+        "vt": "jsonata"
+      },
+      {
+        "t": "jsonata_exp",
+        "v": "v.blocked",
+        "vt": "jsonata"
+      },
+      {
+        "t": "jsonata_exp",
+        "v": "($s := v.s; $e := v.s+v.d; $count(bookings[start < $e and end > $s]) > 0)",
+        "vt": "jsonata"
+      },
+      {
+        "t": "else"
+      }
+    ],
+    "checkall": "false",
+    "repair": false,
+    "outputs": 6
+  },
+  {
+    "id": "invalid_time",
+    "type": "change",
+    "name": "invalid_time",
+    "z": "campus",
+    "x": 950,
+    "y": 60,
+    "wires": [
+      [
+        "render"
+      ]
+    ],
+    "rules": [
+      {
+        "t": "set",
+        "p": "reasonCode",
+        "pt": "msg",
+        "to": "invalid_time",
+        "tot": "str"
+      },
+      {
+        "t": "set",
+        "p": "message",
+        "pt": "msg",
+        "to": "Enter valid times and positive whole minutes ending by midnight.",
+        "tot": "str"
+      },
+      {
+        "t": "set",
+        "p": "isAvailable",
+        "pt": "msg",
+        "to": "false",
+        "tot": "bool"
+      }
+    ]
+  },
+  {
+    "id": "past_time",
+    "type": "change",
+    "name": "past_time",
+    "z": "campus",
+    "x": 950,
+    "y": 120,
+    "wires": [
+      [
+        "render"
+      ]
+    ],
+    "rules": [
+      {
+        "t": "set",
+        "p": "reasonCode",
+        "pt": "msg",
+        "to": "past_time",
+        "tot": "str"
+      },
+      {
+        "t": "set",
+        "p": "message",
+        "pt": "msg",
+        "to": "Start after the current time.",
+        "tot": "str"
+      },
+      {
+        "t": "set",
+        "p": "isAvailable",
+        "pt": "msg",
+        "to": "false",
+        "tot": "bool"
+      }
+    ]
+  },
+  {
+    "id": "too_long",
+    "type": "change",
+    "name": "too_long",
+    "z": "campus",
+    "x": 950,
+    "y": 180,
+    "wires": [
+      [
+        "render"
+      ]
+    ],
+    "rules": [
+      {
+        "t": "set",
+        "p": "reasonCode",
+        "pt": "msg",
+        "to": "too_long",
+        "tot": "str"
+      },
+      {
+        "t": "set",
+        "p": "message",
+        "pt": "msg",
+        "to": "Choose at most 120 minutes.",
+        "tot": "str"
+      },
+      {
+        "t": "set",
+        "p": "isAvailable",
+        "pt": "msg",
+        "to": "false",
+        "tot": "bool"
+      }
+    ]
+  },
+  {
+    "id": "room_blocked",
+    "type": "change",
+    "name": "room_blocked",
+    "z": "campus",
+    "x": 950,
+    "y": 240,
+    "wires": [
+      [
+        "render"
+      ]
+    ],
+    "rules": [
+      {
+        "t": "set",
+        "p": "reasonCode",
+        "pt": "msg",
+        "to": "room_blocked",
+        "tot": "str"
+      },
+      {
+        "t": "set",
+        "p": "message",
+        "pt": "msg",
+        "to": "Room A-101 is blocked.",
+        "tot": "str"
+      },
+      {
+        "t": "set",
+        "p": "isAvailable",
+        "pt": "msg",
+        "to": "false",
+        "tot": "bool"
+      }
+    ]
+  },
+  {
+    "id": "overlap",
+    "type": "change",
+    "name": "overlap",
+    "z": "campus",
+    "x": 950,
+    "y": 300,
+    "wires": [
+      [
+        "render"
+      ]
+    ],
+    "rules": [
+      {
+        "t": "set",
+        "p": "reasonCode",
+        "pt": "msg",
+        "to": "overlap",
+        "tot": "str"
+      },
+      {
+        "t": "set",
+        "p": "message",
+        "pt": "msg",
+        "to": "This time overlaps an existing booking.",
+        "tot": "str"
+      },
+      {
+        "t": "set",
+        "p": "isAvailable",
+        "pt": "msg",
+        "to": "false",
+        "tot": "bool"
+      }
+    ]
+  },
+  {
+    "id": "available",
+    "type": "change",
+    "name": "available",
+    "z": "campus",
+    "x": 950,
+    "y": 360,
+    "wires": [
+      [
+        "render"
+      ]
+    ],
+    "rules": [
+      {
+        "t": "set",
+        "p": "reasonCode",
+        "pt": "msg",
+        "to": "available",
+        "tot": "str"
+      },
+      {
+        "t": "set",
+        "p": "message",
+        "pt": "msg",
+        "to": "Room A-101 is free for this interval.",
+        "tot": "str"
+      },
+      {
+        "t": "set",
+        "p": "isAvailable",
+        "pt": "msg",
+        "to": "true",
+        "tot": "bool"
+      }
+    ]
+  },
+  {
+    "id": "render",
+    "type": "template",
+    "name": "Escaped HTML",
+    "z": "campus",
+    "x": 1190,
+    "y": 220,
+    "wires": [
+      [
+        "send"
+      ]
+    ],
+    "field": "payload",
+    "fieldType": "msg",
+    "format": "html",
+    "syntax": "mustache",
+    "template": "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Smart Campus | Node-RED</title>\n<style>body{font:17px system-ui;background:#f2f5fa;color:#192847}main{max-width:670px;margin:5vh auto;padding:26px;background:white;border-radius:16px}form{display:grid;gap:16px}input,button{font:inherit;padding:8px;max-width:85%}button{background:#184f56;color:white;border:0;border-radius:8px}small{color:#184f56}section{border-top:1px solid #ddd;margin-top:18px}</style>\n<main><small>SMART CAMPUS / NODE-RED</small><h1>Room A-101</h1>\n<p id=\"bookings\">{{#bookings}}<span>{{start}}\u2013{{end}} </span>{{/bookings}} minutes after midnight</p>\n<p>B1 10:00\u201311:00 \u00b7 B2 14:00\u201315:00</p>\n<form method=\"get\" action=\"/room\">\n<label>Current time <input name=\"now\" type=\"time\" value=\"{{#submitted}}{{q.now}}{{/submitted}}{{^submitted}}09:00{{/submitted}}\"></label>\n<label>Start <input name=\"start\" type=\"time\" value=\"{{#submitted}}{{q.start}}{{/submitted}}{{^submitted}}11:30{{/submitted}}\"></label>\n<label>Duration (minutes) <input name=\"durationMinutes\" value=\"{{#submitted}}{{q.durationMinutes}}{{/submitted}}{{^submitted}}60{{/submitted}}\"></label>\n<label><input name=\"roomBlocked\" type=\"checkbox\" {{#v.blocked}}checked{{/v.blocked}}> Room blocked</label>\n<button>Check availability</button></form>\n{{#submitted}}<section role=\"status\"><h2>{{#isAvailable}}Available{{/isAvailable}}{{^isAvailable}}Unavailable{{/isAvailable}}</h2><p>{{message}}</p>isAvailable: {{isAvailable}} \u00b7 reasonCode: <code>{{reasonCode}}</code></section>{{/submitted}}</main></html>",
+    "output": "str"
+  },
+  {
+    "id": "send",
+    "type": "http response",
+    "name": "Respond",
+    "z": "campus",
+    "x": 1390,
+    "y": 220,
+    "wires": [],
+    "statusCode": "200",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+    }
+  }
+]
