@@ -10,7 +10,7 @@ assistant:
   tool: "Codex"
   model: "not displayed"
 site:
-  url: "https://adilet.infinityfreeapp.com/index.html"
+  url: "https://adilet.infinityfreeapp.com/"
   final_commit:
   release_tag:
   launch_date:

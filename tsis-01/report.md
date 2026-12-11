@@ -305,7 +305,7 @@ Codex reviewed the rendered prototype and exercised the requirements through Pla
 
 | Field | Value |
 | --- | --- |
-| Public URL | https://adilet.infinityfreeapp.com/index.html (provided by the owner, verification pending) |
+| Public URL | https://adilet.infinityfreeapp.com/ (provided by the owner, verification pending) |
 | Final commit | Pending deployment |
 | Release tag | Reserved name `tsis-01-release`, pending actual launch |
 | Launch date | Pending |
