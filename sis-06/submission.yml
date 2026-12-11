@@ -1,0 +1,53 @@
+schema: 1
+assignment: "sis-06"
+
+student:
+  name: "Madi Adilet"
+  student_id: "24B031062"
+  group: "16-19 Monday"
+  github: "MadiAdilet"
+
+assistant:
+  tool: "OpenAI Codex"
+  model: "not displayed"
+
+app:
+  name: "Rehearsal Room Quote"
+  language: "Python"
+  lowcode_platform: "Node-RED"
+  starting_version: "new"
+
+counts:
+  test_cases: 8
+  code_pass: 8
+  lowcode_pass: 8
+  findings: 6
+  findings_confirmed: 5
+  fixes: 2
+  exchanges: 2
+
+decision:
+  selected: "code-based"
+  release: "ready-with-conditions"
+
+checker:
+  pass: 21
+  fail: 1
+  error: 0
+  commit: "4d095cb"
+  known_fails: [L16]
+
+review_findings:
+  - "Finding 1: T5 returned 200 for 01 on the baseline. After the fix the endpoint returned 400."
+  - "Finding 2: code/validation.py accepted non-ASCII digits. The recorded Unicode rerun now returns 400."
+  - "Finding 3: T8 covered Hall with valid hours. Supplemental real requests now confirm that invalid hours take precedence."
+  - "Finding 5: code/app.py has no per-connection timeout or worker limit. The release decision limits use to loopback."
+
+honesty:
+  tests_written_first: "yes"
+  review_was_read_only: "yes"
+  simulated_never_passed: "yes"
+  only_own_systems_tested: "yes"
+  runs_unedited: "yes"
+  no_secrets_or_personal_data: "no" # Required course identity metadata is present. The app uses fictional data.
+  ai_usage_disclosed: "yes"

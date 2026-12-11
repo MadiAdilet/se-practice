@@ -1,0 +1,10 @@
+[
+  {"id":"T1","category":"normal","query":"room=studio&hours=3","expected":[200,{"total":3600}]},
+  {"id":"T2","category":"normal","query":"room=studio&hours=7","expected":[200,{"total":8400}]},
+  {"id":"T3","category":"boundary","query":"room=studio&hours=1","expected":[200,{"total":1200}]},
+  {"id":"T4","category":"boundary","query":"room=studio&hours=10","expected":[200,{"total":12000}]},
+  {"id":"T5","category":"invalid","query":"room=studio&hours=01","expected":[400,{"error":"INVALID_INPUT"}]},
+  {"id":"T6","category":"invalid","query":"room=studio&hours=11","expected":[400,{"error":"INVALID_INPUT"}]},
+  {"id":"T7","category":"repeated","query":"room=studio&hours=3","repeat":2,"expected":[200,{"total":3600}]},
+  {"id":"T8","category":"error","query":"room=hall&hours=3","expected":[503,{"error":"RATE_UNAVAILABLE"}]}
+]

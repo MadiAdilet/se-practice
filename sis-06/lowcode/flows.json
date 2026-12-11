@@ -1,0 +1,250 @@
+[
+  {
+    "id": "quote-flow",
+    "type": "tab",
+    "label": "Rehearsal Room Quote",
+    "disabled": false,
+    "info": "GET /quote. Studio is priced at 1200 KZT per hour. Hall has no configured rate."
+  },
+  {
+    "id": "request",
+    "type": "http in",
+    "z": "quote-flow",
+    "x": 110,
+    "y": 160,
+    "wires": [
+      [
+        "validate"
+      ]
+    ],
+    "name": "GET /quote",
+    "url": "/quote",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": ""
+  },
+  {
+    "id": "validate",
+    "type": "change",
+    "z": "quote-flow",
+    "x": 340,
+    "y": 160,
+    "wires": [
+      [
+        "is-valid"
+      ]
+    ],
+    "name": "Check room and hours",
+    "rules": [
+      {
+        "t": "set",
+        "p": "valid",
+        "pt": "msg",
+        "to": "$count($split($substringAfter(req.url, \"?\"), \"&\")) = 2 and $count($keys(req.query)) = 2 and $type(req.query.room) = \"string\" and req.query.room in [\"studio\",\"hall\"] and $type(req.query.hours) = \"string\" and req.query.hours in [\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\",\"8\",\"9\",\"10\"]",
+        "tot": "jsonata"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "to": "",
+    "reg": false
+  },
+  {
+    "id": "is-valid",
+    "type": "switch",
+    "z": "quote-flow",
+    "x": 565,
+    "y": 160,
+    "wires": [
+      [
+        "lookup"
+      ],
+      [
+        "invalid"
+      ]
+    ],
+    "name": "Valid input?",
+    "property": "valid",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "true"
+      },
+      {
+        "t": "else"
+      }
+    ],
+    "checkall": "true",
+    "repair": false,
+    "outputs": 2
+  },
+  {
+    "id": "lookup",
+    "type": "change",
+    "z": "quote-flow",
+    "x": 795,
+    "y": 140,
+    "wires": [
+      [
+        "has-rate"
+      ]
+    ],
+    "name": "Look up room rate",
+    "rules": [
+      {
+        "t": "set",
+        "p": "rate",
+        "pt": "msg",
+        "to": "$lookup({\"studio\":1200}, req.query.room)",
+        "tot": "jsonata"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "to": "",
+    "reg": false
+  },
+  {
+    "id": "has-rate",
+    "type": "switch",
+    "z": "quote-flow",
+    "x": 1005,
+    "y": 140,
+    "wires": [
+      [
+        "success"
+      ],
+      [
+        "unavailable"
+      ]
+    ],
+    "name": "Rate exists?",
+    "property": "rate",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "nnull"
+      },
+      {
+        "t": "else"
+      }
+    ],
+    "checkall": "true",
+    "repair": false,
+    "outputs": 2
+  },
+  {
+    "id": "success",
+    "type": "change",
+    "z": "quote-flow",
+    "x": 1240,
+    "y": 100,
+    "wires": [
+      [
+        "respond"
+      ]
+    ],
+    "name": "200 · Calculate quote",
+    "rules": [
+      {
+        "t": "set",
+        "p": "statusCode",
+        "pt": "msg",
+        "to": "200",
+        "tot": "num"
+      },
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "$string({\"total\": $number(req.query.hours) * rate})",
+        "tot": "jsonata"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "to": "",
+    "reg": false
+  },
+  {
+    "id": "unavailable",
+    "type": "change",
+    "z": "quote-flow",
+    "x": 1240,
+    "y": 180,
+    "wires": [
+      [
+        "respond"
+      ]
+    ],
+    "name": "503 · Rate unavailable",
+    "rules": [
+      {
+        "t": "set",
+        "p": "statusCode",
+        "pt": "msg",
+        "to": "503",
+        "tot": "num"
+      },
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "{\"error\":\"RATE_UNAVAILABLE\"}",
+        "tot": "str"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "to": "",
+    "reg": false
+  },
+  {
+    "id": "invalid",
+    "type": "change",
+    "z": "quote-flow",
+    "x": 805,
+    "y": 240,
+    "wires": [
+      [
+        "respond"
+      ]
+    ],
+    "name": "400 · Invalid input",
+    "rules": [
+      {
+        "t": "set",
+        "p": "statusCode",
+        "pt": "msg",
+        "to": "400",
+        "tot": "num"
+      },
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "{\"error\":\"INVALID_INPUT\"}",
+        "tot": "str"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "to": "",
+    "reg": false
+  },
+  {
+    "id": "respond",
+    "type": "http response",
+    "z": "quote-flow",
+    "x": 1490,
+    "y": 160,
+    "wires": [],
+    "name": "Send JSON",
+    "statusCode": "",
+    "headers": {
+      "Content-Type": "application/json",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff"
+    }
+  }
+]

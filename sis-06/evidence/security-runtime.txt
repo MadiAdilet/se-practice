@@ -1,0 +1,30 @@
+Loopback port 8766
+  room=studio&hours=3 -> 200 {"total":3600} [application/json, no-store, nosniff]
+  room=studio&hours=3&hours=3 -> 400 {"error":"INVALID_INPUT"} [application/json, no-store, nosniff]
+  room=studio -> 400 {"error":"INVALID_INPUT"} [application/json, no-store, nosniff]
+  room=studio&hours=3&callback=marker -> 400 {"error":"INVALID_INPUT"} [application/json, no-store, nosniff]
+  room=%3Cfixture%3E&hours=1 -> 400 {"error":"INVALID_INPUT"} [application/json, no-store, nosniff]
+  room=studio&hours=%D9%A3 -> 400 {"error":"INVALID_INPUT"} [application/json, no-store, nosniff]
+  room=studio&hours=%31%30 -> 200 {"total":12000} [application/json, no-store, nosniff]
+  hours=10&room=studio -> 200 {"total":12000} [application/json, no-store, nosniff]
+  room=hall&hours=11 -> 400 {"error":"INVALID_INPUT"} [application/json, no-store, nosniff]
+  room=hall&hours=3 -> 503 {"error":"RATE_UNAVAILABLE"} [application/json, no-store, nosniff]
+Loopback port 1880
+  room=studio&hours=3 -> 200 {"total":3600} [application/json; charset=utf-8, no-store, nosniff]
+  room=studio&hours=3&hours=3 -> 400 {"error":"INVALID_INPUT"} [application/json; charset=utf-8, no-store, nosniff]
+  room=studio -> 400 {"error":"INVALID_INPUT"} [application/json; charset=utf-8, no-store, nosniff]
+  room=studio&hours=3&callback=marker -> 400 {"error":"INVALID_INPUT"} [application/json; charset=utf-8, no-store, nosniff]
+  room=%3Cfixture%3E&hours=1 -> 400 {"error":"INVALID_INPUT"} [application/json; charset=utf-8, no-store, nosniff]
+  room=studio&hours=%D9%A3 -> 400 {"error":"INVALID_INPUT"} [application/json; charset=utf-8, no-store, nosniff]
+  room=studio&hours=%31%30 -> 200 {"total":12000} [application/json; charset=utf-8, no-store, nosniff]
+  hours=10&room=studio -> 200 {"total":12000} [application/json; charset=utf-8, no-store, nosniff]
+  room=hall&hours=11 -> 400 {"error":"INVALID_INPUT"} [application/json; charset=utf-8, no-store, nosniff]
+  room=hall&hours=3 -> 503 {"error":"RATE_UNAVAILABLE"} [application/json; charset=utf-8, no-store, nosniff]
+
+Python operational checks
+Configured rate keys accepted by parser: ['studio']
+Hall validated and RateUnavailable raised by actual lookup
+ThreadingHTTPServer.timeout: None
+QuoteHandler.timeout: None
+Threaded request dispatch: ThreadingMixIn.process_request
+Stub only, outside T1–T8: BrokenPipeError simulated client disconnect

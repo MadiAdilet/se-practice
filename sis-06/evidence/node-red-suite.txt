@@ -1,0 +1,9 @@
+T1 PASS [[200,{"total":3600}]]
+T2 PASS [[200,{"total":8400}]]
+T3 PASS [[200,{"total":1200}]]
+T4 PASS [[200,{"total":12000}]]
+T5 PASS [[400,{"error":"INVALID_INPUT"}]]
+T6 PASS [[400,{"error":"INVALID_INPUT"}]]
+T7 PASS [[200,{"total":3600}],[200,{"total":3600}]]
+T8 PASS [[503,{"error":"RATE_UNAVAILABLE"}]]
+8/8 passed

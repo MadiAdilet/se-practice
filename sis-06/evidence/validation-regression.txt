@@ -1,0 +1,17 @@
+Before the two fixes (54386d7)
+hours=01
+{"total":1200} 200
+hours=%D9%A3
+{"total":3600} 200
+
+Final Python
+hours=01
+{"error":"INVALID_INPUT"} 400
+hours=%D9%A3
+{"error":"INVALID_INPUT"} 400
+
+Final Node-RED
+hours=01
+{"error":"INVALID_INPUT"} 400
+hours=%D9%A3
+{"error":"INVALID_INPUT"} 400

@@ -1,0 +1,23 @@
+Command from the local Node-RED installation: npm audit --omit=dev --json
+Environment: Node-RED 5.0.10, Node.js 24.22.3, npm 11.19.1
+Registry snapshot: 2026-12-11
+{
+  "vulnerabilities": {
+    "info": 0,
+    "low": 0,
+    "moderate": 22,
+    "high": 8,
+    "critical": 0,
+    "total": 30
+  },
+  "dependencies": {
+    "prod": 416,
+    "dev": 0,
+    "optional": 22,
+    "peer": 0,
+    "peerOptional": 0,
+    "total": 437
+  }
+}
+High-severity package entries: @node-red/editor-api, @node-red/nodes, @node-red/registry, @node-red/runtime, node-red, npm, tar, ws
+Audit suggested a semver-major change to Node-RED 1.3.7; no forced downgrade applied.
