@@ -5,19 +5,25 @@ export const ROOMS: Room[] = [
   { id: 'fictional-study', name: 'Fictional Study Room', blocked: false, bookings: [{ start: 600, end: 660 }] },
 ];
 
-export function canBook({ start, end, now, blocked, bookings }: {
+type Request = {
   start: number;
   end: number;
   now: number;
   blocked: boolean;
   bookings: { start: number; end: number }[];
-}): boolean {
-  if (!(0 <= start && start < end && end <= 1440)) return false;
-  if (!(start > now)) return false;
-  if (end - start > 120) return false;
-  if (blocked) return false;
+};
+
+export function canBook(request: Request): boolean {
+  return availabilityReason(request) === 'available';
+}
+
+export function availabilityReason({ start, end, now, blocked, bookings }: Request) {
+  if (!(0 <= start && start < end && end <= 1440)) return 'invalid_time' as const;
+  if (!(start > now)) return 'past_time' as const;
+  if (end - start > 120) return 'too_long' as const;
+  if (blocked) return 'room_blocked' as const;
   for (const b of bookings) {
-    if (start < b.end && end > b.start) return false;
+    if (start < b.end && end > b.start) return 'overlap' as const;
   }
-  return true;
+  return 'available' as const;
 }
