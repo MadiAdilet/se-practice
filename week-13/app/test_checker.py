@@ -10,6 +10,14 @@ class AvailabilityTest(unittest.TestCase):
     def test_C2_maximum_duration_is_available(self):
         self.assertEqual(check("11:30", 120).code, "available")
 
+    def test_C3_121_minutes_explains_limit_and_correction(self):
+        result = check("11:30", 121)
+        self.assertEqual(result.code, "too_long")
+        self.assertEqual(
+            result.message,
+            "You entered 121 minutes. Choose a duration of 120 minutes or less.",
+        )
+
     def test_C4_overlap(self):
         self.assertEqual(check("10:30", 60).code, "overlap")
 

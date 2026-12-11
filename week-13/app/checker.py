@@ -32,7 +32,7 @@ def check(start_time, duration, *, now="09:00", blocked=False, bookings=BOOKINGS
     if start <= current:
         return Result("past_time", "Choose a start time after the current time.")
     if duration > 120:
-        return Result("too_long", "The requested duration is too long.")
+        return Result("too_long", f"You entered {duration} minutes. Choose a duration of 120 minutes or less.")
     if blocked:
         return Result("room_blocked", "Room A-101 is blocked.")
     if any(start < booked_end and end > booked_start for booked_start, booked_end in bookings):
