@@ -1,0 +1,38 @@
+{
+  "app": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 3,
+      "high": 1,
+      "critical": 2,
+      "total": 6
+    },
+    "dependencies": {
+      "prod": 6,
+      "dev": 140,
+      "optional": 50,
+      "peer": 0,
+      "peerOptional": 0,
+      "total": 145
+    }
+  },
+  "node-red": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 31,
+      "high": 20,
+      "critical": 1,
+      "total": 52
+    },
+    "dependencies": {
+      "prod": 465,
+      "dev": 0,
+      "optional": 24,
+      "peer": 0,
+      "peerOptional": 0,
+      "total": 488
+    }
+  }
+}

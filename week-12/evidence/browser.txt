@@ -1,0 +1,32 @@
+code B1 10:00–11:00
+B2 14:00–15:00
+T1 Available  Room A-101 is free for this interval.  isAvailable: true · reasonCode: available
+T2 Unavailable  This time overlaps an existing booking.  isAvailable: false · reasonCode: overlap
+T3 Unavailable  Room A-101 is blocked.  isAvailable: false · reasonCode: room_blocked
+T4 Unavailable  Use valid times and whole positive minutes ending by midnight.  isAvailable: false · reasonCode: invalid_time
+T5 Unavailable  Choose at most 120 minutes.  isAvailable: false · reasonCode: too_long
+T6 Unavailable  Choose a start after the current time.  isAvailable: false · reasonCode: past_time
+T7 Available  Room A-101 is free for this interval.  isAvailable: true · reasonCode: available
+T8 unchanged B1 10:00–11:00
+B2 14:00–15:00
+'abc' invalid_time, no image
+'-5' invalid_time, no image
+'<img src=x onerror=alert(1)>' invalid_time, no image
+'1.5' invalid_time, no image
+'' invalid_time, no image
+midnight boundary passed 1.68 seconds
+lowcode 600–660 840–900 minutes after midnight
+T1 Available  Room A-101 is free for this interval.  isAvailable: true · reasonCode: available
+T2 Unavailable  This time overlaps an existing booking.  isAvailable: false · reasonCode: overlap
+T3 Unavailable  Room A-101 is blocked.  isAvailable: false · reasonCode: room_blocked
+T4 Unavailable  Enter valid times and positive whole minutes ending by midnight.  isAvailable: false · reasonCode: invalid_time
+T5 Unavailable  Choose at most 120 minutes.  isAvailable: false · reasonCode: too_long
+T6 Unavailable  Start after the current time.  isAvailable: false · reasonCode: past_time
+T7 Available  Room A-101 is free for this interval.  isAvailable: true · reasonCode: available
+T8 unchanged 600–660 840–900 minutes after midnight
+'abc' invalid_time, no image
+'-5' invalid_time, no image
+'<img src=x onerror=alert(1)>' invalid_time, no image
+'1.5' invalid_time, no image
+'' invalid_time, no image
+midnight boundary passed 2.17 seconds
