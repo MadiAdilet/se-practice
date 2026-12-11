@@ -95,6 +95,7 @@
 | Item | kk | ru | en | Source and owner | Licence or permission |
 | --- | --- | --- | --- | --- | --- |
 | Introduction | yes | yes | yes | Name in course repository, Madi Adilet | Personal portfolio requested by user |
+| About me | yes | yes | yes | Degree program, year and football interest confirmed by Madi Adilet | Approved for this portfolio |
 | Marks project | yes | yes | yes | Week 01 source, Madi Adilet | Original summary, no source copied |
 | Prompt project | yes | yes | yes | Week 02 source, Madi Adilet | Original summary, no source copied |
 | Requirements project | yes | yes | yes | Week 03 artifacts, Madi Adilet | Original summary, no course graphics copied |
@@ -106,6 +107,7 @@
 | --- | --- | --- |
 | Name | public | Identifies the portfolio owner |
 | GitHub profile | public | Provides a contact route |
+| Program, study year and football interest | public | The owner provided these details for the About section |
 | Student ID | omitted | Course boundary bars publication |
 | Home address and phone | omitted | Unneeded for the portfolio |
 | Grades and documents | omitted | Course boundary bars publication |
@@ -131,6 +133,7 @@ A link to the author's public GitHub profile lets readers find public work witho
 ```text
 Portfolio — index.html, kk.html, ru.html
   Introduction → work anchor → three project summaries
+  About me → degree program, year and hobby
   Footer → GitHub profile
 ```
 
@@ -196,6 +199,7 @@ First site output committed unchanged: `b9aed7f`. The implementation was request
 | Work action | button | Жұмыстарымды көру | Посмотреть работы | Explore my work |
 | Author | content | Мәди Әділет | Мади Адилет | Madi Adilet |
 | Work section | content | Таңдаулы оқу жұмыстары | Избранные учебные работы | Selected coursework |
+| About heading | content | Өзім туралы | Обо мне | About me |
 | Project 1 | content | Python-да бағаларды талдау | Анализ оценок на Python | Python marks analyzer |
 | Project 3 | content | Талаптар және UML | Требования и UML | Requirements and UML |
 | Page title topic | metadata | Бағдарламалық инженерия тәжірибесі | Практика программной инженерии | Software engineering practice |

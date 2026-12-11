@@ -57,12 +57,13 @@ h1 { font-family: Georgia, serif; font-size: clamp(3rem, 8vw, 7.15rem); letter-s
 .node-top { top: 13%; right: 28%; }
 .node-left { bottom: 22%; left: 16%; background: #f5cd70; }
 .node-right { bottom: 17%; right: 21%; }
-.work { border-top: 1px solid var(--line); padding-block: 2rem 3rem; }
+.work, .about { border-top: 1px solid var(--line); padding-block: 2rem 3rem; }
 h2 { font-size: clamp(1.6rem, 4vw, 2.75rem); margin-bottom: 1.25rem; }
 .projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
 article { padding: 1.2rem; background: #fffdf8; border: 1px solid var(--line); border-top: 3px solid var(--blue); }
 article h3 { margin-top: .6rem; font-size: 1.2rem; }
 article p { margin-bottom: 0; }
+.about p { max-width: 38rem; margin-bottom: 0; }
 .footer { padding-block: 1.25rem; border-top: 1px solid var(--line); }
 @media (max-width: 44rem) {
   .hero, .projects { grid-template-columns: 1fr; }

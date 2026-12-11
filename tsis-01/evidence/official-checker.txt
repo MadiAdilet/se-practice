@@ -15,7 +15,7 @@ PASS   L1   report 1: platform (free), assistant, model, stack, languages, hosti
 PASS   L2   report 2.1-2.2: the baseline; 8+ FR; 6+ NFR covering the seven qualities              baseline, 8 FR, 7 NFR, seven qualities
 PASS   L3   report 2.3: 6+ stories; Given / When / Then criteria for each                         6 stories, 6 criteria
 FAIL   L4   report 2.4-2.5: a prioritized backlog in 2+ iterations; checkpoints CP1-CP5           section 2.5: the date, the commit hash and what changed for CP5
-PASS   L5   report 3: inventory with sources, details classified, five risks, contact             5 items, 5 details, five risks, contact
+PASS   L5   report 3: inventory with sources, details classified, five risks, contact             6 items, 6 details, five risks, contact
 PASS   L6   report 4: sitemap, wireframes, diagrams, architecture, 2+ decisions, reuse            sitemap, wireframes, diagrams, architecture, 2 decisions, reuse
 FAIL   L7   report 5: the first output's commit, the initial prompt, the clean-up                 section 5.1: the exact initial prompt (30+ words)
 FAIL   L8   report 6: 8+ elements in every language; review and encoding                          section 6.1: no element of kind validation
