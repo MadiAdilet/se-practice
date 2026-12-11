@@ -31,11 +31,11 @@ decision:
   fixed: [V1, V2]
   demo_ready: yes
 checker:
-  pass: 26
-  fail: 1
+  pass: 27
+  fail: 0
   error: 0
-  commit: 4ca1ebf
-  known_fails: [L12]
+  commit: 7c58ee2
+  known_fails: []
 review_findings:
   - "V1: Reversed intervals marked available reached the adapter. The new consistency guard rejects them."
   - "V2: The spy received privateNote through the spread. Only five fields now cross the boundary."
