@@ -29,6 +29,7 @@ export async function explainAvailability(input: Input, adapter: Adapter = mockA
       typeof input.start !== 'string' || !clock.test(input.start) ||
       typeof input.end !== 'string' || !(clock.test(input.end) || input.end === '24:00') ||
       typeof input.reasonCode !== 'string' || !Object.prototype.hasOwnProperty.call(messages, input.reasonCode) ||
+      (input.start >= input.end) !== (input.reasonCode === 'invalid_time') ||
       input.isAvailable !== (input.reasonCode === 'available')) {
     return { source: 'invalid', explanation: 'Check the room and time fields.' };
   }

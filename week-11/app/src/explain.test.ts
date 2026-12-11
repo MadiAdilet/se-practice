@@ -54,3 +54,10 @@ test('F2 discard contradiction and invented time', async () => {
   expect(result.source).toBe('fallback');
   expect(result.explanation).toMatch(/^Available/);
 });
+
+test('V1 reject reversed interval reported as free before adapter call', async () => {
+  const adapter = vi.fn();
+  const result = await explainAvailability({ ...free, start: '12:30' }, adapter);
+  expect(result.source).toBe('invalid');
+  expect(adapter).not.toHaveBeenCalled();
+});
