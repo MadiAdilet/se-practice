@@ -40,7 +40,8 @@ def main():
         except (URLError, TimeoutError, ConnectionError) as error:
             print(f"{case['id']} NOT RUN {error}")
             continue
-        matches = all(item == case["expected"] for item in observed)
+        expected = json.dumps(case["expected"], sort_keys=True)
+        matches = all(json.dumps(item, sort_keys=True) == expected for item in observed)
         passed += matches
         print(f"{case['id']} {'PASS' if matches else 'FAIL'} {json.dumps(observed, separators=(',', ':'))}")
     print(f"{passed}/{len(cases)} passed")

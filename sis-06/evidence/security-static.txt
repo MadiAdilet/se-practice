@@ -1,0 +1,13 @@
+Static source inspection
+Python dynamic evaluation, shell execution, HTML output or SQL patterns (rg):
+rg exit status: 1
+code/app.py: argparse, http.server, logic, output, validation
+code/logic.py:
+code/output.py: json
+code/validation.py: urllib.parse
+Exported stock node types: change, http in, http response, switch, tab
+No credentials fields in the flow export
+
+Active quote listeners (ss -ltn):
+LISTEN 0      0          127.0.0.1:8766      0.0.0.0:*
+LISTEN 0      0          127.0.0.1:1880      0.0.0.0:*
