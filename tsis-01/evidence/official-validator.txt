@@ -8,9 +8,9 @@ PASS   D5   assistant.tool                                                      
 PASS   D6   assistant.model is an exact model name or not displayed                     assistant.model: not displayed
 PASS   D7   site: HTTPS URL, final commit, tag, launch date, languages, authentication  https://adilet.infinityfreeapp.com/ at 4dd5e4fbf7157b11a80600bb571925af37a0cdd0, tag tsis-01-release, kk, ru, en
 PASS   D8   checker numbers add up                                                      pass + fail + error = 26
-PASS   D9   checker numbers match a run made now                                        declared 23/3/0, a run now gives 23/3/0
-PASS   D10  checker.commit                                                              checker.commit: a0fbaa3
-PASS   D11  known_fails lists exactly what still fails                                  known_fails matches the checker: ['A1', 'L7', 'L8']
+PASS   D9   checker numbers match a run made now                                        declared 26/0/0, a run now gives 26/0/0
+PASS   D10  checker.commit                                                              checker.commit: b72d7eb
+PASS   D11  known_fails lists exactly what still fails                                  known_fails matches the checker: []
 PASS   D12  counts match report.md and ai-evidence.md                                   counts filled and match
 PASS   D13  review_findings: three, each naming what it is about                        3 review findings
 PASS   D14  honesty block answered                                                      honesty block answered

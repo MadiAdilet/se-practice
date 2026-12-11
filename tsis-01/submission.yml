@@ -17,19 +17,19 @@ site:
   languages: [kk, ru, en]
   authentication: none
 counts:
-  functional_requirements: 8
+  functional_requirements: 9
   nonfunctional_requirements: 7
   user_stories: 6
   acceptance_criteria: 6
-  tests: 14
-  tests_passed: 13
-  exchanges: 2
+  tests: 15
+  tests_passed: 14
+  exchanges: 6
 checker:
-  pass: 23
-  fail: 3
+  pass: 26
+  fail: 0
   error: 0
-  commit: "a0fbaa3"
-  known_fails: [A1, L7, L8]
+  commit: "b72d7eb"
+  known_fails: []
 review_findings:
   - "FR-05: locale navigation worked with scripts disabled in T-03."
   - "NFR-03: keyboard focus reached the skip target in T-08."
