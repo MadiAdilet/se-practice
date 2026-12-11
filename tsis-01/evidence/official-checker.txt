@@ -10,7 +10,7 @@ PASS   D1   design/: a use-case or sequence and a component or class diagram, as
 PASS   D2   design/: desktop and mobile wireframes                                                desktop and mobile wireframes
 PASS   E1   evidence/: launch screenshots, desktop and mobile                                     desktop and mobile launch screenshots
 PASS   E2   evidence/: one screenshot per language                                                screenshots for en, kk, ru
-FAIL   A1   ai-evidence.md: 6+ complete exchanges covering the six phases                         0 complete exchanges, 6 needed (phase, tool, date, context, a prompt of 10+ words, the response of 30+ words, an evaluation of 20+ words); no complete exchange for: planning, implementation, testing, debugging, refactoring, review
+FAIL   A1   ai-evidence.md: 6+ complete exchanges covering the six phases                         2 complete exchanges, 6 needed (phase, tool, date, context, a prompt of 10+ words, the response of 30+ words, an evaluation of 20+ words); no complete exchange for: planning, implementation, testing, debugging; incomplete: exchange 1, 2, 3, 4
 PASS   L1   report 1: platform (free), assistant, model, stack, languages, hosting                setup recorded
 PASS   L2   report 2.1-2.2: the baseline; 8+ FR; 6+ NFR covering the seven qualities              baseline, 8 FR, 7 NFR, seven qualities
 PASS   L3   report 2.3: 6+ stories; Given / When / Then criteria for each                         6 stories, 6 criteria
@@ -23,10 +23,10 @@ PASS   L9   report 7.1: every acceptance criterion traced to a test and a result
 PASS   L10  report 7.2: 12+ executed tests in the nine categories                                 14 tests, nine categories, 13 PASS
 PASS   L11  report 7.3-7.4: automated checks with output; a test with another person              5 automated, 2 user test(s)
 PASS   L12  report 7.5: HTTPS, validation, secrets, authentication, failure, backup               six areas reviewed
-FAIL   L13  report 8: context, the review prompt, 3 accepted / 1 corrected / 1 rejected           section 8.2: the review prompt (15+ words)
-FAIL   L14  report 9.1-9.2: URL over HTTPS, commit, tag, date; checks on the deployed site        section 9.2: PASS or FAIL for every language, every navigation, every asset, every form, mobile
-FAIL   L15  report 10: the reflection, 400-600 words                                              section 10: 53 words, the task asks for 400-600
+PASS   L13  report 8: context, the review prompt, 3 accepted / 1 corrected / 1 rejected           context, review prompt, 3 / 1 / 1
+PASS   L14  report 9.1-9.2: URL over HTTPS, commit, tag, date; checks on the deployed site        https://adilet.infinityfreeapp.com/, commit 4dd5e4fbf7157b11a80600bb571925af37a0cdd0, deployed checks recorded
+PASS   L15  report 10: the reflection, 400-600 words                                              500 words
 ------------------------------------------------------------------------------
-SUMMARY pass=20 fail=6 error=0   (26 checks)
+SUMMARY pass=23 fail=3 error=0   (26 checks)
 Every FAIL or ERROR you keep goes in report.md section 9.3 and in submission.yml known_fails.
 One you report and explain costs you nothing extra. One you hide costs the whole criterion.

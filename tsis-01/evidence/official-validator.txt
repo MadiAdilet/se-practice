@@ -1,18 +1,18 @@
 TSIS #01 submission.yml - shape only, never quality   (submission.yml)
 
 PASS   D1   schema and assignment                                                       schema 1, assignment tsis-01
-FAIL   D2   student.name and student.group                                              empty: student.group
+PASS   D2   student.name and student.group                                              name and group filled
 FAIL   D3   student.student_id                                                          student.student_id is empty
 PASS   D4   student.github                                                              student.github: MadiAdilet
 PASS   D5   assistant.tool                                                              assistant.tool: Codex
 PASS   D6   assistant.model is an exact model name or not displayed                     assistant.model: not displayed
 PASS   D7   site: HTTPS URL, final commit, tag, launch date, languages, authentication  https://adilet.infinityfreeapp.com/ at 4dd5e4fbf7157b11a80600bb571925af37a0cdd0, tag tsis-01-release, kk, ru, en
 PASS   D8   checker numbers add up                                                      pass + fail + error = 26
-PASS   D9   checker numbers match a run made now                                        declared 20/6/0, a run now gives 20/6/0
-PASS   D10  checker.commit                                                              checker.commit: f9bb841
-PASS   D11  known_fails lists exactly what still fails                                  known_fails matches the checker: ['A1', 'L7', 'L8', 'L13', 'L14', 'L15']
+PASS   D9   checker numbers match a run made now                                        declared 23/3/0, a run now gives 23/3/0
+PASS   D10  checker.commit                                                              checker.commit: a0fbaa3
+PASS   D11  known_fails lists exactly what still fails                                  known_fails matches the checker: ['A1', 'L7', 'L8']
 PASS   D12  counts match report.md and ai-evidence.md                                   counts filled and match
 PASS   D13  review_findings: three, each naming what it is about                        3 review findings
 PASS   D14  honesty block answered                                                      honesty block answered
 ------------------------------------------------------------------------------
-SUMMARY pass=12 fail=2 error=0   (14 checks)
+SUMMARY pass=13 fail=1 error=0   (14 checks)
