@@ -23,14 +23,19 @@ const messages = {
 export const mockAdapter: Adapter = async input => ({ explanation: messages[input.reasonCode] });
 const clock = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
 
+function matchesDecision({ start, end, reasonCode, isAvailable }: Input) {
+  const reversedOrEmpty = start >= end;
+  return reversedOrEmpty === (reasonCode === 'invalid_time') &&
+    isAvailable === (reasonCode === 'available');
+}
+
 export async function explainAvailability(input: Input, adapter: Adapter = mockAdapter, timeoutMs = 1500) {
   const label = typeof input?.roomLabel === 'string' ? input.roomLabel.trim() : '';
   if (!label || label.length > 60 ||
       typeof input.start !== 'string' || !clock.test(input.start) ||
       typeof input.end !== 'string' || !(clock.test(input.end) || input.end === '24:00') ||
       typeof input.reasonCode !== 'string' || !Object.prototype.hasOwnProperty.call(messages, input.reasonCode) ||
-      (input.start >= input.end) !== (input.reasonCode === 'invalid_time') ||
-      input.isAvailable !== (input.reasonCode === 'available')) {
+      !matchesDecision(input)) {
     return { source: 'invalid', explanation: 'Check the room and time fields.' };
   }
 
