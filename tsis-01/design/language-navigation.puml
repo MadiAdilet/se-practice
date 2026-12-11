@@ -1,0 +1,11 @@
+@startuml
+actor Visitor
+participant Browser
+participant "Static host" as Host
+Visitor -> Browser : Follow a language link
+Browser -> Host : GET localized HTML
+Host --> Browser : HTML with matching lang
+Browser -> Host : GET shared stylesheet
+Host --> Browser : CSS
+Browser --> Visitor : Show localized portfolio
+@enduml

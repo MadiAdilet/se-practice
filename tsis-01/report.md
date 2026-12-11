@@ -22,3 +22,9 @@ Visitors should be able to identify the author, understand the coursework, and f
 CP1 defines requirements and scope. CP2 maps navigation and layouts. CP3 delivers a functional static prototype. CP4 validates parity, responsive layout, navigation and privacy. CP5 accepts a production deployment only after its HTTPS checks pass.
 
 Content draws on the three weekly exercises in this repository. The site describes what was practiced and avoids claims about grades, employment, or qualifications. The project uses the public GitHub handle as its contact route. No forms, tracking, third-party images, or embedded documents are planned. Publish only the site directory. Keep the report, design, and test evidence in Git.
+
+## 4. Design and UML
+
+The [sitemap and wireframes](design/sitemap.md) define the shared content structure and mobile reading order. The [use-case diagram](design/use-cases.puml) defines visitor goals. The [sequence diagram](design/language-navigation.puml) follows a locale request through the browser and static host.
+
+The visual design uses an oversized name, a warm paper background, blue accents, and a geometric illustration inspired by the three study exercises. Explicit locale links keep the page address shareable and navigation functional with scripts disabled.
