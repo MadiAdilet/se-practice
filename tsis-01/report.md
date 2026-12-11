@@ -322,7 +322,7 @@ Codex reviewed the rendered prototype and exercised the requirements through Pla
 
 HTTPS requests to the root, index.html, kk.html and styles.css on 2026-12-11 returned HTTP 503 from the cloud proxy. The proxy reported that its upstream connection terminated before headers arrived. The owner separately reported that the site worked in their browser and supplied three mobile Safari screenshots in the project chat. The screenshots show English, Russian and Kazakh coursework content in a single-column layout. The Russian and Kazakh captures show the public hostname in the address bar. The screenshots are visible in chat, with file attachments still needed for the repository evidence. They do not show the bottom of each page or establish that the latest About section was deployed.
 
-Independent checks of the certificate, all navigation paths, the deployed source revision and the desktop layout remain pending. The screenshots linked in section 7.3 were captured locally.
+The owner also supplied desktop views in all three languages. The Kazakh view shows all three coursework cards arranged side by side. These views show the layout, while the browser address bar is outside the captures. Independent checks of the certificate, all navigation paths and the deployed source revision remain pending. The screenshots linked in section 7.3 were captured locally.
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
