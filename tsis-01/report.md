@@ -273,7 +273,7 @@ Pending a real participant. Ask another person to switch to their preferred lang
 
 | Area | Status | Evidence |
 | --- | --- | --- |
-| HTTPS | Pending | No InfinityFree endpoint yet |
+| HTTPS | Browser PASS (owner) | Firefox reported a secure connection on all three public language pages. Cloud retest returned proxy HTTP 503. |
 | Input validation | Out of scope | The site has no forms or inputs, verified by T-07 |
 | Secret handling | Reviewed | Static source and deployment manifest contain no credentials |
 | Authentication | None | All portfolio pages are public |
@@ -322,7 +322,9 @@ Codex reviewed the rendered prototype and exercised the requirements through Pla
 
 The owner reported that the public portfolio worked in their browser and supplied [desktop](evidence/launch-desktop.png) and [mobile](evidence/launch-mobile.png) screenshots, plus [English](evidence/lang-en.png), [Russian](evidence/lang-ru.png) and [Kazakh](evidence/lang-kk.png) views. The desktop capture shows the public hostname. The language captures show localized coursework headings and interface text. The mobile capture shows the single-column layout. These are user captures of the deployment.
 
-Independent HTTPS requests to the root and several release files returned HTTP 503 from the cloud proxy. Its upstream connection terminated before the origin response. Certificate validity, all navigation paths and the exact deployed source revision remain unverified. Section 7.3 links to separate local browser checks.
+The owner opened all three public language pages in Firefox and reported a secure connection on each. A screenshot in the project chat shows the Firefox secure connection indicator for the InfinityFree hostname.
+
+Independent HTTPS requests to the root and several release files returned HTTP 503 from the cloud proxy. Its upstream connection terminated before the origin response. Independent certificate inspection, all navigation paths and the exact deployed source revision remain unverified. Section 7.3 links to separate local browser checks.
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
