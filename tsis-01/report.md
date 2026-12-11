@@ -217,7 +217,7 @@ your repository (tsis-01/report.md). The PR link pasted here is the submission. 
 | Project 3 | content | Талаптар және UML | Требования и UML | Requirements and UML |
 | Page title topic | metadata | Бағдарламалық инженерия тәжірибесі | Практика программной инженерии | Software engineering practice |
 
-The follow-up version validates the optional project search locally. Nothing entered in it is transmitted or stored. The original InfinityFree release remains tagged separately until the follow-up files are uploaded.
+The follow-up version validates the optional project search locally. Nothing entered in it is transmitted or stored. The original launch and the search update have separate Git tags.
 
 ### 6.2 Review and encoding
 
@@ -361,7 +361,7 @@ Independent HTTPS requests to the root and several release files returned HTTP 5
 | Every form | PASS | The release has no forms or input controls by design. T-07 verified their absence in all locale files locally. |
 | Mobile | PASS | The owner's mobile screenshots show the single-column responsive layout. |
 
-The follow-up search is tested locally. The five web files in the updated distribution include project-search.js. The original release tag and screenshots document the version confirmed by the owner on InfinityFree. Deployment of the search update is pending.
+The owner reported completing the InfinityFree upload of the five-file search update. The uploaded package was prepared from commit `b72d7eb119a01fd46050a968637759c7ae4fc886`, tagged `tsis-01-release-v2`. The search passed local browser tests in all three languages. A subsequent cloud HTTPS request for project-search.js returned proxy HTTP 503, so the deployed file could not be independently compared with the package. The original `tsis-01-release` tag and screenshots document the first launch.
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
