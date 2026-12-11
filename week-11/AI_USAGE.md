@@ -19,3 +19,5 @@ Codex imported the previous app and course kit. The builder applied the README p
 - Student acceptance and understanding of generated files: pending personal review.
 
 Prepared 2026-12-11. Student signature pending.
+
+Codex also wrote the draft in §10. The student-authored reflection remains outstanding.

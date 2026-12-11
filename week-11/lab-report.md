@@ -359,7 +359,10 @@ index c59dc32..c107be2 100644
 V3 remains low impact with one fictional booking. The mock only accepts approved sentences. A real provider would need a separate server and further validation.
 
 ## 9. Known checks
-L12 awaits the student's own reflection.
+None in the automated checks. The personal authorship requirement remains open.
 
 ## 10. Reflection
-Student-authored reflection pending. The worksheet requests 80–150 words written without AI assistance.
+
+*AI-written draft by Codex. The course requires a separate student-authored reflection.*
+
+The most useful lesson came from comparing E4 with V1. E4 passed because the checker correctly rejected a request starting at 12:30 and ending at 12:00. Yet the AI-generated adapter still accepted those same times when the input claimed the room was available. Testing the adapter directly exposed what the normal UI flow had hidden. The fix checks the interval against the reason before calling the mock. V2 showed why a TypeScript interface alone cannot protect private data. A test recorded an extra field reaching the adapter. Building the payload from five named fields fixed that leak. Both regression tests failed before the fixes and passed afterward.
