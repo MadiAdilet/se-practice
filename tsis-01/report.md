@@ -85,7 +85,7 @@
 | CP1 Requirements | 2026-12-11 | 9d2e12a | — | Initial scope, privacy plan and PR opened |
 | CP2 Design | 2026-12-11 | 3e38485 | — | Sitemap, wireframes and interaction sources |
 | CP3 Prototype | 2026-12-11 | b9aed7f | — | First static version |
-| CP4 Quality | Pending | — | — | Translations and testing |
+| CP4 Quality | 2026-12-11 | ee30488 | — | Browser tests, axe and visual correction |
 | CP5 Launch | Pending | — | InfinityFree account unavailable | Production acceptance outstanding |
 
 ## 3. Task 2 — content, privacy and ethics
@@ -318,7 +318,19 @@ Unrun pending deployment and a valid HTTPS endpoint. After uploading the four we
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
-See [official-checker.txt](evidence/official-checker.txt) for the latest structural checker run. Launch and deployed tests are pending. The record also distinguishes the absent six-exchange transcript, user test, owner review and reflection.
+The [official checker](evidence/official-checker.txt) reported 15 PASS, 11 FAIL and 0 ERROR.
+
+- **E1** no real screenshot evidence/launch-desktop or launch-mobile.png.
+- **E2** evidence/lang-<code>.png for three languages (found none).
+- **A1** 0 complete exchanges, 6 needed (phase, tool, date, context, a prompt of 10+ words, the response of 30+ words, an evaluation of 20+ words); no complete exchange for: planning, implementation, testing, debugging, refactoring, review.
+- **L4** section 2.5: the date, the commit hash and what changed for CP5.
+- **L7** section 5.1: the exact initial prompt (30+ words).
+- **L8** section 6.1: no element of kind validation.
+- **L10** section 7.2: no test in: deployed-site.
+- **L11** section 7.4: a test with another person: what they tried, found, and what you corrected.
+- **L13** section 8.2: the review prompt (15+ words).
+- **L14** section 9.1: the public URL; 9.1: the final commit hash; 9.2: PASS or FAIL for every language, every navigation, every asset, every form, mobile.
+- **L15** section 10: 53 words, the task asks for 400-600.
 
 ## 10. Reflection
 

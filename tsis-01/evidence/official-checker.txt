@@ -3,7 +3,7 @@ TSIS #01 - vibe-coded personal website
 PASS   W1   site/: an entry page and a README                                                     site/index.html, site/README.md
 PASS   W2   site/ is clean: no .env, node_modules, nested .git or keys; under 25 MB               clean, 0.0 MB
 PASS   W3   no student ID or phone number in site/ or in the public URL                           no student ID or phone number found
-FAIL   W4   site/: AGENTS.md or an equivalent: scope, commands, conventions, acceptance criteria  site/AGENTS.md does not cover: commands, acceptance criteria
+PASS   W4   site/: AGENTS.md or an equivalent: scope, commands, conventions, acceptance criteria  site/AGENTS.md covers scope, commands, conventions, acceptance criteria
 PASS   W5   site/: English and two more languages declared                                        languages: en, kk, ru
 PASS   W6   site/: UTF-8, a page title, an alt text on every image                                UTF-8, a title, every image with alt
 PASS   D1   design/: a use-case or sequence and a component or class diagram, as source           3 diagram source(s): design/components.puml, design/language-navigation.puml, design/use-cases.puml
@@ -11,10 +11,10 @@ PASS   D2   design/: desktop and mobile wireframes                              
 FAIL   E1   evidence/: launch screenshots, desktop and mobile                                     no real screenshot evidence/launch-desktop or launch-mobile.png
 FAIL   E2   evidence/: one screenshot per language                                                evidence/lang-<code>.png for three languages (found none)
 FAIL   A1   ai-evidence.md: 6+ complete exchanges covering the six phases                         0 complete exchanges, 6 needed (phase, tool, date, context, a prompt of 10+ words, the response of 30+ words, an evaluation of 20+ words); no complete exchange for: planning, implementation, testing, debugging, refactoring, review
-FAIL   L1   report 1: platform (free), assistant, model, stack, languages, hosting                section 1 needs: the plan must be free, and say so
+PASS   L1   report 1: platform (free), assistant, model, stack, languages, hosting                setup recorded
 PASS   L2   report 2.1-2.2: the baseline; 8+ FR; 6+ NFR covering the seven qualities              baseline, 8 FR, 7 NFR, seven qualities
 PASS   L3   report 2.3: 6+ stories; Given / When / Then criteria for each                         6 stories, 6 criteria
-FAIL   L4   report 2.4-2.5: a prioritized backlog in 2+ iterations; checkpoints CP1-CP5           section 2.5: the date, the commit hash and what changed for CP3, CP4, CP5
+FAIL   L4   report 2.4-2.5: a prioritized backlog in 2+ iterations; checkpoints CP1-CP5           section 2.5: the date, the commit hash and what changed for CP5
 PASS   L5   report 3: inventory with sources, details classified, five risks, contact             5 items, 5 details, five risks, contact
 PASS   L6   report 4: sitemap, wireframes, diagrams, architecture, 2+ decisions, reuse            sitemap, wireframes, diagrams, architecture, 2 decisions, reuse
 FAIL   L7   report 5: the first output's commit, the initial prompt, the clean-up                 section 5.1: the exact initial prompt (30+ words)
@@ -27,6 +27,6 @@ FAIL   L13  report 8: context, the review prompt, 3 accepted / 1 corrected / 1 r
 FAIL   L14  report 9.1-9.2: URL over HTTPS, commit, tag, date; checks on the deployed site        section 9.1: the public URL; 9.1: the final commit hash; 9.2: PASS or FAIL for every language, every navigation, every asset, every form, mobile
 FAIL   L15  report 10: the reflection, 400-600 words                                              section 10: 53 words, the task asks for 400-600
 ------------------------------------------------------------------------------
-SUMMARY pass=13 fail=13 error=0   (26 checks)
+SUMMARY pass=15 fail=11 error=0   (26 checks)
 Every FAIL or ERROR you keep goes in report.md section 9.3 and in submission.yml known_fails.
 One you report and explain costs you nothing extra. One you hide costs the whole criterion.
