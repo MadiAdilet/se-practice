@@ -57,46 +57,35 @@ The **real** output of `npx vitest run` in `week-11/app/`, before any change:
 
 ## 3. Task 2 — the feature, defined before the code
 
-### 3.1 The user story
+### 3.1 User story
+As a student, I want a short explanation of room availability so I understand the decision.
 
-<!-- The deck's sentence, exactly. -->
+### 3.2 Contract
+| Field | Direction | Type | Validation |
+|---|---|---|---|
+| roomLabel | input | string | trim to 1–60 characters, treat as data |
+| start | input | HH:MM | 00:00 through 23:59 |
+| end | input | HH:MM | same plus 24:00 for day boundary |
+| isAvailable | input | boolean | true only for available |
+| reasonCode | input | enum | invalid_time, past_time, too_long, room_blocked, overlap, available |
+| explanation | output | string | 1–280 characters, at most two sentences, only approved wording for that reason, no invented times |
 
-### 3.2 The contract
-
-One row per field. **Validation** is what you reject, and how.
-
-| Field | Direction | Type / format | Validation |
-| --- | --- | --- | --- |
-| `roomLabel` | input | | |
-| `start` | input | | |
-| `end` | input | | |
-| `isAvailable` | input | | |
-| `reasonCode` | input | | |
-| `explanation` | output | | |
-
-### 3.3 Acceptance criteria and failure behaviour
-
-F1–F5 (README §3.4), then what the student sees in each failure:
-
-<!-- Write below this line -->
+### 3.3 Criteria
+F1 Preserve booking rules and overlap boundaries.  
+F2 Match status and reason without invented details.  
+F3 Reject blank, malformed or long inputs before calling the adapter.  
+F4 Fall back on timeout or adapter failure.  
+F5 Label generated content separately from confirmed status.
 
 | Failure | What the student sees |
-| --- | --- |
-| Invalid input (empty, malformed, too long) | |
-| The model times out | |
-| The model fails (error, no key) | |
-| The model's answer contradicts the decision, or invents a detail | |
+|---|---|
+| Invalid input | A validation message, no generated explanation |
+| The model times out | Local text based on the reason code |
+| The model fails | Same fallback with the original status |
+| The model's answer contradicts the decision | Discard output and show local reason |
 
-### 3.4 The flow
-
-A written flow with arrows (`->`), or a diagram in a code block. Name your checker function and the
-adapter, and say which one decides availability.
-
-```text
-(paste here)
-```
-
----
+### 3.4 Flow
+Request → availabilityReason and canBook decide availability → validate snapshot → mockAdapter → validate response or use fallback → separate explanation below the unchanged status.
 
 ## 4. Task 3 — build it with an AI assistant
 
