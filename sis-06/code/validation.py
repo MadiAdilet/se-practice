@@ -12,6 +12,6 @@ def parse_quote(query):
     if room not in {"studio", "hall"} or not hours.isdecimal():
         raise ValueError("Invalid room or hours")
     duration = int(hours)
-    if not 1 <= duration <= 10:
-        raise ValueError("Hours outside range")
+    if not 1 <= duration <= 10 or hours != str(duration):
+        raise ValueError("Expected canonical hours 1 through 10")
     return room, duration
