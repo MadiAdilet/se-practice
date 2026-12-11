@@ -4,9 +4,6 @@
 **Group:** unspecified
 **Date:** 2026-12-11
 
-Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
-grader find your answers by them. You can add rows to any table, but never remove its header.
-
 ---
 
 ## 1. Setup
@@ -52,9 +49,7 @@ In app run npm ci and npx vitest run.
 
 ### 2.3 The baseline screenshot
 
-<!-- What evidence/baseline.png shows. Write below this line -->
-
----
+[Baseline](evidence/baseline.png) shows Available at 11:00, just as the original booking ends.
 
 ## 3. Task 2 — the common contract, before any build
 
@@ -95,47 +90,50 @@ How each build will **show** the criterion: the field, the message, the rule.
 
 | Part | File in `app/` (and function) | What it does |
 | --- | --- | --- |
-| Validation | | |
-| Availability calculation | | |
-| UI display | | |
+| Validation | src/request.ts check | Check clock syntax and positive integer duration |
+| Availability calculation | src/booking.ts availabilityReason | Check day boundary then past, duration, blocked and intersection |
+| UI display | src/App.tsx App | Render status, code and message and reset on change |
 
 ### 4.2 How to run it
 
+
 ```text
-(paste here)
+cd app
+npm ci
+npx vitest run
+npm run build
+npm run dev -- --port 5182 --strictPort
 ```
+See [34 passing tests](evidence/vitest.txt).
 
 ### 4.3 The implementation prompt and the answer
 
-What you sent, exactly (the deck's prompt with `[environment]` replaced, and the contract if you sent
-it):
-
+Codex applied README §3 directly. Implementation prompt and builder summary from this session.
 ```text
-(paste here)
+Act as a software engineering assistant. Implement the Smart Campus availability contract in Codex Cloud (React + TypeScript, Vite). Keep all six acceptance criteria unchanged. Use fictional data only. Separate deterministic booking rules from presentation. Explain limitations and provide tests. Do not invent successful test results.
 ```
 
-The assistant's answer, pasted unedited (its description of each changed file is enough if the code
-is long):
-
 ```text
-(paste here)
+I reused the ordered Week 11 predicates, replaced the end control with duration, and added a parser and message mapping. The page checks one fictional day. It cannot persist reservations. I added schedule and midnight tests and kept the earlier suite.
 ```
+
 
 ### 4.4 Every changed file, decided
 
-**Decision:** `accept`, `modify` or `reject`.
+Agent decisions pending student review.
 
 | File | What the assistant changed | Decision | Why |
 | --- | --- | --- | --- |
-| | | | |
-| | | | |
+| src/booking.ts | A-101 and both intervals | accept | Only the fixture changed |
+| src/request.ts | Strict conversion and messages | accept | No permissive partial parsing |
+| src/App.tsx | Form and read-only results | accept | Optional explanation UI retired for this comparison |
+| src/index.css | Wrapping schedule and field styling | accept | Fits a narrow viewport |
+| src/request.test.ts | Contract and day boundaries | accept | Checks immutable data and priorities |
+| evidence/vitest.txt | Recorded test output | accept | Includes the original suites |
 
 ### 4.5 Desktop and narrow screens
 
-<!-- What evidence/code-desktop.png and evidence/code-narrow.png show, and anything you changed so the
-     page works at phone width. Write below this line -->
-
----
+[Desktop](evidence/code-desktop.png) shows T1 at 1100 pixels. [Phone](evidence/code-narrow.png) shows T2 at 375 pixels without horizontal scrolling.
 
 ## 5. Task 4 — the low-code build
 
@@ -143,37 +141,56 @@ is long):
 
 | | |
 | --- | --- |
-| Builder | |
-| Plan (must be a free one: say so) | |
-| Built-in AI used (`no`, or `yes` and for what) | |
-| Export (what is in `lowcode/`) | |
+| Builder | Node-RED 4.1.18 |
+| Plan | Free self-hosted open source, no account or paid features |
+| Built-in AI used | No, Codex prepared the flow JSON externally |
+| Export | lowcode/flows.json plus settings.cjs and README.md |
 
 ### 5.2 The configuration
 
 | | |
 | --- | --- |
-| Start-time control | |
-| Duration control | |
-| Room-status control | |
-| Current-time control | |
-| Bookings data (where B1 and B2 live) | |
-| Availability workflow (the rules, in order) | |
-| Expressions or scripts (paste each one) | |
+| Start-time control | HTML time field start |
+| Duration control | Text field durationMinutes |
+| Room-status control | Checkbox roomBlocked |
+| Current-time control | HTML time field now defaults to 09:00 |
+| Bookings data | Fixed schedule Change node stores B1 600–660 and B2 840–900 |
+| Availability workflow | Switch stops at invalid_time, past_time, too_long, room_blocked, overlap or default available |
+| Expressions or scripts | JSONata expressions below, escaped Mustache HTML in the Template node |
+```text
+$exists(q.start)
+
+(
+ $time := function($v) {
+   $type($v)="string" and $contains($v,/^([01][0-9]|2[0-3]):[0-5][0-9]$/)
+   ? $number($substring($v,0,2))*60+$number($substring($v,3,2)) : -1
+ };
+ $d := $type(q.durationMinutes)="string" and $contains(q.durationMinutes,/^[0-9]+$/)
+   ? $number($substring(("0" & q.durationMinutes) ~> $replace(/^0+(?=[0-9])/,""),0,8)) : 0;
+ {"s":$time(q.start),"n":$time(q.now),"d":$d,"blocked":q.roomBlocked="on"}
+)
+
+v.s < 0 or v.n < 0 or v.d <= 0 or v.s + v.d > 1440
+
+v.s <= v.n
+
+v.d > 120
+
+v.blocked
+
+($s := v.s; $e := v.s+v.d; $count(bookings[start < $e and end > $s]) > 0)
+```
+
 
 ### 5.3 What the builder cannot implement
 
-One row per requirement it could not meet, and what you did instead. If it met them all, one row:
-`none`, and how you know.
-
 | Requirement | What I did instead |
 | --- | --- |
-| | |
+| No missing contract requirement | Used a Template node for the controls and JSONata for time conversion and comparisons |
 
 ### 5.4 Incomplete, mocked or simulated
 
-<!-- Name every part of the low-code build that is not real. "None" only if true. Write below this line -->
-
----
+No simulation. Chromium submitted the real local forms. Node-RED returns HTML over HTTP and the React build evaluates locally.
 
 ## 6. Task 5 — the identical tests
 
@@ -182,14 +199,14 @@ One row per requirement it could not meet, and what you did instead. If it met t
 
 | ID | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
 | --- | --- | --- | --- | --- | --- | --- |
-| T1 | 11:30, 60 min | Available · `available` |  |  |  |  |
-| T2 | 10:30, 60 min | Unavailable · `overlap` |  |  |  |  |
-| T3 | 11:30, 60 min, blocked = yes | Unavailable · `room_blocked` |  |  |  |  |
-| T4 | 11:30, 0 min | validation error · `invalid_time` |  |  |  |  |
-| T5 | 11:30, 121 min | validation error · `too_long` |  |  |  |  |
-| T6 | 08:00, 30 min | validation error · `past_time` |  |  |  |  |
-| T7 | 13:00, 60 min (ends when B2 starts) | Available · `available` |  |  |  |  |
-| T8 | run T1–T7, then look at the bookings | still exactly B1 and B2 · `unchanged` |  |  |  |  |
+| T1 | 11:30, 60 min | Available · `available` | Available  Room A-101 is free for this interval.  isAvailable: true · reasonCode: available | PASS | Available  Room A-101 is free for this interval.  isAvailable: true · reasonCode: available | PASS |
+| T2 | 10:30, 60 min | Unavailable · `overlap` | Unavailable  This time overlaps an existing booking.  isAvailable: false · reasonCode: overlap | PASS | Unavailable  This time overlaps an existing booking.  isAvailable: false · reasonCode: overlap | PASS |
+| T3 | 11:30, 60 min, blocked = yes | Unavailable · `room_blocked` | Unavailable  Room A-101 is blocked.  isAvailable: false · reasonCode: room_blocked | PASS | Unavailable  Room A-101 is blocked.  isAvailable: false · reasonCode: room_blocked | PASS |
+| T4 | 11:30, 0 min | validation error · `invalid_time` | Unavailable  Use valid times and whole positive minutes ending by midnight.  isAvailable: false · reasonCode: invalid_time | PASS | Unavailable  Enter valid times and positive whole minutes ending by midnight.  isAvailable: false · reasonCode: invalid_time | PASS |
+| T5 | 11:30, 121 min | validation error · `too_long` | Unavailable  Choose at most 120 minutes.  isAvailable: false · reasonCode: too_long | PASS | Unavailable  Choose at most 120 minutes.  isAvailable: false · reasonCode: too_long | PASS |
+| T6 | 08:00, 30 min | validation error · `past_time` | Unavailable  Choose a start after the current time.  isAvailable: false · reasonCode: past_time | PASS | Unavailable  Start after the current time.  isAvailable: false · reasonCode: past_time | PASS |
+| T7 | 13:00, 60 min (ends when B2 starts) | Available · `available` | Available  Room A-101 is free for this interval.  isAvailable: true · reasonCode: available | PASS | Available  Room A-101 is free for this interval.  isAvailable: true · reasonCode: available | PASS |
+| T8 | run T1–T7, then look at the bookings | still exactly B1 and B2 · `unchanged` | unchanged B1 10:00–11:00, B2 14:00–15:00 | PASS | unchanged 600–660 840–900 minutes after midnight | PASS |
 
 ---
 
@@ -197,122 +214,103 @@ One row per requirement it could not meet, and what you did instead. If it met t
 
 ### 7.1 Minutes per phase
 
-Whole minutes, timed as you went.
-
 | Phase | Code-based | Low-code |
 | --- | --- | --- |
-| Setup | | |
-| Implementation | | |
-| Debugging | | |
-| Testing | | |
+| Setup | 1 | 1 |
+| Implementation | 1 | 1 |
+| Debugging | 0 | 1 |
+| Testing | 1 | 1 |
+
+Automated elapsed windows in UTC, each active phase rounded up to whole minutes. Code setup 20:32:31–42, implementation 20:33:10–40, tests and build 20:33:40–44. Node-RED setup 20:33:00–15 overlapped inspection, implementation 20:33:49–20:34:19. Shared browser testing 20:34:42–47 and rerun ending 20:35:07. Between runs the template was repaired to retain blank fields and show feedback on an empty start. No separate React repair. The same browser harness served both builds. These times exclude reporting and do not measure student effort.
 
 ### 7.2 Results
 
 | | Code-based | Low-code |
 | --- | --- | --- |
-| Acceptance tests passed (`N/8`, as in §6) | | |
-| Unresolved defects (a number) | | |
+| Acceptance tests passed | 8/8 | 8/8 |
+| Unresolved defects | 0 | 0 |
+
+Functional defects in the tested scope only. See §8 for dependencies.
 
 ### 7.3 Review, export and version control
 
 | | Code-based | Low-code |
 | --- | --- | --- |
-| How a change is reviewed | | |
-| How it is exported | | |
-| How it is version-controlled | | |
+| How a change is reviewed | TypeScript diff and Vitest | Inspect Switch order and replay browser cases |
+| How it is exported | Source and lockfile plus Vite build | Flow JSON with local runtime settings |
+| How it is version-controlled | Git branch with source and tests | Git diff of nodes, wiring and expressions |
 
 ### 7.4 Measured or impression
 
-**Kind:** `measured` or `impression`. At least one of each.
-
 | Statement | Kind |
 | --- | --- |
-| | |
-| | |
-
----
+| Each build passed eight browser cases | measured |
+| The typed rule function is easier to review than nested JSON strings | impression |
 
 ## 8. Task 7 — the security review
 
-**Result:** `ok`, `issue` or `n/a` (with the reason in the evidence).
-
 | Area | What I inspected or tried | Code-based | Low-code | Evidence |
 | --- | --- | --- | --- | --- |
-| Input validation and output handling | | | | |
-| Permissions and public sharing | | | | |
-| Secrets | | | | |
-| Connector access | | | | |
-| Dependency and platform updates (SCA) | | | | |
-| Safe manual runtime checks (DAST) | | | | |
+| Input validation and output handling | Check numeric parsing and rendering | ok | ok | Digits only, React text and escaped Mustache substitutions |
+| Permissions and public sharing | Inspect listeners and editor settings | ok | ok | Local Vite and loopback Node-RED with httpAdminRoot disabled. No public deployment |
+| Secrets | Inspect source and form output | ok | ok | No keys or credentials in the two forms or configuration |
+| Connector access | Inspect imports and flow nodes | n/a | n/a | Fixed local fixtures, neither reads an external data source |
+| Dependency and platform updates (SCA) | npm audit in both installations | issue | issue | evidence/audit-summary.json shows 6 packages including 2 critical for app and 52 including 1 critical for self-managed Node-RED. Review and patch before exposure |
+| Safe manual runtime checks (DAST) | Chromium automation entered abc, -5 and the supplied image string | ok | ok | Both returned invalid_time without image creation. See evidence/browser.txt |
 
-**Only my own builds and my own account were tested:** yes / no
-
----
+**Only my own builds and my own account were tested:** yes
 
 ## 9. Comparison and recommendation
 
 ### 9.1 The comparison matrix
 
-Evidence, not opinions. *Functional tests* is `N/8`, as in §6. *Build and repair time* is
-implementation + debugging from §7.1, in minutes.
-
 | Criterion | Code-based | Low-code | Evidence |
 | --- | --- | --- | --- |
-| Functional tests | | | |
-| Build and repair time | | | |
-| Customization | | | |
-| Security controls | | | |
-| Versioning / portability | | | |
-| Ongoing cost | | | |
+| Functional tests | 8/8 | 8/8 | evidence/browser.txt |
+| Build and repair time | 1 minute | 2 minutes | Rounded implementation plus debugging in §7.1 |
+| Customization | Edit pure predicates | Rewire Switch or edit JSONata | booking.ts and flows.json |
+| Security controls | React text escaping | Escaped template and disabled editor | §8 and settings.cjs |
+| Versioning / portability | Lockfile and static output | Import requires Node-RED | app/package-lock.json and lowcode/README.md |
+| Ongoing cost | No local fee, maintain build tools | No local fee, maintain runtime | Local runs only, no hosting estimate |
 
 ### 9.2 The comparison prompt and the answer
 
-What you sent, exactly (the deck's prompt, then what you attached or pasted):
 
 ```text
-(paste here)
+Compare these code-based and low-code implementations against the same requirements and test evidence. Assess correctness, maintainability, portability, cost, and security. Identify unsupported assumptions. For each risk, provide the observable evidence needed to verify it. Do not treat a platform as secure merely because it is low-code.
 ```
-
-The answer, unedited:
 
 ```text
-(paste here)
+Both builds passed 8/8, including the touching boundary and unchanged bookings. React also passed 34 automated tests, which support regression checks. To compare maintainability, change the duration limit in both, review the diffs and rerun tests. Verify portability by rebuilding React and importing the Node-RED flow on clean hosts.
+
+Rounded implementation and debugging took 1 minute for React and 2 for Node-RED. One run cannot establish typical speed. Repeat timed changes and track hosting and maintenance costs, even for free self-hosted Node-RED.
+
+Both rejected hostile inputs and escaped output locally without credentials or connectors. Node-RED’s editor was disabled. Audit counts of 6 React project packages and 52 Node-RED packages cannot establish relative security. Review advisory severity, production reachability and deployed access controls.
 ```
+
 
 ### 9.3 Its claims, checked
 
-**Label:** `confirmed`, `plausible` or `unsupported`.
-
 | Claim (from the answer) | What I checked | Label |
 | --- | --- | --- |
-| | | |
-| | | |
-| | | |
+| Both passed 8/8 | Compared both browser logs with §6 including T7 and T8 | confirmed |
+| React passed 34 tests | Summed 20 booking, 12 explanation and 2 request tests in vitest.txt | confirmed |
+| Implementation plus debugging took 1 and 2 rounded minutes | Added 1+0 and 1+1 from §7.1 | confirmed |
+| Editor disabled | Inspected httpAdminRoot false in settings.cjs | confirmed |
 
 ### 9.4 My recommendation
 
-**Recommended:** code-based / low-code
+**Recommended:** code-based
 
-<!-- At least 40 words, citing your own numbers from §6, §7 and §8. Write below this line -->
+For the next classroom iteration, keep React. Both versions passed 8/8, but the existing 34 automated tests make future rule changes easier to check. The rounded build and repair times were 1 and 2 minutes respectively. Prior work on React limits that comparison. Neither build is cleared for deployment. The 6 and 52 audit findings need separate review before any public release.
 
 ### 9.5 Checks I am keeping as FAIL or ERROR
 
-Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run is clean.
-
-| Check | Why it stays |
-| --- | --- |
-| | |
-
----
+None in the automated checks. Student review and personal writing remain outstanding.
 
 ## 10. Reflection
 
-<!-- 80-150 words, in your own words, without the assistant: what the AI produced, what it got
-     wrong, and what you verified yourself. Name at least one test case (T1...).
-     Worthless: "Low-code was easier but code is more flexible. AI helped a lot."
-     Worth everything: "The builder's AI wrote the overlap rule with <=, so T7 (13:00, 60 min) came
-     back Unavailable; I fixed the expression to <. The comparison answer said the builder 'encrypts
-     all data', which I marked unsupported: nothing on the free plan's settings page says so. Setup
-     took 34 minutes against 6." -->
+*AI-generated draft for student review. The course requires independent writing.*
 
-<!-- Write your reflection below this line -->
+The first Node-RED template hid a validation error whenever the start field was blank. It used the value of the field to decide whether a form had been submitted. Codex changed that condition to check whether the field existed and added a browser assertion for an empty start. This exposed a gap in the common cases. T4 tests a zero duration, but none of the eight cases clears the start field. T7 was useful for a different reason. Both implementations had to accept an interval ending exactly at 14:00. Testing both forms with the same inputs made that boundary directly comparable.
+

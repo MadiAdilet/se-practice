@@ -1,35 +1,23 @@
-# AI Usage Disclosure — Week 12
+# AI usage disclosure · Week 12
 
-Required by the course academic policy (Generative AI use level **D — AI-integrated**).
-You are responsible for the accuracy, testing and integrity of everything you submit,
-including anything an AI tool produced.
+| Tool | Model | Work | Files |
+|---|---|---|---|
+| OpenAI Codex | GPT-6 | Imported Week 11, recorded baseline and wrote contract before builds | app, lab-report.md, evidence |
+| OpenAI Codex | GPT-6 | Implemented README §3 with the deck prompt in the working session | app/src/App.tsx, booking.ts, request.ts, request.test.ts, index.css |
+| OpenAI Codex | GPT-6 | Configured and ran self-hosted Node-RED through its JSON flow format. No built-in AI used | lowcode/ |
+| OpenAI Codex | GPT-6 | Automated browser runs, security review and screenshots | tests/browser_cases.py, evidence/ |
+| Separate Codex session | GPT-6 | Compared the contract and evidence with the deck prompt | No edits |
+| OpenAI Codex | GPT-6 | Checked four claims, drafted all report sections including the recommendation and reflection, prepared the declaration and PR | lab-report.md, submission.yml, AI_USAGE.md |
 
-| Tool | Exact model / plan | Used for | Which files it touched |
-| --- | --- | --- | --- |
-| | | the code-based build, with the deck's implementation prompt (Task 3) | |
-| | | the low-code build: the builder's own AI, if you used it (Task 4) | |
-| | | the comparison, with the deck's comparison prompt (Part 8) | none — a chat |
+The builder response in §4.3 is an implementation summary. The comparison session received the prompt plus the evidence paths and measured results.
 
-**Every file the assistant changed in Task 3 was reviewed by me before I accepted it (§4.4):** yes / no
-<!-- Name anything you accepted without reading. -->
+- Personal student review of generated files and claims confirmed? No. Codex performed these checks.
+- Contract and expected results committed before implementation? Yes, dcd68bd.
+- Rules preserved without adjustments to force passes? Yes.
+- Simulated results counted as passes? No.
+- Only the two local builds exercised? Yes. No paid plan or external account.
+- Additional assistant use? The comparison session above. No other model.
+- Terminal output quoted from actual runs without edits? Yes. The observation table summarizes the browser log.
+- Student understanding and acceptance of generated files remain unverified. The course requires personal writing and review, including a student-authored reflection.
 
-**The contract and T1–T8's expected results were committed before either build:** yes / no
-
-**No booking rule was changed to make one build pass:** yes / no
-
-**No simulated, mocked or hand-typed result is counted as a PASS in §6:** yes / no
-
-**I tested only my own builds and my own account in §8:** yes / no
-
-**I labelled every claim in §9.3 after checking it myself:** yes / no
-
-**I used another assistant as well (to explain an error, to draft text in lab-report.md, …):** yes / no
-<!-- If "yes": which one, the exact model, and for which section. -->
-
-**Every terminal output in lab-report.md was pasted from a real run, unedited:** yes / no
-
-**Anything I accepted from the AI without fully understanding it:**
-<!-- Name the file and the part. An honest entry here costs far less than a blank one that turns out to be untrue. -->
-
-Signed: <your name>
-Date:
+Prepared 2026-12-11. Student signature pending.
