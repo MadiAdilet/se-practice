@@ -1,0 +1,16 @@
+---
+title: Portfolio components
+---
+flowchart LR
+    subgraph Hosting["InfinityFree static hosting"]
+        Pages["HTML: index.html · kk.html · ru.html"]
+        Styles["CSS: styles.css · navigation.css"]
+        Search["JavaScript: project-search.js"]
+    end
+    Browser["Visitor's browser"]
+    GitHub["GitHub profile"]
+    Browser -->|"HTTPS GET"| Pages
+    Pages -->|"References"| Styles
+    Pages -->|"Loads"| Search
+    Search -->|"Filters the project cards in the browser"| Pages
+    Browser -->|"Opens the contact link"| GitHub

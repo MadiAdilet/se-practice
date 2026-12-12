@@ -151,6 +151,14 @@ Portfolio — index.html, kk.html, ru.html
 | Behaviour | sequence | [language-navigation.puml](design/language-navigation.puml) |
 | Structure | component | [components.puml](design/components.puml) |
 
+The Mermaid versions show the current site structure and can be opened as SVG for the defence.
+
+| Diagram | Mermaid source | Rendered SVG |
+| --- | --- | --- |
+| Use cases | [use-cases.mmd](design/use-cases.mmd) | [use-cases.svg](design/use-cases.svg) |
+| Components | [components.mmd](design/components.mmd) | [components.svg](design/components.svg) |
+| Language switching | [language-navigation.mmd](design/language-navigation.mmd) | [language-navigation.svg](design/language-navigation.svg) |
+
 ### 4.3 Architecture
 
 | Field | Design |
