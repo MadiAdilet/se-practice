@@ -9,6 +9,7 @@ const environment = deployed ? "Public HTTPS, Chromium" : "Local Chromium";
 const axePath = process.env.TSIS_AXE_PATH;
 const screenshots = process.env.TSIS_SCREENSHOT_DIR;
 const editions = { en: "index.html", kk: "kk.html", ru: "ru.html" };
+const stylesheets = ["styles.css", "navigation.css"];
 
 async function run() {
   if (deployed) assert.equal(new URL(base).protocol, "https:");
@@ -92,18 +93,25 @@ async function run() {
       assert.equal((await page.request.get(new URL("missing-tsis-check.html", base).href)).status(), 404);
       assert.equal((await page.goto(base)).status(), 200);
     }],
-    ["Performance", "Measure page plus stylesheet", "Each edition below 32 KiB", async () => {
-      const stylesheet = (await (await page.request.get(new URL("styles.css", base).href)).body()).length;
+    ["Performance", "Measure page plus stylesheets", "Each edition below 32 KiB", async () => {
+      let stylesheetBytes = 0;
+      for (const stylesheet of stylesheets) {
+        const response = await page.request.get(new URL(stylesheet, base).href);
+        assert.equal(response.status(), 200);
+        stylesheetBytes += (await response.body()).length;
+      }
       for (const file of Object.values(editions)) {
         const html = await (await page.request.get(new URL(file, base).href)).body();
-        assert.ok(html.length + stylesheet < 32 * 1024);
+        assert.ok(html.length + stylesheetBytes < 32 * 1024);
       }
     }],
-    ["Maintainability", "Inspect page stylesheet references", "Each edition uses the same CSS", async () => {
+    ["Maintainability", "Inspect stylesheet references and menu link styles", "Each edition loads the shared styles and styles its menu", async () => {
       for (const file of Object.values(editions)) {
         await page.goto(new URL(file, base).href);
         assert.deepEqual(await page.locator('link[rel="stylesheet"]').evaluateAll(nodes =>
-          nodes.map(node => node.getAttribute("href"))), ["styles.css"]);
+          nodes.map(node => node.getAttribute("href"))), stylesheets);
+        assert.equal(await page.locator(".section-nav a").first().evaluate(link =>
+          getComputedStyle(link).textDecorationLine), "none");
       }
     }],
   ];
@@ -115,11 +123,13 @@ async function run() {
       assert.equal(new URL(page.url()).origin, url.origin);
       assert.equal(await page.locator("main article").count(), 3);
     }
-    const css = await page.request.get(new URL("styles.css", base).href);
-    assert.equal(css.status(), 200);
-    assert.match(css.headers()["content-type"], /^text\/css\b/);
-    const expected = fs.readFileSync(path.join(__dirname, "../site/styles.css"));
-    assert.deepEqual(await css.body(), expected);
+    for (const stylesheet of stylesheets) {
+      const css = await page.request.get(new URL(stylesheet, base).href);
+      assert.equal(css.status(), 200);
+      assert.match(css.headers()["content-type"], /^text\/css\b/);
+      const expected = fs.readFileSync(path.join(__dirname, "../site", stylesheet));
+      assert.deepEqual(await css.body(), expected);
+    }
   }]);
   if (axePath) checks.push(["Accessibility", "Run axe-core on every locale", "Zero rules violations", async () => {
     const auditPage = await browser.newPage();
