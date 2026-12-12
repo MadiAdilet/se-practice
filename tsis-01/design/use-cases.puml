@@ -1,0 +1,12 @@
+@startuml
+left to right direction
+actor Visitor
+rectangle "Portfolio" {
+  usecase "Choose language" as Lang
+  usecase "Read coursework" as Work
+  usecase "Find GitHub profile" as Profile
+}
+Visitor --> Lang
+Visitor --> Work
+Visitor --> Profile
+@enduml

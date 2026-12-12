@@ -1,0 +1,3 @@
+PASS index.html: localized validation, filtering, reset and no network requests at 320 px
+PASS kk.html: localized validation, filtering, reset and no network requests at 320 px
+PASS ru.html: localized validation, filtering, reset and no network requests at 320 px

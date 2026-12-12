@@ -1,0 +1,17 @@
+---
+title: Portfolio use cases
+---
+flowchart LR
+    Visitor["Visitor"]
+    subgraph Portfolio["Portfolio"]
+        Language(["Choose a language"])
+        About(["Read the About section"])
+        Projects(["Browse coursework"])
+        Search(["Filter projects"])
+        Profile(["Open the GitHub profile"])
+    end
+    Visitor --> Language
+    Visitor --> About
+    Visitor --> Projects
+    Visitor --> Search
+    Visitor --> Profile

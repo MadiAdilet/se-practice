@@ -1,0 +1,16 @@
+---
+title: Switching the portfolio language
+---
+sequenceDiagram
+    actor Visitor
+    participant Browser
+    participant Host as InfinityFree
+
+    Visitor->>Browser: Select English, Kazakh, or Russian
+    Browser->>Host: HTTPS GET localized HTML
+    Host-->>Browser: HTML with the selected language
+    opt Referenced assets are not cached
+        Browser->>Host: GET CSS and search script
+        Host-->>Browser: Static assets
+    end
+    Browser-->>Visitor: Render the localized portfolio
