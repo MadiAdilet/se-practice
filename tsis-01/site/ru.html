@@ -8,10 +8,18 @@
   <link rel="stylesheet" href="styles.css">
   <script src="project-search.js" defer></script>
 </head>
-<body>
+<body id="home">
   <a class="skip" href="#main">Перейти к содержанию</a>
   <header class="shell top">
     <a class="mark" href="ru.html" aria-label="Мади Адилет">MA</a>
+    <nav class="section-nav" aria-label="Разделы сайта">
+      <a href="#home">Главная</a>
+      <a href="#about-title">Обо мне</a>
+      <a href="#work">Проекты</a>
+      <a href="#outside-study">Вне учёбы</a>
+      <a href="#plans">Планы</a>
+      <a class="section-nav-github" href="https://github.com/MadiAdilet">GitHub</a>
+    </nav>
     <nav class="languages" aria-label="Язык">
         <a href="kk.html" lang="kk" hreflang="kk">ҚАЗ</a>
         <a href="ru.html" lang="ru" hreflang="ru" aria-current="page">РУС</a>
@@ -47,7 +55,15 @@
     </section>
     <section class="about" aria-labelledby="about-title">
       <h2 id="about-title">Обо мне</h2>
-      <p>Я учусь на третьем курсе КБТУ по специальности «Вычислительная техника и программное обеспечение». Увлекаюсь футболом.</p>
+      <p>Я учусь на третьем курсе КБТУ по специальности «Вычислительная техника и программное обеспечение».</p>
+    </section>
+    <section id="outside-study" class="about" aria-labelledby="outside-study-title">
+      <h2 id="outside-study-title">Вне учёбы</h2>
+      <p>Увлекаюсь футболом.</p>
+    </section>
+    <section id="plans" class="about" aria-labelledby="plans-title">
+      <h2 id="plans-title">Планы для портфолио</h2>
+      <p>Проверить новое меню с посетителем сайта на компьютере и телефоне.</p>
     </section>
   </main>
   <footer class="shell footer">

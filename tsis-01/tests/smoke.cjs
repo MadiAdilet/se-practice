@@ -27,7 +27,7 @@ async function run() {
       assert.equal(await page.locator("h1").innerText(), "Madi Adilet");
     }],
     ["Navigation", "Click the work link", "Work anchor and three cards", async () => {
-      await page.locator('a[href="#work"]').click();
+      await page.locator('.hero a[href="#work"]').click();
       assert.equal(new URL(page.url()).hash, "#work");
       assert.equal(await page.locator("article").count(), 3);
     }],

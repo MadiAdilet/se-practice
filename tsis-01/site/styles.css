@@ -92,3 +92,28 @@ article p { margin-bottom: 0; }
 }
 .project-search input:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .project-search p { margin: .35rem 0 0; }
+
+.section-nav { display: flex; align-items: center; gap: .35rem; }
+.section-nav a {
+  display: grid; place-items: center; min-height: 2.75rem;
+  padding: .35rem .85rem; border-radius: .35rem;
+  color: #1c222b; text-decoration: none; text-align: center;
+  font-size: .9rem; font-weight: 700; line-height: 1.25;
+}
+.section-nav a:hover,
+body:not(:has(main :target)) .section-nav a[href="#home"] {
+  background: #e6ecff;
+  color: var(--blue);
+}
+.section-nav .section-nav-github { color: var(--blue); box-shadow: inset 0 0 0 1px #bac7ef; }
+
+@media (max-width: 56rem) {
+  .top { display: grid; grid-template-columns: 1fr auto; }
+  .languages { grid-area: 1 / 2; }
+  .section-nav {
+    grid-column: 1 / -1; display: grid; align-items: stretch;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-top: .7rem; border-top: 1px solid var(--line);
+  }
+  .section-nav a { padding-inline: .35rem; }
+}
